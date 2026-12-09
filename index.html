@@ -3,114 +3,87 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0f2f4d">
-<link rel="apple-touch-icon" href="icon-192.png">
-<title>INGEX Argentina - Portal Clientes</title>
+<title>INGEX Argentina</title>
 <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+.logo-gear{width:36px;height:36px;background:#e0f2fe;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#0ea5e9}
+</style>
 </head>
-<body class="bg-gray-50 min-h-screen">
-<!-- HEADER PRO -->
+<body class="bg-gray-50">
+<!-- HEADER CON LOGO EN CÓDIGO, NO IMAGEN -->
 <div class="bg-white shadow-sm border-b sticky top-0 z-10">
 <div class="max-w-4xl mx-auto px-4 py-3 flex justify-between items-center">
 <div class="flex items-center gap-3">
-<img src="icon-192.png" class="h-10 w-10 rounded-lg bg-white shadow">
-<div>
-<div class="font-black text-gray-800 tracking-widest text-sm">INGEX</div>
-<div class="text-xs text-blue-500 tracking-[0.3em] -mt-1">ARGENTINA</div>
+<div class="logo-gear"><i class="fas fa-cog fa-spin" style="animation-duration:4s"></i></div>
+<div class="leading-none">
+<div class="font-black tracking-widest text-gray-800">INGEX</div>
+<div class="text-xs text-blue-400 tracking-[0.3em]">ARGENTINA</div>
 </div>
 </div>
-<div class="text-right">
-<div class="text-xs text-gray-400">Portal Clientes</div>
-<div class="text-xs font-bold text-gray-700">Seguros • 24hs</div>
-</div>
+<div class="text-right text-xs text-gray-400">Portal Clientes<br><b class="text-gray-700">Seguros • 24hs</b></div>
 </div>
 </div>
 
-<!-- LOGIN -->
 <div id="loginBox" class="max-w-md mx-auto mt-10 px-4">
-<div class="bg-white rounded-2xl shadow-lg p-8">
-<div class="text-center mb-6">
-<div class="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center mx-auto mb-3"><i class="fas fa-shield-alt text-blue-600 text-2xl"></i></div>
-<h2 class="text-xl font-bold text-gray-800">Bienvenido a INGEX</h2>
-<p class="text-sm text-gray-500 mt-1">Ingresá con tu DNI para ver tus pólizas, cotizaciones y siniestros</p>
-</div>
-<label class="text-xs font-bold text-gray-600">DNI (sin puntos)</label>
-<input id="dniLogin" inputmode="numeric" placeholder="Ej: 41365167" class="border-2 border-gray-100 focus:border-blue-500 w-full p-4 rounded-xl mt-1 text-center text-lg font-bold tracking-widest">
-<button onclick="login()" class="bg-gray-800 hover:bg-black text-white w-full p-4 rounded-xl mt-4 font-bold flex items-center justify-center gap-2"><i class="fas fa-sign-in-alt"></i> INGRESAR A MI CUENTA</button>
-<p id="msg" class="text-center mt-3 text-sm font-bold"></p>
-<div class="mt-6 bg-blue-50 p-3 rounded-xl text-xs text-gray-600">
-<i class="fas fa-info-circle text-blue-500"></i> <b>¿Primera vez?</b> Si no estás registrado, te damos de alta automáticamente.
-<br><br>
-<i class="fab fa-whatsapp text-green-500"></i> Asistencia: <b>11-6176-3335</b><br>
-<i class="fas fa-envelope text-blue-500"></i> ingex.arg@gmail.com
+<div class="bg-white rounded-2xl shadow-lg p-8 text-center">
+<div class="logo-gear w-16 h-16 mx-auto mb-4 text-2xl"><i class="fas fa-cog"></i></div>
+<h2 class="text-xl font-bold">Bienvenido a INGEX</h2>
+<p class="text-sm text-gray-500 mt-1">Portal profesional de clientes</p>
+<input id="dniLogin" placeholder="DNI sin puntos" class="border-2 border-gray-100 w-full p-4 rounded-xl mt-4 text-center font-bold tracking-widest">
+<button onclick="login()" class="bg-gray-800 text-white w-full p-4 rounded-xl mt-4 font-bold">INGRESAR</button>
+<p id="msg" class="mt-3 text-sm font-bold text-red-500"></p>
+<div class="mt-6 bg-blue-50 p-3 rounded-xl text-xs text-left text-gray-600">
+<i class="fas fa-shield-alt text-blue-500"></i> <b>INGEX Argentina</b> - Productor Asesor Matriculado<br>
+<i class="fab fa-whatsapp text-green-500"></i> 11-6176-3335 | <i class="fas fa-envelope"></i> ingex.arg@gmail.com
 </div>
 </div>
 </div>
 
-<!-- DASHBOARD CLIENTE -->
 <div id="clienteBox" class="hidden max-w-4xl mx-auto px-4 py-6">
-<!-- SALUDO -->
 <div class="bg-gradient-to-r from-gray-800 to-gray-900 rounded-2xl p-6 text-white flex justify-between items-center">
 <div>
-<h2 id="saludo" class="text-2xl font-bold">Hola, Matias! 👋</h2>
-<p class="text-sm opacity-70 mt-1">Gestioná tus seguros desde acá, 100% online</p>
-<div id="estadoGeneral" class="mt-3 inline-flex items-center gap-2 bg-white bg-opacity-20 px-3 py-1 rounded-full text-xs"><span class="w-2 h-2 bg-yellow-400 rounded-full"></span> <span id="txtEstado">Pendiente</span></div>
+<h2 id="saludo" class="text-2xl font-bold">Hola!</h2>
+<p class="text-sm opacity-70 mt-1">Gestioná tus seguros 100% online</p>
+<div id="estadoGeneral" class="mt-3 inline-flex bg-white bg-opacity-20 px-3 py-1 rounded-full text-xs"></div>
 </div>
-<img src="icon-192.png" class="h-12 w-12 bg-white rounded-xl p-1">
+<div class="logo-gear bg-white text-blue-500"><i class="fas fa-cog"></i></div>
 </div>
 
-<!-- 3 CARDS INFO -->
 <div class="grid grid-cols-3 gap-3 mt-4">
-<div class="bg-white rounded-xl p-4 shadow-sm text-center"><div class="text-xs text-gray-400">DNI</div><div id="cardDni" class="font-bold text-gray-800">41365167</div></div>
-<div class="bg-white rounded-xl p-4 shadow-sm text-center"><div class="text-xs text-gray-400">Pólizas Activas</div><div id="cardPolizas" class="font-bold text-blue-600">1</div></div>
-<div class="bg-white rounded-xl p-4 shadow-sm text-center"><div class="text-xs text-gray-400">Asesor</div><div class="font-bold text-gray-800">Martín</div></div>
+<div class="bg-white rounded-xl p-4 shadow-sm text-center"><div class="text-xs text-gray-400">DNI</div><div id="cardDni" class="font-bold">-</div></div>
+<div class="bg-white rounded-xl p-4 shadow-sm text-center"><div class="text-xs text-gray-400">Gestiones</div><div id="cardPolizas" class="font-bold text-blue-600">0</div></div>
+<div class="bg-white rounded-xl p-4 shadow-sm text-center"><div class="text-xs text-gray-400">Asesor</div><div class="font-bold">Martín</div></div>
 </div>
 
-<!-- MIS GESTIONES -->
 <div class="bg-white rounded-2xl shadow-sm mt-6 p-5">
-<div class="flex justify-between items-center mb-4">
-<h3 class="font-bold text-gray-800 flex items-center gap-2"><i class="fas fa-clipboard-list text-blue-500"></i> Mis Gestiones</h3>
-<span class="text-xs bg-gray-100 px-2 py-1 rounded-full" id="cantGestiones">1 gestión</span>
-</div>
+<h3 class="font-bold mb-3"><i class="fas fa-clipboard-list text-blue-500"></i> Mis Gestiones</h3>
 <div id="listaGestiones"></div>
 </div>
 
-<!-- ACCIONES RAPIDAS -->
 <div class="bg-white rounded-2xl shadow-sm mt-6 p-5">
-<h3 class="font-bold text-gray-800 mb-4">Acciones Rápidas</h3>
+<h3 class="font-bold mb-4">Acciones Rápidas</h3>
 <div class="grid grid-cols-2 gap-3">
-<button onclick="mostrar('cotizar')" class="bg-blue-600 hover:bg-blue-700 text-white p-4 rounded-xl font-bold flex flex-col items-center gap-2"><i class="fas fa-plus-circle text-xl"></i> Nueva Cotización<div class="text-xs font-normal opacity-80">Auto, Hogar, Comercio</div></button>
-<button onclick="mostrar('siniestro')" class="bg-red-500 hover:bg-red-600 text-white p-4 rounded-xl font-bold flex flex-col items-center gap-2"><i class="fas fa-car-crash text-xl"></i> Denunciar Siniestro<div class="text-xs font-normal opacity-80">Con fotos y ubicación</div></button>
-<button onclick="window.open('https://wa.me/5491161763335','_blank')" class="bg-green-500 hover:bg-green-600 text-white p-4 rounded-xl font-bold flex flex-col items-center gap-2"><i class="fab fa-whatsapp text-xl"></i> WhatsApp Asesor<div class="text-xs font-normal opacity-80">Respuesta inmediata</div></button>
-<button onclick="mostrar('contacto')" class="bg-gray-100 hover:bg-gray-200 text-gray-800 p-4 rounded-xl font-bold flex flex-col items-center gap-2"><i class="fas fa-phone text-xl"></i> Llamar Oficina<div class="text-xs font-normal opacity-80">11-6176-3335</div></button>
+<button onclick="mostrar('cotizar')" class="bg-blue-600 text-white p-4 rounded-xl font-bold"><i class="fas fa-plus-circle"></i><br>Nueva Cotización</button>
+<button onclick="mostrar('siniestro')" class="bg-red-500 text-white p-4 rounded-xl font-bold"><i class="fas fa-car-crash"></i><br>Denunciar Siniestro</button>
+<button onclick="window.open('https://wa.me/5491161763335','_blank')" class="bg-green-500 text-white p-4 rounded-xl font-bold"><i class="fab fa-whatsapp"></i><br>WhatsApp</button>
+<button onclick="location.reload()" class="bg-gray-100 text-gray-700 p-4 rounded-xl font-bold"><i class="fas fa-sign-out-alt"></i><br>Salir</button>
 </div>
 </div>
-
-<!-- INFO FOOTER -->
-<div class="bg-blue-50 rounded-2xl p-4 mt-6 flex gap-3">
-<i class="fas fa-shield-alt text-blue-500 mt-1"></i>
-<div class="text-xs text-gray-600"><b>INGEX Argentina</b> - Productores Asesores de Seguros Matriculados<br>Atención personalizada • Cotizaciones en el día • Gestión de siniestros 24hs<br><br><b>Horario:</b> Lun a Vie 9 a 18hs | <b>Emergencias:</b> 24hs por WhatsApp</div>
 </div>
 
-<button onclick="location.reload()" class="w-full mt-6 bg-white border p-3 rounded-xl text-sm text-gray-500">Cerrar sesión</button>
-</div>
-
-<!-- FORM NUEVA GESTION -->
 <div id="formBox" class="hidden max-w-md mx-auto px-4 py-6">
 <div class="bg-white rounded-2xl shadow-lg p-6">
 <button onclick="document.getElementById('formBox').classList.add('hidden');document.getElementById('clienteBox').classList.remove('hidden')" class="text-sm text-gray-500 mb-4"><i class="fas fa-arrow-left"></i> Volver</button>
-<h3 id="formTitulo" class="font-bold text-lg">Nueva Cotización</h3>
-<p class="text-xs text-gray-500 mb-4">Completá y te cotizamos en el día</p>
-<input id="nombre" placeholder="Nombre completo" class="border p-3 w-full rounded-xl mb-2">
-<input id="telefono" placeholder="WhatsApp" class="border p-3 w-full rounded-xl mb-2">
-<input id="email" placeholder="Email" class="border p-3 w-full rounded-xl mb-2">
-<select id="ramo" class="border p-3 w-full rounded-xl mb-2"><option>Automotor</option><option>Hogar / PH</option><option>Comercio / Consorcio</option><option>ART / Acc. Personales</option><option>Vida / Retiro</option><option>Otro</option></select>
-<input id="poliza" placeholder="Patente / Dirección / N° Póliza (si tenés)" class="border p-3 w-full rounded-xl mb-2">
-<textarea id="detalle" placeholder="Contanos qué necesitás asegurar... Marca, modelo, año, m2, etc." rows="4" class="border p-3 w-full rounded-xl mb-2"></textarea>
-<button onclick="enviar()" class="bg-gray-800 text-white w-full p-4 rounded-xl font-bold mt-2">ENVIAR A INGEX <i class="fas fa-paper-plane ml-2"></i></button>
-<div id="ok" class="hidden bg-green-50 border border-green-200 text-green-700 p-4 rounded-xl mt-4 text-center"><i class="fas fa-check-circle"></i> ¡Enviado! Te contactamos en breve.</div>
+<h3 id="formTitulo" class="font-bold text-lg"></h3>
+<input id="nombre" placeholder="Nombre" class="border p-3 w-full rounded-xl mt-3">
+<input id="telefono" placeholder="WhatsApp" class="border p-3 w-full rounded-xl mt-2">
+<input id="email" placeholder="Email" class="border p-3 w-full rounded-xl mt-2">
+<select id="ramo" class="border p-3 w-full rounded-xl mt-2"><option>Automotor</option><option>Hogar</option><option>Comercio</option><option>ART</option><option>Vida</option></select>
+<input id="poliza" placeholder="Patente / Póliza" class="border p-3 w-full rounded-xl mt-2">
+<textarea id="detalle" placeholder="Detalle..." rows="4" class="border p-3 w-full rounded-xl mt-2"></textarea>
+<button onclick="enviar()" class="bg-gray-800 text-white w-full p-4 rounded-xl font-bold mt-3">ENVIAR</button>
+<div id="ok" class="hidden bg-green-50 text-green-700 p-4 rounded-xl mt-4 text-center font-bold">✅ Enviado a INGEX!</div>
 </div>
 </div>
 
@@ -119,7 +92,7 @@ const WEB_APP_URL="https://script.google.com/macros/s/AKfycbxTdbnHQUVtW2zH4RI3Yn
 const TOKEN="INGEX_2026_SECURE_8xT9";const ADMIN_PASS="INGEX2026";
 async function login(){
  const dni=document.getElementById('dniLogin').value.trim();if(!dni)return;
- const msg=document.getElementById('msg');msg.innerText='Buscando tu cuenta...';msg.className='text-center mt-3 text-sm font-bold text-blue-500';
+ const msg=document.getElementById('msg');msg.innerText='Buscando...';
  try{
   const res=await fetch(`${WEB_APP_URL}?token=${TOKEN}&pass=${ADMIN_PASS}&t=${Date.now()}`);
   const txt=await res.text();let d=JSON.parse(txt);
@@ -131,29 +104,22 @@ async function login(){
     document.getElementById('clienteBox').classList.remove('hidden');
     document.getElementById('saludo').innerText='Hola, '+enc[1].split(' ')[0]+'! 👋';
     document.getElementById('cardDni').innerText=enc[2];
-    document.getElementById('txtEstado').innerText=enc[11]||'Activo';
-    document.getElementById('estadoGeneral').innerHTML=`<span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span> ${enc[11]||'Cuenta activa'}`;
+    document.getElementById('estadoGeneral').innerText=enc[11]||'Cuenta activa';
     document.getElementById('nombre').value=enc[1];document.getElementById('telefono').value=enc[3];document.getElementById('email').value=enc[4];
-    let html=`<div class="border rounded-xl p-4 flex justify-between items-center"><div><div class="font-bold text-sm">${enc[5]||'Gestión'} - ${enc[7]||''} ${enc[8]||''}</div><div class="text-xs text-gray-500 mt-1">${enc[9]||''}</div><div class="text-xs text-gray-400 mt-1"><i class="far fa-clock"></i> ${String(enc[0]).substring(0,10)} • Estado: <b>${enc[11]||'Pendiente'}</b></div></div><div class="text-right"><span class="bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded-full">${enc[11]||'Pendiente'}</span></div></div>`;
-    document.getElementById('listaGestiones').innerHTML=html;
-    document.getElementById('cantGestiones').innerText=sols.filter(r=>String(r[2]).replace(/\D/g,'')==dni.replace(/\D/g,'')).length+' gestiones';
+    document.getElementById('listaGestiones').innerHTML=`<div class="border rounded-xl p-4"><div class="font-bold text-sm">${enc[5]} - ${enc[7]} ${enc[8]}</div><div class="text-xs text-gray-500 mt-1">${enc[9]}</div><div class="text-xs text-gray-400 mt-1">${String(enc[0]).substring(0,10)} • <b>${enc[11]||'Pendiente'}</b></div></div>`;
+    document.getElementById('cardPolizas').innerText=sols.filter(r=>String(r[2]).replace(/\D/g,'')==dni.replace(/\D/g,'')).length;
   }else{
     document.getElementById('loginBox').classList.add('hidden');
     document.getElementById('formBox').classList.remove('hidden');
-    document.getElementById('formTitulo').innerText='¡Bienvenido a INGEX!';
-    msg.innerText='';
+    document.getElementById('formTitulo').innerText='Alta Nuevo Cliente';
   }
- }catch(err){msg.innerText='Error de conexión: '+err.message;msg.className='text-center mt-3 text-sm font-bold text-red-500';}
+ }catch(err){msg.innerText='Error: '+err.message;}
 }
-function mostrar(t){
- document.getElementById('clienteBox').classList.add('hidden');
- document.getElementById('formBox').classList.remove('hidden');
- document.getElementById('formTitulo').innerText=t=='cotizar'?'Nueva Cotización':t=='siniestro'?'Denuncia de Siniestro':'Contacto';
-}
+function mostrar(t){document.getElementById('clienteBox').classList.add('hidden');document.getElementById('formBox').classList.remove('hidden');document.getElementById('formTitulo').innerText=t=='cotizar'?'Nueva Cotización':'Denuncia de Siniestro';}
 async function enviar(){
  const data={token:TOKEN,nombre:document.getElementById('nombre').value,dni:document.getElementById('dniLogin').value,telefono:document.getElementById('telefono').value,email:document.getElementById('email').value,gestion:document.getElementById('formTitulo').innerText,ramo:document.getElementById('ramo').value,poliza:document.getElementById('poliza').value,detalle:document.getElementById('detalle').value};
  await fetch(WEB_APP_URL,{method:"POST",mode:"no-cors",body:JSON.stringify(data)});
- document.getElementById('ok').classList.remove('hidden');setTimeout(()=>{document.getElementById('formBox').classList.add('hidden');document.getElementById('clienteBox').classList.remove('hidden');document.getElementById('ok').classList.add('hidden');},2500);
+ document.getElementById('ok').classList.remove('hidden');setTimeout(()=>{document.getElementById('formBox').classList.add('hidden');document.getElementById('clienteBox').classList.remove('hidden');},2000);
 }
 </script>
 </body>
