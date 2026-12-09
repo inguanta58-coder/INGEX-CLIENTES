@@ -1,42 +1,105 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>INGEX ARGENTINA - Clientes</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INGEX - Clientes</title>
 <style>
-body{font-family:Arial;background:#f0f4f8;margin:0;padding:15px}
-.header{background:#0d2a54;color:white;padding:25px;border-radius:15px;text-align:center}
-.card{background:white;padding:20px;border-radius:12px;margin-top:15px;box-shadow:0 2px 6px rgba(0,0,0,0.1)}
-.btn{width:100%;padding:15px;border:none;border-radius:10px;color:white;font-weight:bold;font-size:16px;margin-top:10px}
-.blue{background:#2e86de}.red{background:#ee5253}.green{background:#10ac84}
-input,select{width:100%;padding:12px;margin-top:8px;border:1px solid #ccc;border-radius:8px}
+body{margin:0;font-family:Arial;background:#eef6ff}
+.header{background:#6aa9d5;color:white;padding:25px;text-align:center}
+.logo{font-size:30px;font-weight:900}
+.box{max-width:500px;margin:20px auto;background:white;padding:25px;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,0.1)}
+input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}
+button{background:#1a3c5e;color:white;padding:14px;width:100%;border:none;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:8px}
+.hidden{display:none}
+.info{background:#f0f7ff;padding:12px;border-radius:8px;margin:8px 0;font-size:14px}
+.ok{background:#d4edda;color:#155724;padding:12px;border-radius:8px;margin-top:10px;text-align:center;display:none}
 </style>
 </head>
 <body>
-<div class="header">
-<h1>INGEX ARGENTINA</h1>
-<p>San Miguel - Buenos Aires</p>
+<div class="header"><div class="logo">INGEX ARGENTINA</div><div>Acceso Clientes</div></div>
+
+<div class="box" id="loginBox">
+<h3>Ingresá con tu DNI</h3>
+<input id="dniLogin" placeholder="DNI sin puntos">
+<button onclick="login()">INGRESAR</button>
+<p id="msg"></p>
 </div>
 
-<div class="card">
-<h3>Cotización</h3>
-<input placeholder="Nombre">
-<input placeholder="DNI / Patente">
-<select><option>Automotor</option><option>Hogar</option><option>Industria</option><option>Vida</option></select>
-<button class="btn blue" onclick="window.open('https://wa.me/5491123456789?text=Hola%20INGEX%20quiero%20cotizar')">Enviar por WhatsApp</button>
+<div class="box hidden" id="clienteBox">
+<h3 id="saludo"></h3>
+<div id="datosCliente" class="info"></div>
+<button onclick="mostrar('cotizar')">+ Nueva Cotización</button>
+<button onclick="mostrar('siniestro')" style="background:#c0392b">Denunciar Siniestro</button>
+<button onclick="location.reload()" style="background:#888">Salir</button>
 </div>
 
-<div class="card">
-<h3>Siniestro</h3>
-<input placeholder="N° Poliza">
-<input placeholder="Que paso?">
-<button class="btn red" onclick="alert('Siniestro enviado. Te contactamos')">Reportar Siniestro</button>
+<div class="box hidden" id="formBox">
+<h3 id="formTitulo"></h3>
+<input id="nombre" placeholder="Nombre y Apellido">
+<input id="telefono" placeholder="WhatsApp">
+<input id="email" placeholder="Email">
+<select id="ramo"><option>Automotor</option><option>Hogar</option><option>Comercio</option><option>ART</option><option>Vida</option></select>
+<input id="poliza" placeholder="Patente / Dirección / Datos">
+<textarea id="detalle" placeholder="Detalle"></textarea>
+<button onclick="enviar()">ENVIAR</button>
+<div id="ok" class="ok">✅ Enviado! Ya figura en Admin.</div>
 </div>
 
-<div class="card">
-<h3>Contacto</h3>
-<button class="btn green" onclick="window.open('https://wa.me/5491123456789')">WhatsApp INGEX</button>
-</div>
+<script>
+const WEB_APP_URL = "PEGAR_AQUI_TU_LINK";
+let clienteActual = null;
+let base = [];
+
+function login(){
+ const dni = document.getElementById('dniLogin').value.trim();
+ if(!dni){alert('Pone DNI');return;}
+ document.getElementById('msg').innerText='Buscando...';
+ fetch(WEB_APP_URL).then(r=>r.json()).then(data=>{
+   base=data;
+   const encontrado = data.find(row => String(row[2]).replace(/\D/g,'') == dni.replace(/\D/g,''));
+   if(encontrado){
+     clienteActual = encontrado;
+     document.getElementById('loginBox').classList.add('hidden');
+     document.getElementById('clienteBox').classList.remove('hidden');
+     document.getElementById('saludo').innerText = 'Hola, ' + encontrado[1];
+     document.getElementById('datosCliente').innerHTML = `DNI: ${encontrado[2]}<br>Tel: ${encontrado[3]}<br>Email: ${encontrado[4]}<br>Última gestión: ${encontrado[5]} - ${encontrado[7]}`;
+     document.getElementById('nombre').value = encontrado[1];
+     document.getElementById('telefono').value = encontrado[3];
+     document.getElementById('email').value = encontrado[4];
+   } else {
+     // NO EXISTE -> derivar a cotización directa
+     document.getElementById('loginBox').classList.add('hidden');
+     document.getElementById('formBox').classList.remove('hidden');
+     document.getElementById('formTitulo').innerText = 'No estás registrado, generá tu primera cotización';
+     document.getElementById('nombre').value = '';
+     document.getElementById('telefono').value = '';
+     document.getElementById('email').value = '';
+     clienteActual = {dni:dni};
+   }
+ });
+}
+
+function mostrar(tipo){
+ document.getElementById('formBox').classList.remove('hidden');
+ document.getElementById('formTitulo').innerText = tipo=='cotizar' ? 'Nueva Cotización' : 'Denuncia de Siniestro';
+}
+
+function enviar(){
+ const data={
+   nombre:document.getElementById('nombre').value,
+   dni:document.getElementById('dniLogin').value,
+   telefono:document.getElementById('telefono').value,
+   email:document.getElementById('email').value,
+   gestion: document.getElementById('formTitulo').innerText.includes('Siniestro') ? 'Siniestro' : 'Cotización',
+   compania:"A definir", ramo:document.getElementById('ramo').value,
+   poliza:document.getElementById('poliza').value,
+   detalle:document.getElementById('detalle').value,
+   monto:"", asesor:"", vencimiento:"", obs:"Desde App Clientes - Login DNI"
+ };
+ fetch(WEB_APP_URL,{method:"POST",mode:"no-cors",body:JSON.stringify(data)}).then(()=>{
+   document.getElementById('ok').style.display='block';
+ });
+}
+</script>
 </body>
 </html>
