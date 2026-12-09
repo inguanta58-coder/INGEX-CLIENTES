@@ -6,25 +6,20 @@
 <style>
 body{margin:0;font-family:Arial;background:#eef6ff}
 .header{background:#6aa9d5;color:white;padding:25px;text-align:center}
-.logo{font-size:30px;font-weight:900}
-.box{max-width:500px;margin:20px auto;background:white;padding:25px;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,0.1)}
+.logo{font-size:30px;font-weight:900}.box{max-width:500px;margin:20px auto;background:white;padding:25px;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,0.1)}
 input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}
 button{background:#1a3c5e;color:white;padding:14px;width:100%;border:none;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:8px}
-.hidden{display:none}
-.info{background:#f0f7ff;padding:12px;border-radius:8px;margin:8px 0;font-size:14px}
-.ok{background:#d4edda;color:#155724;padding:12px;border-radius:8px;margin-top:10px;text-align:center;display:none}
+.hidden{display:none}.info{background:#f0f7ff;padding:12px;border-radius:8px;margin:8px 0;font-size:14px}.ok{background:#d4edda;color:#155724;padding:12px;border-radius:8px;margin-top:10px;text-align:center;display:none}
 </style>
 </head>
 <body>
 <div class="header"><div class="logo">INGEX ARGENTINA</div><div>Acceso Clientes</div></div>
-
 <div class="box" id="loginBox">
 <h3>Ingresá con tu DNI</h3>
-<input id="dniLogin" placeholder="DNI sin puntos">
+<input id="dniLogin" placeholder="DNI sin puntos - Ej: 30456789">
 <button onclick="login()">INGRESAR</button>
-<p id="msg"></p>
+<p id="msg" style="text-align:center;color:#666"></p>
 </div>
-
 <div class="box hidden" id="clienteBox">
 <h3 id="saludo"></h3>
 <div id="datosCliente" class="info"></div>
@@ -32,73 +27,44 @@ button{background:#1a3c5e;color:white;padding:14px;width:100%;border:none;border
 <button onclick="mostrar('siniestro')" style="background:#c0392b">Denunciar Siniestro</button>
 <button onclick="location.reload()" style="background:#888">Salir</button>
 </div>
-
 <div class="box hidden" id="formBox">
 <h3 id="formTitulo"></h3>
 <input id="nombre" placeholder="Nombre y Apellido">
 <input id="telefono" placeholder="WhatsApp">
 <input id="email" placeholder="Email">
-<select id="ramo"><option>Automotor</option><option>Hogar</option><option>Comercio</option><option>ART</option><option>Vida</option></select>
-<input id="poliza" placeholder="Patente / Dirección / Datos">
+<select id="ramo"><option>Automotor</option><option>Hogar</option><option>Comercio</option><option>ART</option><option>Vida</option><option>Otro</option></select>
+<input id="poliza" placeholder="Patente / Póliza / Dirección">
 <textarea id="detalle" placeholder="Detalle"></textarea>
-<button onclick="enviar()">ENVIAR</button>
+<button onclick="enviar()">ENVIAR SOLICITUD</button>
 <div id="ok" class="ok">✅ Enviado! Ya figura en Admin.</div>
 </div>
-
 <script>
-const WEB_APP_URL = "PEGAR_AQUI_TU_LINK";
-let clienteActual = null;
-let base = [];
-
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxTdbnHQUVtW2zH4RI3YnMvQUYuGU8IeZ097gbZTBJysPoW2I_9W8tm-wZKGMNtUDlxUA/exec";
+let base=[];
 function login(){
- const dni = document.getElementById('dniLogin').value.trim();
+ const dni=document.getElementById('dniLogin').value.trim();
  if(!dni){alert('Pone DNI');return;}
- document.getElementById('msg').innerText='Buscando...';
+ document.getElementById('msg').innerText='Buscando en INGEX DB...';
  fetch(WEB_APP_URL).then(r=>r.json()).then(data=>{
    base=data;
-   const encontrado = data.find(row => String(row[2]).replace(/\D/g,'') == dni.replace(/\D/g,''));
-   if(encontrado){
-     clienteActual = encontrado;
+   const enc=data.find(row=>String(row[2]).replace(/\D/g,'')==dni.replace(/\D/g,''));
+   if(enc){
      document.getElementById('loginBox').classList.add('hidden');
      document.getElementById('clienteBox').classList.remove('hidden');
-     document.getElementById('saludo').innerText = 'Hola, ' + encontrado[1];
-     document.getElementById('datosCliente').innerHTML = `DNI: ${encontrado[2]}<br>Tel: ${encontrado[3]}<br>Email: ${encontrado[4]}<br>Última gestión: ${encontrado[5]} - ${encontrado[7]}`;
-     document.getElementById('nombre').value = encontrado[1];
-     document.getElementById('telefono').value = encontrado[3];
-     document.getElementById('email').value = encontrado[4];
-   } else {
-     // NO EXISTE -> derivar a cotización directa
+     document.getElementById('saludo').innerText='Hola, '+enc[1];
+     document.getElementById('datosCliente').innerHTML=`DNI: ${enc[2]}<br>Tel: ${enc[3]}<br>Email: ${enc[4]}<br>Última: ${enc[5]} - ${enc[7]} - ${enc[8]}`;
+     document.getElementById('nombre').value=enc[1];document.getElementById('telefono').value=enc[3];document.getElementById('email').value=enc[4];
+   }else{
      document.getElementById('loginBox').classList.add('hidden');
      document.getElementById('formBox').classList.remove('hidden');
-     document.getElementById('formTitulo').innerText = 'No estás registrado, generá tu primera cotización';
-     document.getElementById('nombre').value = '';
-     document.getElementById('telefono').value = '';
-     document.getElementById('email').value = '';
-     clienteActual = {dni:dni};
+     document.getElementById('formTitulo').innerText='No estás registrado, generá tu primera cotización';
    }
- });
+ }).catch(()=>{document.getElementById('msg').innerText='Error, probá de nuevo';});
 }
-
-function mostrar(tipo){
- document.getElementById('formBox').classList.remove('hidden');
- document.getElementById('formTitulo').innerText = tipo=='cotizar' ? 'Nueva Cotización' : 'Denuncia de Siniestro';
-}
-
+function mostrar(tipo){document.getElementById('formBox').classList.remove('hidden');document.getElementById('formTitulo').innerText=tipo=='cotizar'?'Nueva Cotización':'Denuncia de Siniestro';}
 function enviar(){
- const data={
-   nombre:document.getElementById('nombre').value,
-   dni:document.getElementById('dniLogin').value,
-   telefono:document.getElementById('telefono').value,
-   email:document.getElementById('email').value,
-   gestion: document.getElementById('formTitulo').innerText.includes('Siniestro') ? 'Siniestro' : 'Cotización',
-   compania:"A definir", ramo:document.getElementById('ramo').value,
-   poliza:document.getElementById('poliza').value,
-   detalle:document.getElementById('detalle').value,
-   monto:"", asesor:"", vencimiento:"", obs:"Desde App Clientes - Login DNI"
- };
- fetch(WEB_APP_URL,{method:"POST",mode:"no-cors",body:JSON.stringify(data)}).then(()=>{
-   document.getElementById('ok').style.display='block';
- });
+ const data={nombre:document.getElementById('nombre').value,dni:document.getElementById('dniLogin').value,telefono:document.getElementById('telefono').value,email:document.getElementById('email').value,gestion:document.getElementById('formTitulo').innerText.includes('Siniestro')?'Siniestro':'Cotización',compania:"",ramo:document.getElementById('ramo').value,poliza:document.getElementById('poliza').value,detalle:document.getElementById('detalle').value,monto:"",asesor:"",vencimiento:"",obs:"Desde App Clientes"};
+ fetch(WEB_APP_URL,{method:"POST",mode:"no-cors",body:JSON.stringify(data)}).then(()=>{document.getElementById('ok').style.display='block';setTimeout(()=>location.reload(),2000);});
 }
 </script>
 </body>
