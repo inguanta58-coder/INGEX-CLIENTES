@@ -4,50 +4,40 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INGEX - Clientes</title>
 <style>
-body{margin:0;font-family:Arial;background:#eef6ff}
-.header{background:#6aa9d5;color:white;padding:22px;text-align:center}
-.logo{font-size:28px;font-weight:900}.box{max-width:520px;margin:18px auto;background:white;padding:22px;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,.1)}
-input,select,textarea{width:100%;padding:11px;margin:7px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}
-button{background:#1a3c5e;color:white;padding:13px;width:100%;border:none;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:7px}
-.hidden{display:none}.info{background:#f0f7ff;padding:10px;border-radius:8px;margin:8px 0;font-size:13px}.ok{background:#d4edda;color:#155724;padding:10px;border-radius:8px;margin-top:10px;text-align:center;display:none}
-.poliza-card{border:1px solid #dbeafe;padding:10px;border-radius:8px;margin:6px 0;background:#f8fafc}
+body{margin:0;font-family:Arial;background:#eef6ff}.header{background:#6aa9d5;color:white;padding:22px;text-align:center}.logo{font-size:28px;font-weight:900}.box{max-width:520px;margin:18px auto;background:white;padding:22px;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,.1)}input,select,textarea{width:100%;padding:11px;margin:7px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}button{background:#1a3c5e;color:white;padding:13px;width:100%;border:none;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:7px}.hidden{display:none}.info{background:#f0f7ff;padding:10px;border-radius:8px;margin:8px 0;font-size:13px}.ok{background:#d4edda;color:#155724;padding:10px;border-radius:8px;margin-top:10px;text-align:center;display:none}
 </style>
 </head>
 <body>
 <div class="header"><div class="logo">INGEX ARGENTINA</div><div>Portal Clientes</div></div>
-<div class="box" id="loginBox"><h3>Ingresá tu DNI</h3><input id="dniLogin" placeholder="DNI sin puntos"><button onclick="login()">INGRESAR</button><p id="msg" style="text-align:center"></p></div>
+<div class="box" id="loginBox"><h3>Ingresá tu DNI</h3><input id="dniLogin" placeholder="DNI sin puntos" value="41365167"><button onclick="login()">INGRESAR</button><p id="msg" style="text-align:center;color:#555;margin-top:10px"></p></div>
 <div class="box hidden" id="clienteBox"><h3 id="saludo"></h3><div id="datosCliente" class="info"></div><div id="misPolizas"></div><button onclick="mostrar('cotizar')">+ Nueva Cotización</button><button onclick="mostrar('siniestro')" style="background:#c0392b">Denunciar Siniestro con Fotos</button><button onclick="location.reload()" style="background:#888">Salir</button></div>
-<div class="box hidden" id="formBox"><h3 id="formTitulo"></h3><input id="nombre" placeholder="Nombre"><input id="telefono" placeholder="WhatsApp"><input id="email" placeholder="Email"><select id="ramo"><option>Automotor</option><option>Hogar</option><option>Comercio</option><option>ART</option><option>Vida</option></select><input id="poliza" placeholder="N° Póliza / Patente"><textarea id="detalle" placeholder="Detalle"></textarea><input type="file" id="fotos" multiple accept="image/*"><button onclick="enviar()">ENVIAR</button><div id="ok" class="ok">✅ Enviado!</div></div>
+<div class="box hidden" id="formBox"><h3 id="formTitulo"></h3><input id="nombre" placeholder="Nombre"><input id="telefono" placeholder="WhatsApp"><input id="email" placeholder="Email"><select id="ramo"><option>Automotor</option><option>Hogar</option><option>Comercio</option></select><input id="poliza" placeholder="Póliza"><textarea id="detalle" placeholder="Detalle"></textarea><button onclick="enviar()">ENVIAR</button><div id="ok" class="ok">✅ Enviado!</div></div>
 <script>
 const WEB_APP_URL="https://script.google.com/macros/s/AKfycbxTdbnHQUVtW2zH4RI3YnMvQUYuGU8IeZ097gbZTBJysPoW2I_9W8tm-wZKGMNtUDlxUA/exec";
 const TOKEN="INGEX_2026_SECURE_8xT9";const ADMIN_PASS="INGEX2026";
-let polizasCliente=[];
-function login(){
+async function login(){
  const dni=document.getElementById('dniLogin').value.trim();if(!dni)return;
- document.getElementById('msg').innerText='Buscando...';
- fetch(`${WEB_APP_URL}?token=${TOKEN}&pass=${ADMIN_PASS}`).then(r=>r.json()).then(d=>{
-   const sols=d.solicitudes.slice(1);const pols=d.polizas.slice(1);
-   const enc=sols.find(r=>String(r[2]).replace(/\D/g,'')==dni.replace(/\D/g,''));
-   polizasCliente=pols.filter(r=>String(r[0]).replace(/\D/g,'')==dni.replace(/\D/g,''));
-   if(enc||polizasCliente.length>0){
-     document.getElementById('loginBox').classList.add('hidden');document.getElementById('clienteBox').classList.remove('hidden');
-     document.getElementById('saludo').innerText='Hola, '+(enc?enc[1]:polizasCliente[0][1]);
-     document.getElementById('datosCliente').innerHTML=`DNI: ${dni}<br>Pólizas: ${polizasCliente.length}`;
-     let html='';polizasCliente.forEach(p=>{html+=`<div class="poliza-card"><b>${p[2]}</b> - ${p[3]} - ${p[4]}<br>${p[5]} al ${p[6]}<br>${p[7]}</div>`;});
-     document.getElementById('misPolizas').innerHTML=html||'';
-     if(enc){document.getElementById('nombre').value=enc[1];document.getElementById('telefono').value=enc[3];document.getElementById('email').value=enc[4];}
-   }else{document.getElementById('loginBox').classList.add('hidden');document.getElementById('formBox').classList.remove('hidden');document.getElementById('formTitulo').innerText='Alta cotización';}
- });
+ const msg=document.getElementById('msg');msg.innerText='Buscando en INGEX DB...';
+ try{
+  const res=await fetch(`${WEB_APP_URL}?token=${TOKEN}&pass=${ADMIN_PASS}`);
+  const text=await res.text();
+  console.log(text);
+  let d;try{d=JSON.parse(text);}catch(e){msg.innerText='Error: Apps Script no devolvió JSON. Re-implementá. Respuesta: '+text.substring(0,100);return;}
+  if(d.error){msg.innerText='Error: '+d.error+' - Re-implementá Apps Script como Cualquier persona';return;}
+  const sols=d.solicitudes.slice(1);
+  const enc=sols.find(r=>String(r[2]).replace(/\D/g,'')==dni.replace(/\D/g,''));
+  if(enc){
+    document.getElementById('loginBox').classList.add('hidden');document.getElementById('clienteBox').classList.remove('hidden');
+    document.getElementById('saludo').innerText='Hola, '+enc[1];
+    document.getElementById('datosCliente').innerHTML=`DNI: ${enc[2]}<br>Tel: ${enc[3]}<br>Encontrado OK`;
+    document.getElementById('nombre').value=enc[1];
+  }else{
+    document.getElementById('loginBox').classList.add('hidden');document.getElementById('formBox').classList.remove('hidden');document.getElementById('formTitulo').innerText='No estás registrado, alta cotización';
+  }
+ }catch(err){msg.innerText='Error de conexión: '+err.message+' - Verifica que implementaste como Cualquier persona';}
 }
-function mostrar(t){document.getElementById('formBox').classList.remove('hidden');document.getElementById('formTitulo').innerText=t=='cotizar'?'Nueva Cotización':'Denuncia Siniestro';}
-async function enviar(){
- const files=document.getElementById('fotos').files;let fotosUrls=[];
- for(let f of files){const b64=await toBase64(f);const res=await fetch(WEB_APP_URL,{method:"POST",body:JSON.stringify({token:TOKEN,tipo:"foto",base64:b64.split(',')[1],nombre:f.name})}).then(r=>r.json());if(res.url)fotosUrls.push(res.url);}
- const data={token:TOKEN,nombre:document.getElementById('nombre').value,dni:document.getElementById('dniLogin').value,telefono:document.getElementById('telefono').value,email:document.getElementById('email').value,gestion:document.getElementById('formTitulo').innerText.includes('Siniestro')?'Siniestro':'Cotización',ramo:document.getElementById('ramo').value,poliza:document.getElementById('poliza').value,detalle:document.getElementById('detalle').value+ (fotosUrls.length?` Fotos: ${fotosUrls.join(', ')}`:''),obs:"App PRO"};
- await fetch(WEB_APP_URL,{method:"POST",mode:"no-cors",body:JSON.stringify(data)});
- document.getElementById('ok').style.display='block';setTimeout(()=>location.reload(),2500);
-}
-function toBase64(file){return new Promise((res,rej)=>{const r=new FileReader();r.readAsDataURL(file);r.onload=()=>res(r.result);r.onerror=rej;});}
+function mostrar(t){document.getElementById('formBox').classList.remove('hidden');document.getElementById('formTitulo').innerText=t;}
+function enviar(){const data={token:TOKEN,nombre:document.getElementById('nombre').value,dni:document.getElementById('dniLogin').value,telefono:document.getElementById('telefono').value,email:document.getElementById('email').value,gestion:'Cotización',ramo:document.getElementById('ramo').value,poliza:document.getElementById('poliza').value,detalle:document.getElementById('detalle').value};fetch(WEB_APP_URL,{method:"POST",mode:"no-cors",body:JSON.stringify(data)}).then(()=>{document.getElementById('ok').style.display='block';});}
 </script>
 </body>
 </html>
