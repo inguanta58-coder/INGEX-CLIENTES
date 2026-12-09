@@ -1,0 +1,16 @@
+{
+  "name": "INGEX Clientes",
+  "short_name": "INGEX",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjEwMCIgZmlsbD0iIzBmMTcyYSIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1NiAyNTYpIj48cGF0aCBkPSJNIDAgLTkwIEwgMzAgLTkwIEwgMzAgLTcwIEwgMTIwIC03MCBMIDEyMCAtNTAgTCAtMTIwIC01MCBMIC0xMjAgLTcwIEwgLTQwIC03MCBMIC00MCAtOTAgWiIgZmlsbD0id2hpdGUiLz48cGF0aCBkPSJNIDAgLTYwIEwgNDAgLTYwIEwgNDAgNjAgTCAzMCA2MCBMIDMwIDgwIEwgMzAgMTAwIEwgMzAgMTIwIEwgLTEyMCAxMjAgTCAtMTIwIDEwMCBMIC0zMCAxMDAgTCAtMzAgODAgTCAtMzAgNjAgTCAtNDAgNjAgTCAtNDAgLTYwIFoiIGZpbGw9IndoaXRlIi8+PC9nPjwvc3ZnPg==",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
