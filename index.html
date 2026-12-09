@@ -1,179 +1,137 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INGEX | Portal Clientes</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;font-family:'Inter',system-ui}body{margin:0;background:#f5f7fb;color:#0f172a}
-.top{background:linear-gradient(135deg,#0f172a,#1e3a5f);color:#fff;padding:20px;display:flex;justify-content:space-between;position:sticky;top:0;z-index:10}
-.card{max-width:580px;margin:18px auto;background:#fff;border-radius:28px;padding:24px;box-shadow:0 12px 40px rgba(0,0,0,.08);border:1px solid #eef2f7}
-.btn{width:100%;padding:16px;border:0;border-radius:16px;font-weight:800;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:.2s}
-.btn-dark{background:#0f172a;color:#fff;box-shadow:0 8px 20px rgba(15,23,42,.2)} .btn-dark:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(15,23,42,.3)}
-.btn-blue{background:#2563eb;color:#fff} .btn-green{background:#059669;color:#fff} .btn-light{background:#f1f5f9;color:#0f172a}
-.btn-action{padding:12px 16px;border-radius:12px;font-size:13px;font-weight:700;border:1px solid #e2e8f0;background:#fff;display:flex;align-items:center;gap:8px;cursor:pointer}
-.btn-action:hover{background:#0f172a;color:#fff;border-color:#0f172a}
-.input{width:100%;padding:14px 16px;border:2px solid #e2e8f0;border-radius:14px;margin:6px 0}
-.tabs{display:flex;gap:8px;overflow:auto;margin:14px 0} .tab{padding:10px 16px;background:#f1f5f9;border-radius:100px;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap} .tab.active{background:#0f172a;color:#fff}
-.item{border:1px solid #eef2f7;border-radius:20px;padding:18px;margin-bottom:14px;background:#fff;position:relative}
-.badge{padding:5px 10px;border-radius:100px;font-size:11px;font-weight:800} .pend{background:#fef3c7;color:#92400e} .ok{background:#dcfce7;color:#166534}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.credencial{background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 100%);color:#fff;border-radius:20px;padding:20px;position:relative}
+*{box-sizing:border-box;font-family:Inter,system-ui}body{margin:0;background:#f5f7fb}
+.top{background:#0f172a;color:#fff;padding:18px;display:flex;justify-content:space-between;position:sticky;top:0;z-index:10}
+.card{max-width:600px;margin:16px auto;background:#fff;border-radius:24px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.08);border:1px solid #eef2f7}
+.input{width:100%;padding:14px;border:2px solid #e2e8f0;border-radius:14px;margin:6px 0}
+.btn{width:100%;padding:15px;border:0;border-radius:14px;font-weight:800;cursor:pointer}
+.btn-dark{background:#0f172a;color:#fff} .btn-whats{background:#25D366;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.action{border:1px solid #e2e8f0;border-radius:20px;padding:18px;text-align:center;cursor:pointer;background:#fff;transition:.2s}
+.action:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(0,0,0,.08);border-color:#0f172a}
+.action b{display:block;margin-top:8px;font-size:13px} .action span{font-size:22px}
+.badge{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800} .pend{background:#fef3c7} .ok{background:#dcfce7}
+.item{border:1px solid #eef2f7;border-radius:16px;padding:14px;margin-bottom:10px}
 .hidden{display:none}
 </style>
 </head>
 <body>
-<div class="top">
-<div><b style="letter-spacing:1px">INGEX</b> ARGENTINA<br><small style="opacity:.7">Portal Clientes Privado 🔒 Seguro</small></div>
-<div style="text-align:right"><small style="opacity:.6">DNI</small><div id="dniTop" style="font-weight:800">—</div></div>
-</div>
+<div class="top"><div><b>INGEX ARGENTINA</b><br><small style="opacity:.7">Portal Privado Seguro 🔒</small></div><div style="text-align:right"><small>DNI</small><div id="dniTop" style="font-weight:800">-</div></div></div>
 
 <div class="card" id="login">
-<h1 style="text-align:center;margin:0">Portal INGEX</h1>
-<p style="text-align:center;color:#64748b">Solo ves tu información. 100% seguro.</p>
-<input id="dni" class="input" placeholder="Ingresá tu DNI sin puntos" inputmode="numeric">
-<button class="btn btn-dark" onclick="entrar()">🔒 Ingresar seguro →</button>
+<h2 style="text-align:center;margin:0">Ingresá seguro</h2>
+<p style="text-align:center;color:#64748b;font-size:13px">DNI + últimos 4 dígitos de tu WhatsApp. Solo vos sabés ese código.</p>
+<input id="dni" class="input" placeholder="DNI sin puntos" inputmode="numeric">
+<input id="code" class="input" placeholder="Últimos 4 dígitos de tu WhatsApp (ej: 4829)" inputmode="numeric" maxlength="4">
+<button class="btn btn-dark" onclick="entrar()">🔒 Ingresar seguro</button>
 <div id="msg" style="text-align:center;color:#e11d48;margin-top:10px;font-weight:700"></div>
 </div>
 
 <div class="card hidden" id="panel">
-<h2 id="hola" style="margin:0"></h2>
-<small id="sub" style="color:#64748b"></small>
+<h2 id="hola" style="margin:0"></h2><small id="sub" style="color:#64748b"></small>
 
-<div class="tabs">
-<div class="tab active" onclick="showTab('mis',this)">📋 Mis trámites</div>
-<div class="tab" onclick="showTab('cot',this)">🚗 Cotizar</div>
-<div class="tab" onclick="showTab('sin',this)">🚨 Siniestro</div>
-<div class="tab" onclick="showTab('docs',this)">📄 Documentos</div>
+<div class="grid" style="margin-top:18px">
+<div class="action" onclick="openForm('Cotizar')"><span>🚗</span><b>COTIZAR</b></div>
+<div class="action" onclick="openForm('Siniestro')"><span>🚨</span><b>GENERAR SINIESTRO</b></div>
+<div class="action" onclick="openForm('Solicitar Recibo')"><span>🧾</span><b>SOLICITAR RECIBO</b></div>
+<div class="action" onclick="openForm('Solicitar Póliza')"><span>📄</span><b>SOLICITAR PÓLIZA</b></div>
+<div class="action" onclick="openForm('Solicitar Carnet')"><span>🪪</span><b>CARNET CIRCULACIÓN</b></div>
+<div class="action" onclick="openForm('Solicitar Grúa')"><span>🚛</span><b>SOLICITAR GRÚA</b></div>
+<div class="action" onclick="openForm('Reclamo')"><span>⚠️</span><b>GENERAR RECLAMO</b></div>
+<div class="action" onclick="showTramites()"><span>📋</span><b>MIS TRÁMITES</b></div>
+<div class="action" onclick="window.open('https://wa.me/5491123456789?text=Hola%20INGEX%20Área%20Comercial','_blank')"><span>💼</span><b>ÁREA COMERCIAL</b></div>
+<div class="action" onclick="window.open('https://wa.me/5491123456789?text=Hola%20INGEX%20Cobranzas','_blank')"><span>💳</span><b>ÁREA COBRANZAS</b></div>
 </div>
 
-<div id="tab-mis"><div id="lista"></div></div>
-
-<div id="tab-docs" class="hidden">
-<h3>📄 Tus documentos</h3>
-<p style="color:#64748b;font-size:13px">Acá tenés tus recibos y pólizas. Botones que funcionan de verdad.</p>
-<div id="docsList"></div>
+<div id="formBox" class="hidden" style="margin-top:20px;border-top:1px solid #eef2f7;padding-top:16px">
+<h3 id="formTitle"></h3>
+<input id="fPoliza" class="input" placeholder="Póliza / Patente (si aplica)">
+<textarea id="fDetalle" class="input" placeholder="Detalle..."></textarea>
+<input id="fFoto" type="file" accept="image/*" class="input hidden">
+<button class="btn btn-dark" onclick="enviar()">Enviar solicitud</button>
+<div id="fMsg" style="text-align:center;margin-top:8px;font-weight:700"></div>
+<button class="btn" style="background:#f1f5f9;margin-top:8px" onclick="closeForm()">Volver al panel</button>
 </div>
 
-<div id="tab-cot" class="hidden">
-<h3>Nueva cotización</h3>
-<select id="ramoCot" class="input"><option>Automotor</option><option>Hogar</option><option>Moto</option><option>Comercio</option></select>
-<input id="patenteCot" class="input" placeholder="Patente / Dirección">
-<textarea id="detalleCot" class="input" placeholder="Detalle..."></textarea>
-<button class="btn btn-dark" onclick="enviarCot()">Solicitar cotización</button><div id="msgCot"></div>
-</div>
-
-<div id="tab-sin" class="hidden">
-<h3>Reportar siniestro</h3>
-<input id="polizaSin" class="input" placeholder="Póliza / Patente">
-<textarea id="detalleSin" class="input" placeholder="Qué pasó..."></textarea>
-<input id="foto1" type="file" accept="image/*" class="input"><input id="foto2" type="file" accept="image/*" class="input">
-<button class="btn btn-dark" onclick="enviarSiniestro()">Enviar siniestro</button><div id="msgSin"></div>
+<div id="tramitesBox" class="hidden" style="margin-top:20px">
+<h3>📋 Mis trámites y seguimiento de siniestros</h3>
+<div id="lista"></div>
 </div>
 </div>
 
 <script>
-const TOKEN = "INGEX_2026_SECURE_8xT9_M6vLq2";
-const API_URL = "https://script.google.com/macros/s/AKfycbzsJi_tY0nAVsEFy9QEEBXrFSUSy_0q1W8IpAgwown6BwKtwuA9zI0-73uwZcrnBabD2A/exec";
-let DNI_ACTUAL="", MIS=[];
+const TOKEN="INGEX_2026_SECURE_8xT9_M6vLq2";
+const API_URL="https://script.google.com/macros/s/AKfycbzsJi_tY0nAVsEFy9QEEBXrFSUSy_0q1W8IpAgwown6BwKtwuA9zI0-73uwZcrnBabD2A/exec";
+let DNI="",CODE="",MIS=[],GESTION_ACTUAL="";
 
 async function entrar(){
-  const dni=document.getElementById('dni').value.replace(/\D/g,'');
-  if(dni.length<7){document.getElementById('msg').innerText="DNI inválido";return;}
+  DNI=document.getElementById('dni').value.replace(/\D/g,'');
+  CODE=document.getElementById('code').value.replace(/\D/g,'');
+  if(DNI.length<7||CODE.length<4){document.getElementById('msg').innerText="Completá DNI y 4 dígitos";return;}
   document.getElementById('msg').innerText="Verificando...";
-  const r=await fetch(`${API_URL}?token=${TOKEN}&dni=${dni}`);
-  const data=await r.json();
-  if(data.error){document.getElementById('msg').innerText=data.error;return;}
-  DNI_ACTUAL=dni; MIS=data;
-  document.getElementById('login').classList.add('hidden');
-  document.getElementById('panel').classList.remove('hidden');
-  document.getElementById('dniTop').innerText=dni;
-  document.getElementById('hola').innerText='Hola, '+(data[0]?.[1]?.split(' ')[0]||'Cliente')+' 👋';
-  document.getElementById('sub').innerText=data.length+' trámites • Seguro pleno';
-  render();
+  try{
+    const r=await fetch(`${API_URL}?token=${TOKEN}&dni=${DNI}&code=${CODE}`);
+    const data=await r.json();
+    if(data.error){document.getElementById('msg').innerText=data.error;return;}
+    MIS=data;
+    document.getElementById('login').classList.add('hidden');
+    document.getElementById('panel').classList.remove('hidden');
+    document.getElementById('dniTop').innerText=DNI;
+    document.getElementById('hola').innerText='Hola, '+(data[0]?.[1]?.split(' ')[0]||'Matias')+' 👋';
+    document.getElementById('sub').innerText=data.length+' trámites • Acceso seguro con código';
+    renderTramites();
+  }catch(e){document.getElementById('msg').innerText="Error: "+e.message;}
 }
 
-function render(){
-  const lista=document.getElementById('lista');
-  const docs=document.getElementById('docsList');
-  lista.innerHTML=MIS.map((row,idx)=>`
-    <div class="item">
-      <div style="display:flex;justify-content:space-between"><b>${row[5]||'Gestión'} • ${row[7]}</b><span class="badge ${String(row[11]).includes('Pend')?'pend':'ok'}">${row[11]||'Pendiente'}</span></div>
-      <small style="color:#64748b">${new Date(row[0]).toLocaleDateString('es-AR')} • ${row[6]||'Compañía a confirmar'} • Póliza: ${row[8]||'En gestión'}</small>
-      <div style="margin-top:8px;font-size:13px">${row[9]||''}</div>
-      <div class="actions">
-        <button class="btn-action" onclick="pdfRecibo(${idx})">🧾 Ver Recibo / Cupón</button>
-        <button class="btn-action" onclick="pdfPoliza(${idx})">📄 Ver Póliza PDF</button>
-        <button class="btn-action" onclick="solicitarCupon(${idx})">💳 Solicitar cupón de pago</button>
-      </div>
-    </div>
-  `).join('');
-
-  docs.innerHTML = MIS.length ? MIS.map((row,idx)=>`
-    <div class="item" style="display:flex;justify-content:space-between;align-items:center">
-      <div><b>${row[7]} - ${row[8]||'En gestión'}</b><br><small>${row[5]} • ${row[11]}</small></div>
-      <div style="display:flex;gap:6px">
-        <button class="btn-action" onclick="pdfRecibo(${idx})">Recibo</button>
-        <button class="btn-action" style="background:#0f172a;color:#fff" onclick="pdfPoliza(${idx})">Póliza</button>
-      </div>
-    </div>
-  `).join('') : '<small>Sin documentos aún</small>';
+function openForm(g){
+  GESTION_ACTUAL=g;
+  document.getElementById('tramitesBox').classList.add('hidden');
+  document.getElementById('formBox').classList.remove('hidden');
+  document.getElementById('formTitle').innerText=g;
+  document.getElementById('fFoto').classList.toggle('hidden', g!=='Siniestro' && g!=='Reclamo');
+  window.scrollTo(0,300);
 }
 
-function pdfRecibo(i){
-  const row=MIS[i]; const {jsPDF}=window.jspdf; const doc=new jsPDF();
-  doc.setFillColor(15,23,42); doc.rect(0,0,210,35,'F');
-  doc.setTextColor(255,255,255); doc.setFontSize(18); doc.text('INGEX ARGENTINA - Recibo / Cupón de Pago',10,20);
-  doc.setTextColor(0,0,0); doc.setFontSize(12);
-  doc.text(`Titular: ${row[1]} - DNI ${row[2]}`,10,50);
-  doc.text(`Ramo: ${row[7]} - Póliza: ${row[8]||'En gestión'}`,10,60);
-  doc.text(`Compañía: ${row[6]||'A confirmar'} - Gestión: ${row[5]}`,10,70);
-  doc.text(`Estado: ${row[11]} - Fecha: ${new Date(row[0]).toLocaleDateString('es-AR')}`,10,80);
-  doc.text(`Detalle: ${(row[9]||'').substring(0,80)}`,10,90);
-  doc.setFontSize(10); doc.text('Este recibo es comprobante de solicitud. Válido con DNI. INGEX Argentina.',10,120);
-  doc.save(`Recibo-INGEX-${row[2]}-${row[8]||i}.pdf`);
+function closeForm(){document.getElementById('formBox').classList.add('hidden');}
+function showTramites(){closeForm();document.getElementById('tramitesBox').classList.remove('hidden');renderTramites();}
+
+function renderTramites(){
+  const el=document.getElementById('lista');
+  if(!MIS.length){el.innerHTML='<small>Sin trámites aún. Usá los botones de arriba.</small>';return;}
+  el.innerHTML=MIS.map(row=>{
+    const estado=row[11]||'Pendiente';
+    const pdf=row[14]||''; // Link PDF real que sube admin
+    return `<div class="item">
+      <div style="display:flex;justify-content:space-between"><b>${row[5]} • ${row[7]}</b><span class="badge ${estado.includes('Pend')?'pend':'ok'}">${estado}</span></div>
+      <small style="color:#64748b">${new Date(row[0]).toLocaleDateString('es-AR')} • Póliza: ${row[8]||'-'}</small><br>
+      <small>${row[9]||''}</small><br>
+      ${pdf.startsWith('http') ? `<a href="${pdf}" target="_blank" style="display:inline-block;margin-top:8px;background:#0f172a;color:#fff;padding:8px 12px;border-radius:10px;text-decoration:none;font-weight:700;font-size:12px">📄 Ver PDF Real</a>` : '<small style="color:#e11d48">⏳ En gestión por INGEX - te avisamos por WhatsApp</small>'}
+    </div>`;
+  }).join('');
 }
 
-function pdfPoliza(i){
-  const row=MIS[i]; const {jsPDF}=window.jspdf; const doc=new jsPDF();
-  doc.setFillColor(15,23,42); doc.rect(0,0,210,40,'F');
-  doc.setTextColor(255,255,255); doc.setFontSize(20); doc.text('INGEX - Póliza Digital',10,25);
-  doc.setTextColor(0,0,0); doc.setFontSize(13);
-  doc.text(`Titular: ${row[1]}`,10,55); doc.text(`DNI: ${row[2]}`,10,65);
-  doc.text(`Ramo: ${row[7]}`,10,75); doc.text(`Póliza / Patente: ${row[8]||'En gestión'}`,10,85);
-  doc.text(`Compañía: ${row[6]||'A confirmar'}`,10,95); doc.text(`Vigencia: ${row[13]||'A confirmar'}`,10,105);
-  doc.text(`Asesor: ${row[12]||'INGEX'} - Estado: ${row[11]}`,10,115);
-  doc.setFontSize(10); doc.text('Credencial válida para circular. Presentar con DNI. Asistencia: INGEX Argentina.',10,140);
-  doc.save(`Poliza-INGEX-${row[2]}-${row[8]||i}.pdf`);
-}
-
-async function solicitarCupon(i){
-  const row=MIS[i];
-  const p={token:TOKEN,nombre:row[1],dni:DNI_ACTUAL,gestion:"Cupón Pago Solicitado",ramo:row[7],poliza:row[8],detalle:`Cliente solicita cupón/recibo de pago - Ramo ${row[7]} Poliza ${row[8]}`,obs:"Solicitado desde portal PRO - Recibo"};
-  await fetch(API_URL,{method:'POST',body:JSON.stringify(p)});
-  alert('✅ Cupón solicitado. Te llega por WhatsApp en 24hs');
-}
-
-function showTab(id,el){
-  document.querySelectorAll('[id^="tab-"]').forEach(d=>d.classList.add('hidden'));
-  document.getElementById('tab-'+id).classList.remove('hidden');
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active')); el.classList.add('active');
-}
-async function enviarCot(){
-  const p={token:TOKEN,nombre:MIS[0]?.[1]||"Cliente",dni:DNI_ACTUAL,gestion:"Cotización",ramo:document.getElementById('ramoCot').value,poliza:document.getElementById('patenteCot').value,detalle:document.getElementById('detalleCot').value};
-  await fetch(API_URL,{method:'POST',body:JSON.stringify(p)}); document.getElementById('msgCot').innerText="✅ Cotización enviada"; setTimeout(()=>location.reload(),1000);
-}
-async function enviarSiniestro(){
-  let urls=[]; for(let id of ['foto1','foto2']){
-    const f=document.getElementById(id).files[0]; if(!f) continue;
+async function enviar(){
+  const poliza=document.getElementById('fPoliza').value;
+  const detalle=document.getElementById('fDetalle').value;
+  if(!detalle){document.getElementById('fMsg').innerText="Contanos el detalle";return;}
+  document.getElementById('fMsg').innerText="Enviando...";
+  let fotoUrl="";
+  const f=document.getElementById('fFoto').files[0];
+  if(f){
     const b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f);});
     const rr=await fetch(API_URL,{method:'POST',body:JSON.stringify({token:TOKEN,tipo:"foto",base64:b64.split(',')[1],nombre:f.name})});
-    const jj=await rr.json(); if(jj.url) urls.push(jj.url);
+    const jj=await rr.json(); fotoUrl=jj.url||'';
   }
-  const p={token:TOKEN,nombre:MIS[0]?.[1]||"Cliente",dni:DNI_ACTUAL,gestion:"Siniestro",poliza:document.getElementById('polizaSin').value,detalle:document.getElementById('detalleSin').value+" Fotos: "+urls.join(' ')};
-  await fetch(API_URL,{method:'POST',body:JSON.stringify(p)}); document.getElementById('msgSin').innerText="✅ Siniestro enviado con fotos";
+  const payload={token:TOKEN,nombre:MIS[0]?.[1]||"Cliente",dni:DNI,telefono:MIS[0]?.[3]||"",gestion:GESTION_ACTUAL,ramo:"",poliza,detalle:detalle+(fotoUrl?` | Foto: ${fotoUrl}`:''),obs:"Solicitado desde portal PRO"};
+  const r=await fetch(API_URL,{method:'POST',body:JSON.stringify(payload)});
+  const j=await r.json();
+  document.getElementById('fMsg').innerText=j.ok ? "✅ Solicitud enviada! INGEX la resuelve en breve" : "Error";
+  if(j.ok){MIS.push([new Date(),MIS[0]?.[1]||"",DNI,"","",GESTION_ACTUAL,"","",poliza,detalle,"", "Pendiente","","", ""]); renderTramites();}
 }
 </script>
 </body>
