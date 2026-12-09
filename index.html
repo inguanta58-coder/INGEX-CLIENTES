@@ -1,21 +1,42 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INGEX ARGENTINA</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#8CB8D6"><style>
-body{font-family:Inter,system-ui;background:#F9F5EE;margin:0}.wrap{max-width:440px;margin:0 auto;padding:16px}.header{background:#FFFEFB;border-bottom:1px solid #EDE6DA;padding:24px;display:flex;justify-content:center;border-radius:0 0 24px 24px}.card{background:#FFFEFB;border:1px solid #EDE6DA;border-radius:20px;padding:20px;margin-top:16px;box-shadow:0 2px 12px rgba(0,0,0,.04)}input{width:100%;padding:16px;border:1px solid #C5D5E4;border-radius:14px;margin-top:10px;box-sizing:border-box;font-size:16px}button{width:100%;padding:16px;background:#8CB8D6;color:#fff;border:none;border-radius:14px;margin-top:12px;font-weight:700;font-size:16px;cursor:pointer}.btn2{background:#fff;color:#4A4E5A;border:1px solid #E2D8C8}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.grid div{background:#FFFEFB;border:1px solid #EDE6DA;border-radius:16px;padding:18px;text-align:center;cursor:pointer}.small{font-size:12px;color:#8A8F98;text-align:center}
-</style></head><body><div class="header"><img src="logo.jpg" style="height:48px;object-fit:contain"></div><div class="wrap">
-<div id="login" class="card"><h2 style="text-align:center;color:#4A4E5A;margin:0">Iniciar sesión</h2><p class="small">Ingresá con tu DNI para continuar</p><label style="font-size:14px;color:#4A4E5A">DNI</label><input id="dni" placeholder="Ingresá tu DNI"><button onclick="entrar()">Continuar</button><p class="small" style="margin-top:16px">¿Olvidaste tu DNI?</p><p class="small">Versión 1.2.0 • Soporte: soporte@ingex.com.ar</p></div>
-<div id="menu" class="card" style="display:none"><h3 id="saludo" style="color:#4A4E5A"></h3><div class="grid"><div onclick="show('cred')"><div style="font-size:30px">🪪</div><b>Credencial</b><br><small>Ver credencial</small></div><div onclick="show('docs')"><div style="font-size:30px">📁</div><b>Documentos</b><br><small>Pólizas</small></div><div onclick="show('cotiz')"><div style="font-size:30px">🧮</div><b>Cotizar</b><br><small>Nueva cotización</small></div><div onclick="show('sini')"><div style="font-size:30px">⚠️</div><b>Siniestros</b><br><small>Reportar</small></div></div><button onclick="show('estado')" class="btn2">📊 Estado de trámites</button><button onclick="grua()" class="btn2">🚛 Grúa / Emergencia</button><button onclick="location.reload()" class="btn2" style="background:#F5F0E6">Salir</button></div>
-<div id="cred" class="card" style="display:none"><h3>Credencial</h3><div id="cred-data"></div><button class="btn2" onclick="show('menu')">Volver</button></div>
-<div id="docs" class="card" style="display:none"><h3>Mis documentos</h3><div id="docs-data"></div><button class="btn2" onclick="show('menu')">Volver</button></div>
-<div id="estado" class="card" style="display:none"><h3>Estado de trámites</h3><div id="estado-data"></div><button class="btn2" onclick="show('menu')">Volver</button></div>
-<div id="cotiz" class="card" style="display:none"><h3>Cotizar</h3><input id="c-pat" placeholder="Patente"><input id="c-veh" placeholder="Vehículo"><button onclick="cotizar()">Cotizar →</button><div id="c-res"></div><button class="btn2" onclick="show('menu')">Volver</button></div>
-<div id="sini" class="card" style="display:none"><h3>Siniestro</h3><input id="s-pat" placeholder="Patente"><input id="s-desc" placeholder="Qué pasó?"><button onclick="siniestro()">Enviar</button><button class="btn2" onclick="show('menu')">Volver</button></div>
-</div><script>
-const URL="https://jpjftcrlysdpcfrvgmop.supabase.co";const KEY="sb_publishable_QGV1TdHfv7fFj7sNhBbgTQ_zaopaTdR";const H=()=>({'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=representation'});
-let dniActual="";function show(id){document.querySelectorAll('.card').forEach(c=>c.style.display='none');document.getElementById(id).style.display='block';}
-async function entrar(){dniActual=document.getElementById('dni').value.trim();if(!dniActual)return alert('DNI');try{let r=await fetch(`${URL}/rest/v1/clientes?dni=eq.${dniActual}&select=*`,{headers:H()});let j=await r.json();let d=j[0];document.getElementById('saludo').innerText=d?`Hola, ${d.nombre}`:`Hola (${dniActual})`;show('menu');document.getElementById('cred-data').innerHTML=d?`<b>${d.nombre}</b><br>Poliza:${d.poliza||'-'}<br>Patente:${d.patente||'-'}`:'Aún no sos cliente.';loadDocs();loadEstado();}catch(e){alert(e.message);}}
-async function loadDocs(){let r=await fetch(`${URL}/rest/v1/clientes?dni=eq.${dniActual}&select=*`,{headers:H()});let j=await r.json();let d=j[0];document.getElementById('docs-data').innerHTML=d&&d.poliza?`Poliza ${d.poliza} - ${d.compania||''}`:'Sin documentos. Cuando carguemos tu póliza aparece automático.';}
-async function loadEstado(){let r=await fetch(`${URL}/rest/v1/avisos?dni=eq.${dniActual}&order=created_at.desc&limit=10`,{headers:H()});let j=await r.json();document.getElementById('estado-data').innerHTML=j.length?j.map(x=>`<div style="border-bottom:1px solid #eee;padding:8px 0"><b>${x.tipo}</b> ${x.patente||''} - ${x.estado}<br><small>${x.detalle||''}</small></div>`).join(''):'Sin trámites';}
-async function cotizar(){const pat=document.getElementById('c-pat').value.toUpperCase();const veh=document.getElementById('c-veh').value;const res=document.getElementById('c-res');res.innerText='Enviando...';let body={tipo:'COTIZACION',dni:dniActual,patente:pat,estado:'pendiente',detalle:`Veh:${veh}`,titulo:'Cotizacion '+pat,descripcion:veh};let r=await fetch(`${URL}/rest/v1/avisos`,{method:'POST',headers:H(),body:JSON.stringify(body)});if(!r.ok){res.innerText='Error:'+await r.text();return;}let data=await r.json();res.innerHTML=`<div style="background:#E6F0F7;padding:12px;border-radius:10px"><b>✅ Enviada! ID:${data[0].id}</b><br>Aparece en admin como CLIENTE NUEVO</div>`;}
-async function siniestro(){const pat=document.getElementById('s-pat').value;const desc=document.getElementById('s-desc').value;await fetch(`${URL}/rest/v1/avisos`,{method:'POST',headers:H(),body:JSON.stringify({tipo:'SINIESTRO',dni:dniActual,patente:pat,estado:'pendiente',detalle:desc,titulo:'Siniestro '+pat,descripcion:desc})});alert('Siniestro enviado');show('menu');}
-function grua(){window.open('https://wa.me/5491111111111?text=Grúa DNI '+dniActual,'_blank');}
-show('login');
-</script></body></html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INGEX ARGENTINA - Clientes</title>
+<style>
+body{font-family:Arial;background:#f0f4f8;margin:0;padding:15px}
+.header{background:#0d2a54;color:white;padding:25px;border-radius:15px;text-align:center}
+.card{background:white;padding:20px;border-radius:12px;margin-top:15px;box-shadow:0 2px 6px rgba(0,0,0,0.1)}
+.btn{width:100%;padding:15px;border:none;border-radius:10px;color:white;font-weight:bold;font-size:16px;margin-top:10px}
+.blue{background:#2e86de}.red{background:#ee5253}.green{background:#10ac84}
+input,select{width:100%;padding:12px;margin-top:8px;border:1px solid #ccc;border-radius:8px}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>INGEX ARGENTINA</h1>
+<p>San Miguel - Buenos Aires</p>
+</div>
+
+<div class="card">
+<h3>Cotización</h3>
+<input placeholder="Nombre">
+<input placeholder="DNI / Patente">
+<select><option>Automotor</option><option>Hogar</option><option>Industria</option><option>Vida</option></select>
+<button class="btn blue" onclick="window.open('https://wa.me/5491123456789?text=Hola%20INGEX%20quiero%20cotizar')">Enviar por WhatsApp</button>
+</div>
+
+<div class="card">
+<h3>Siniestro</h3>
+<input placeholder="N° Poliza">
+<input placeholder="Que paso?">
+<button class="btn red" onclick="alert('Siniestro enviado. Te contactamos')">Reportar Siniestro</button>
+</div>
+
+<div class="card">
+<h3>Contacto</h3>
+<button class="btn green" onclick="window.open('https://wa.me/5491123456789')">WhatsApp INGEX</button>
+</div>
+</body>
+</html>
