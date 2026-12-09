@@ -10,173 +10,110 @@
 <div class="bg-white border-b sticky top-0 z-20">
 <div class="max-w-3xl mx-auto px-4 py-3 flex justify-between items-center">
 <div class="flex items-center gap-2"><div class="w-9 h-9 bg-blue-50 rounded-lg flex items-center justify-center text-blue-600"><i class="fas fa-cog"></i></div><div><div class="font-black text-sm tracking-widest">INGEX</div><div class="text-xs text-blue-400 tracking-widest -mt-1">ARGENTINA</div></div></div>
-<div class="text-xs text-right text-gray-400">Portal Clientes<br><b class="text-gray-700">24hs • Seguro</b></div>
+<div class="text-xs text-right text-gray-400">Portal Seguro<br><b class="text-gray-700">Solo tu info</b></div>
 </div>
 </div>
 
 <div id="loginBox" class="max-w-md mx-auto mt-10 px-4">
-<div class="bg-white rounded-2xl shadow-lg p-7">
-<div class="text-center"><div class="w-14 h-14 bg-blue-100 rounded-2xl flex items-center justify-center mx-auto text-blue-600 text-xl"><i class="fas fa-shield-alt"></i></div><h2 class="font-bold text-xl mt-3">INGEX Clientes</h2><p class="text-sm text-gray-500 mt-1">Todo tu seguro en un solo lugar</p></div>
-<input id="dniLogin" inputmode="numeric" placeholder="Tu DNI sin puntos" class="border-2 border-gray-100 focus:border-blue-500 w-full p-4 rounded-xl mt-5 text-center font-bold tracking-widest text-lg">
-<button onclick="login()" class="bg-gray-900 text-white w-full p-4 rounded-xl mt-4 font-bold">INGRESAR <i class="fas fa-arrow-right ml-2"></i></button>
+<div class="bg-white rounded-2xl shadow-lg p-7 text-center">
+<div class="w-14 h-14 bg-green-50 rounded-2xl flex items-center justify-center mx-auto text-green-600 text-xl"><i class="fas fa-lock"></i></div>
+<h2 class="font-bold text-xl mt-3">INGEX Clientes Seguro</h2><p class="text-sm text-gray-500 mt-1">Ingresá tu DNI, solo ves tu información</p>
+<input id="dniLogin" inputmode="numeric" placeholder="DNI sin puntos" class="border-2 w-full p-4 rounded-xl mt-5 text-center font-bold tracking-widest text-lg">
+<button onclick="login()" class="bg-gray-900 text-white w-full p-4 rounded-xl mt-4 font-bold">INGRESAR SEGURO <i class="fas fa-shield-alt ml-2"></i></button>
 <p id="msg" class="text-center mt-3 text-sm font-bold"></p>
-<div class="mt-6 grid grid-cols-3 gap-2 text-xs text-center text-gray-500"><div><i class="fas fa-car"></i><br>Grúa 24hs</div><div><i class="fas fa-file-alt"></i><br>Reclamos</div><div><i class="fas fa-camera"></i><br>Fotos</div></div>
 </div>
 </div>
 
 <div id="clienteBox" class="hidden max-w-3xl mx-auto px-4 py-5">
-<!-- HOLA -->
-<div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-5 text-white">
-<div class="flex justify-between"><div><h2 id="saludo" class="text-2xl font-bold">Hola!</h2><p class="text-sm opacity-70">Tu portal personal INGEX</p><div id="estadoGeneral" class="mt-2 inline-flex bg-white bg-opacity-20 px-3 py-1 rounded-full text-xs"></div></div><div class="text-right text-xs opacity-60">DNI<br><b id="cardDni" class="text-sm">-</b></div></div>
+<div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-5 text-white flex justify-between">
+<div><h2 id="saludo" class="text-2xl font-bold">Hola!</h2><p class="text-sm opacity-70">Portal seguro 100% privado</p><div id="estadoGeneral" class="mt-2 inline-flex bg-white bg-opacity-20 px-3 py-1 rounded-full text-xs"></div></div>
+<div class="text-right text-xs opacity-60">DNI<br><b id="cardDni" class="text-sm">-</b></div>
 </div>
 
-<!-- NOVEDADES / SEGUIMIENTO -->
 <div class="bg-white rounded-2xl shadow-sm mt-5 p-5">
 <h3 class="font-bold flex items-center gap-2"><i class="fas fa-bell text-yellow-500"></i> Novedades y Seguimiento <span id="cantGestiones" class="ml-auto text-xs bg-gray-100 px-2 py-1 rounded-full"></span></h3>
 <div id="listaGestiones" class="mt-3 space-y-3"></div>
-<div id="sinGestiones" class="hidden text-center py-8 text-gray-400 text-sm">Aún no tenés gestiones. ¡Pedí tu primera cotización!</div>
 </div>
 
-<!-- ACCIONES PRINCIPALES -->
-<div class="mt-5">
-<h3 class="font-bold text-sm text-gray-700 mb-3">¿Qué necesitás hacer?</h3>
+<div class="mt-5"><h3 class="font-bold text-sm text-gray-700 mb-3">¿Qué necesitás?</h3>
 <div class="grid grid-cols-2 gap-3">
-<button onclick="mostrar('cotizar')" class="bg-white border-2 border-blue-100 hover:border-blue-300 rounded-2xl p-4 text-left"><div class="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 mb-2"><i class="fas fa-calculator"></i></div><div class="font-bold text-sm">Cotizar Seguro</div><div class="text-xs text-gray-500">Auto, Hogar, Comercio, Vida</div></button>
-<button onclick="mostrar('siniestro')" class="bg-white border-2 border-red-100 hover:border-red-300 rounded-2xl p-4 text-left"><div class="w-10 h-10 bg-red-50 rounded-xl flex items-center justify-center text-red-600 mb-2"><i class="fas fa-car-crash"></i></div><div class="font-bold text-sm">Denunciar Siniestro</div><div class="text-xs text-gray-500">Con fotos y ubicación</div></button>
-<button onclick="mostrar('reclamo')" class="bg-white border-2 border-yellow-100 hover:border-yellow-300 rounded-2xl p-4 text-left"><div class="w-10 h-10 bg-yellow-50 rounded-xl flex items-center justify-center text-yellow-600 mb-2"><i class="fas fa-exclamation-triangle"></i></div><div class="font-bold text-sm">Hacer Reclamo</div><div class="text-xs text-gray-500">Demora, cobro, atención</div></button>
-<button onclick="mostrar('grua')" class="bg-white border-2 border-green-100 hover:border-green-300 rounded-2xl p-4 text-left"><div class="w-10 h-10 bg-green-50 rounded-xl flex items-center justify-center text-green-600 mb-2"><i class="fas fa-truck-pickup"></i></div><div class="font-bold text-sm">Pedir Grúa / Asistencia</div><div class="text-xs text-gray-500">24hs • Botón directo</div></button>
-</div>
-</div>
+<button onclick="mostrar('cotizar')" class="bg-white border-2 border-blue-100 rounded-2xl p-4 text-left"><div class="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 mb-2"><i class="fas fa-calculator"></i></div><div class="font-bold text-sm">Cotizar Seguro</div><div class="text-xs text-gray-500">Auto, Hogar, Comercio</div></button>
+<button onclick="mostrar('siniestro')" class="bg-white border-2 border-red-100 rounded-2xl p-4 text-left"><div class="w-10 h-10 bg-red-50 rounded-xl flex items-center justify-center text-red-600 mb-2"><i class="fas fa-car-crash"></i></div><div class="font-bold text-sm">Siniestro + Fotos</div><div class="text-xs text-gray-500">Con fotos</div></button>
+<button onclick="mostrar('reclamo')" class="bg-white border-2 border-yellow-100 rounded-2xl p-4 text-left"><div class="w-10 h-10 bg-yellow-50 rounded-xl flex items-center justify-center text-yellow-600 mb-2"><i class="fas fa-exclamation"></i></div><div class="font-bold text-sm">Reclamo</div><div class="text-xs text-gray-500">Demoras, cobros</div></button>
+<button onclick="mostrar('grua')" class="bg-white border-2 border-green-100 rounded-2xl p-4 text-left"><div class="w-10 h-10 bg-green-50 rounded-xl flex items-center justify-center text-green-600 mb-2"><i class="fas fa-truck-pickup"></i></div><div class="font-bold text-sm">Pedir Grúa</div><div class="text-xs text-gray-500">24hs</div></button>
+</div></div>
 
-<!-- CONTACTO DIRECTO -->
 <div class="bg-blue-600 rounded-2xl p-5 mt-5 text-white">
-<h3 class="font-bold"><i class="fas fa-headset"></i> Contacto Directo INGEX</h3>
+<h3 class="font-bold"><i class="fas fa-headset"></i> Contacto Directo</h3>
 <div class="grid grid-cols-3 gap-2 mt-4">
-<a href="https://wa.me/5491161763335" target="_blank" class="bg-white bg-opacity-20 rounded-xl p-3 text-center"><i class="fab fa-whatsapp text-xl"></i><div class="text-xs font-bold mt-1">WhatsApp</div><div class="text-xs opacity-80">11-6176-3335</div></a>
-<a href="tel:+541161763335" class="bg-white bg-opacity-20 rounded-xl p-3 text-center"><i class="fas fa-phone text-xl"></i><div class="text-xs font-bold mt-1">Llamar</div><div class="text-xs opacity-80">Oficina</div></a>
-<a href="mailto:ingex.arg@gmail.com" class="bg-white bg-opacity-20 rounded-xl p-3 text-center"><i class="fas fa-envelope text-xl"></i><div class="text-xs font-bold mt-1">Email</div><div class="text-xs opacity-80">Consulta</div></a>
-</div>
+<a href="https://wa.me/5491161763335" target="_blank" class="bg-white bg-opacity-20 rounded-xl p-3 text-center"><i class="fab fa-whatsapp text-xl"></i><div class="text-xs font-bold mt-1">WhatsApp</div></a>
+<a href="tel:+541161763335" class="bg-white bg-opacity-20 rounded-xl p-3 text-center"><i class="fas fa-phone text-xl"></i><div class="text-xs font-bold mt-1">Llamar</div></a>
+<a href="mailto:ingex.arg@gmail.com" class="bg-white bg-opacity-20 rounded-xl p-3 text-center"><i class="fas fa-envelope text-xl"></i><div class="text-xs font-bold mt-1">Email</div></a>
+</div></div>
+
+<button onclick="location.reload()" class="w-full mt-6 bg-white border p-3 rounded-xl text-sm text-gray-500">Cerrar sesión</button>
 </div>
 
-<button onclick="location.reload()" class="w-full mt-6 bg-white border p-3 rounded-xl text-sm text-gray-500">Cerrar sesión segura</button>
-</div>
-
-<!-- FORMULARIOS -->
 <div id="formBox" class="hidden max-w-md mx-auto px-4 py-6">
 <div class="bg-white rounded-2xl shadow-lg p-6">
-<button onclick="volver()" class="text-sm text-gray-500"><i class="fas fa-arrow-left"></i> Volver al inicio</button>
-<h3 id="formTitulo" class="font-bold text-lg mt-2"></h3>
-<p id="formSub" class="text-xs text-gray-500 mb-3"></p>
-
-<div id="gruaBox" class="hidden">
-<div class="bg-red-50 border border-red-200 rounded-xl p-4 text-sm">
-<b><i class="fas fa-phone-alt text-red-600"></i> Números de Emergencia:</b><br><br>
-🚗 <b>Sancor:</b> 0800-555-4111<br>
-🚗 <b>Federación:</b> 0800-444-7634<br>
-🚗 <b>San Cristóbal:</b> 0800-222-7000<br>
-🚗 <b>Rivadavia:</b> 0800-777-8500<br><br>
-<button onclick="window.open('tel:08005554111')" class="bg-red-600 text-white w-full p-3 rounded-xl font-bold mt-2">LLAMAR GRÚA AHORA</button>
-<button onclick="window.open('https://wa.me/5491161763335?text=Necesito grúa, mi DNI es '+document.getElementById('dniLogin').value)" class="bg-green-600 text-white w-full p-3 rounded-xl font-bold mt-2">PEDIR GRÚA POR WHATSAPP INGEX</button>
-</div>
-</div>
-
+<button onclick="volver()" class="text-sm text-gray-500"><i class="fas fa-arrow-left"></i> Volver</button>
+<h3 id="formTitulo" class="font-bold text-lg mt-2"></h3><p id="formSub" class="text-xs text-gray-500 mb-3"></p>
+<div id="gruaBox" class="hidden"><div class="bg-red-50 border border-red-200 rounded-xl p-4 text-sm"><b>Emergencias 24hs:</b><br><br>🚗 Sancor: 0800-555-4111<br>🚗 Federación: 0800-444-7634<br><br><button onclick="window.open('tel:08005554111')" class="bg-red-600 text-white w-full p-3 rounded-xl font-bold mt-2">LLAMAR GRÚA</button><button onclick="window.open('https://wa.me/5491161763335?text=Necesito grúa DNI '+document.getElementById('dniLogin').value)" class="bg-green-600 text-white w-full p-3 rounded-xl font-bold mt-2">WHATSAPP INGEX</button></div></div>
 <div id="formFields">
-<input id="nombre" placeholder="Nombre completo" class="border p-3 w-full rounded-xl mt-2">
-<input id="telefono" placeholder="WhatsApp" class="border p-3 w-full rounded-xl mt-2">
-<input id="email" placeholder="Email" class="border p-3 w-full rounded-xl mt-2">
-<select id="ramo" class="border p-3 w-full rounded-xl mt-2"><option>Automotor</option><option>Hogar / PH</option><option>Comercio / Consorcio</option><option>ART / Acc. Personales</option><option>Vida / Retiro / Sepelio</option><option>Otro</option></select>
-<input id="poliza" placeholder="N° Póliza / Patente / Dirección" class="border p-3 w-full rounded-xl mt-2">
-<textarea id="detalle" placeholder="Contanos en detalle qué pasó o qué necesitás..." rows="4" class="border p-3 w-full rounded-xl mt-2"></textarea>
-<div class="mt-3">
-<label class="text-xs font-bold text-gray-600"><i class="fas fa-camera"></i> Fotos del siniestro / reclamo (opcional)</label>
-<input type="file" id="fotos" multiple accept="image/*" class="border p-2 w-full rounded-xl mt-1 text-sm">
-<div id="previewFotos" class="flex gap-2 mt-2 flex-wrap"></div>
+<input id="nombre" placeholder="Nombre" class="border p-3 w-full rounded-xl mt-2"><input id="telefono" placeholder="WhatsApp" class="border p-3 w-full rounded-xl mt-2"><input id="email" placeholder="Email" class="border p-3 w-full rounded-xl mt-2">
+<select id="ramo" class="border p-3 w-full rounded-xl mt-2"><option>Automotor</option><option>Hogar</option><option>Comercio</option><option>ART</option><option>Vida</option><option>Otro</option></select>
+<input id="poliza" placeholder="Póliza / Patente" class="border p-3 w-full rounded-xl mt-2"><textarea id="detalle" placeholder="Detalle..." rows="4" class="border p-3 w-full rounded-xl mt-2"></textarea>
+<label class="text-xs font-bold text-gray-600 mt-3 block"><i class="fas fa-camera"></i> Fotos (opcional)</label><input type="file" id="fotos" multiple accept="image/*" class="border p-2 w-full rounded-xl mt-1 text-sm"><div id="previewFotos" class="flex gap-2 mt-2 flex-wrap"></div>
+<button onclick="enviar()" id="btnEnviar" class="bg-gray-900 text-white w-full p-4 rounded-xl font-bold mt-4">ENVIAR SEGURO</button>
 </div>
-<button onclick="enviar()" id="btnEnviar" class="bg-gray-900 text-white w-full p-4 rounded-xl font-bold mt-4">ENVIAR A INGEX <i class="fas fa-paper-plane ml-2"></i></button>
-</div>
-
-<div id="ok" class="hidden bg-green-50 border border-green-200 text-green-700 p-4 rounded-xl mt-4 text-center"><i class="fas fa-check-circle text-2xl"></i><div class="font-bold mt-2">¡Enviado con éxito!</div><div class="text-xs mt-1">Te contactamos en breve. Podés seguir el estado en "Novedades"</div></div>
-</div>
-</div>
+<div id="ok" class="hidden bg-green-50 border border-green-200 text-green-700 p-4 rounded-xl mt-4 text-center font-bold">✅ Enviado seguro</div>
+</div></div>
 
 <script>
 const WEB_APP_URL="https://script.google.com/macros/s/AKfycbxTdbnHQUVtW2zH4RI3YnMvQUYuGU8IeZ097gbZTBJysPoW2I_9W8tm-wZKGMNtUDlxUA/exec";
 const TOKEN="INGEX_2026_SECURE_8xT9_M6vLq2";
-
 function volver(){document.getElementById('formBox').classList.add('hidden');document.getElementById('clienteBox').classList.remove('hidden');}
 async function login(){
  const dni=document.getElementById('dniLogin').value.replace(/\D/g,''); if(dni.length<6){document.getElementById('msg').innerText='DNI inválido'; return;}
- const msg=document.getElementById('msg'); msg.innerText='Ingresando seguro...'; msg.className='text-center mt-3 text-sm text-blue-600 font-bold';
+ const msg=document.getElementById('msg'); msg.innerText='Verificando seguro...'; msg.className='text-center mt-3 text-sm text-blue-600 font-bold';
  try{
   const url=`${WEB_APP_URL}?token=${TOKEN}&dni=${dni}&t=${Date.now()}`;
   const res=await fetch(url); const txt=await res.text(); let d=JSON.parse(txt);
   if(d.error){msg.innerText=d.error; return;}
   let sols=Array.isArray(d)?d:[];
   if(sols.length===0){
-    document.getElementById('loginBox').classList.add('hidden');
-    document.getElementById('formBox').classList.remove('hidden');
-    document.getElementById('formTitulo').innerText='¡Bienvenido a INGEX!';
-    document.getElementById('formSub').innerText='Estás a punto de crear tu cuenta segura. Completá tus datos.';
-    document.getElementById('nombre').value=''; document.getElementById('gruaBox').classList.add('hidden'); document.getElementById('formFields').classList.remove('hidden');
-    return;
+    document.getElementById('loginBox').classList.add('hidden');document.getElementById('formBox').classList.remove('hidden');
+    document.getElementById('formTitulo').innerText='Alta Segura';document.getElementById('formSub').innerText='No estás registrado, te damos de alta';
+    document.getElementById('gruaBox').classList.add('hidden');document.getElementById('formFields').classList.remove('hidden'); return;
   }
   const enc=sols[0];
-  document.getElementById('loginBox').classList.add('hidden');
-  document.getElementById('clienteBox').classList.remove('hidden');
-  document.getElementById('saludo').innerText='Hola, '+enc[1].split(' ')[0]+'! 👋';
-  document.getElementById('cardDni').innerText=enc[2];
-  document.getElementById('estadoGeneral').innerText=(enc[11]||'Cuenta activa')+' • '+sols.length+' gestiones';
+  document.getElementById('loginBox').classList.add('hidden');document.getElementById('clienteBox').classList.remove('hidden');
+  document.getElementById('saludo').innerText='Hola, '+enc[1].split(' ')[0]+'! 🔒';document.getElementById('cardDni').innerText=enc[2];
+  document.getElementById('estadoGeneral').innerText=(enc[11]||'Activa')+' • '+sols.length+' gestiones';
   document.getElementById('nombre').value=enc[1];document.getElementById('telefono').value=enc[3];document.getElementById('email').value=enc[4];
   document.getElementById('cantGestiones').innerText=sols.length+' gestiones';
-  let html='';
-  sols.reverse().forEach(r=>{
-    let estado=r[11]||'Pendiente'; let color='bg-yellow-100 text-yellow-800'; let icon='fa-clock';
-    if(estado.toLowerCase().includes('gest')){color='bg-blue-100 text-blue-800'; icon='fa-cog';}
-    if(estado.toLowerCase().includes('resu')||estado.toLowerCase().includes('emit')||estado.toLowerCase().includes('cotiz')){color='bg-green-100 text-green-800'; icon='fa-check';}
-    html+=`<div class="border rounded-xl p-4 flex gap-3"><div class="w-8 h-8 ${color} rounded-full flex items-center justify-center text-xs"><i class="fas ${icon}"></i></div><div class="flex-1"><div class="font-bold text-sm">${r[5]} - ${r[8]||r[7]}</div><div class="text-xs text-gray-600 mt-1">${r[9]||''}</div><div class="text-xs text-gray-400 mt-2"><i class="far fa-calendar"></i> ${String(r[0]).substring(0,10)} • <span class="${color} px-2 py-0.5 rounded-full">${estado}</span></div>${r[14]?`<div class="text-xs text-blue-600 mt-1"><i class="fas fa-paperclip"></i> ${r[14].substring(0,80)}</div>`:''}</div></div>`;
-  });
+  let html=''; sols.reverse().forEach(r=>{html+=`<div class="border rounded-xl p-4 flex gap-3"><div class="w-8 h-8 bg-blue-50 rounded-full flex items-center justify-center text-xs"><i class="fas fa-file"></i></div><div class="flex-1"><div class="font-bold text-sm">${r[5]} - ${r[8]||r[7]}</div><div class="text-xs text-gray-600 mt-1">${r[9]||''}</div><div class="text-xs text-gray-400 mt-2">${String(r[0]).substring(0,10)} • <b>${r[11]||'Pendiente'}</b></div>${r[14]?`<div class="text-xs text-blue-600 mt-1">📎 ${r[14].substring(0,60)}</div>`:''}</div></div>`;});
   document.getElementById('listaGestiones').innerHTML=html;
-  if(sols.length===0) document.getElementById('sinGestiones').classList.remove('hidden');
  }catch(e){msg.innerText='Error: '+e.message;}
 }
-
 function mostrar(t){
- document.getElementById('clienteBox').classList.add('hidden');
- document.getElementById('formBox').classList.remove('hidden');
- document.getElementById('formFields').classList.remove('hidden');
- document.getElementById('gruaBox').classList.add('hidden');
- document.getElementById('ok').classList.add('hidden');
- let titulo='', sub='';
- if(t==='cotizar'){titulo='Nueva Cotización'; sub='Te cotizamos en el día, contanos qué necesitás asegurar';}
- if(t==='siniestro'){titulo='Denuncia de Siniestro'; sub='Cargá fotos, patente y qué pasó. Te ayudamos con la denuncia';}
- if(t==='reclamo'){titulo='Hacer Reclamo'; sub='¿Demora, cobro indebido, mala atención? Lo resolvemos';}
- if(t==='grua'){titulo='Pedir Grúa / Asistencia'; sub='Números directos 24hs'; document.getElementById('formFields').classList.add('hidden'); document.getElementById('gruaBox').classList.remove('hidden');}
- document.getElementById('formTitulo').innerText=titulo;
- document.getElementById('formSub').innerText=sub;
+ document.getElementById('clienteBox').classList.add('hidden');document.getElementById('formBox').classList.remove('hidden');
+ document.getElementById('formFields').classList.remove('hidden');document.getElementById('gruaBox').classList.add('hidden');document.getElementById('ok').classList.add('hidden');
+ let tit='',sub=''; if(t==='cotizar'){tit='Nueva Cotización'; sub='Te cotizamos en el día';} if(t==='siniestro'){tit='Denuncia Siniestro'; sub='Cargá fotos y detalle';} if(t==='reclamo'){tit='Reclamo'; sub='Contanos el inconveniente';} if(t==='grua'){tit='Pedir Grúa'; sub='24hs'; document.getElementById('formFields').classList.add('hidden'); document.getElementById('gruaBox').classList.remove('hidden');}
+ document.getElementById('formTitulo').innerText=tit; document.getElementById('formSub').innerText=sub;
 }
-
-document.getElementById('fotos').addEventListener('change', function(){
- const preview=document.getElementById('previewFotos'); preview.innerHTML='';
- for(let f of this.files){ let img=document.createElement('div'); img.className='text-xs bg-gray-100 px-2 py-1 rounded'; img.innerText='📷 '+f.name; preview.appendChild(img); }
-});
-
+document.getElementById('fotos').addEventListener('change', function(){ const p=document.getElementById('previewFotos'); p.innerHTML=''; for(let f of this.files){ let d=document.createElement('div'); d.className='text-xs bg-gray-100 px-2 py-1 rounded'; d.innerText='📷 '+f.name; p.appendChild(d);} });
 async function toBase64(file){return new Promise((res,rej)=>{const r=new FileReader(); r.readAsDataURL(file); r.onload=()=>res(r.result); r.onerror=rej;});}
-
 async function enviar(){
  const btn=document.getElementById('btnEnviar'); btn.innerText='Enviando seguro...'; btn.disabled=true;
  try{
-  let fotosUrls=[];
-  const files=document.getElementById('fotos').files;
-  for(let f of files){
-    const b64=await toBase64(f);
-    const resp=await fetch(WEB_APP_URL,{method:"POST",body:JSON.stringify({token:TOKEN,tipo:"foto",base64:b64.split(',')[1],nombre:f.name})}).then(r=>r.json());
-    if(resp.url) fotosUrls.push(resp.url);
-  }
-  const data={token:TOKEN,nombre:document.getElementById('nombre').value,dni:document.getElementById('dniLogin').value.replace(/\D/g,''),telefono:document.getElementById('telefono').value,email:document.getElementById('email').value,gestion:document.getElementById('formTitulo').innerText,ramo:document.getElementById('ramo').value,poliza:document.getElementById('poliza').value,detalle:document.getElementById('detalle').value,obs:fotosUrls.length?`Fotos: ${fotosUrls.join(', ')}`:""};
+  let urls=[]; const files=document.getElementById('fotos').files;
+  for(let f of files){ const b64=await toBase64(f); const resp=await fetch(WEB_APP_URL,{method:"POST",body:JSON.stringify({token:TOKEN,tipo:"foto",base64:b64.split(',')[1],nombre:f.name})}).then(r=>r.json()); if(resp.url) urls.push(resp.url); }
+  const data={token:TOKEN,nombre:document.getElementById('nombre').value,dni:document.getElementById('dniLogin').value.replace(/\D/g,''),telefono:document.getElementById('telefono').value,email:document.getElementById('email').value,gestion:document.getElementById('formTitulo').innerText,ramo:document.getElementById('ramo').value,poliza:document.getElementById('poliza').value,detalle:document.getElementById('detalle').value,obs:urls.length?`Fotos: ${urls.join(', ')}`:""};
   await fetch(WEB_APP_URL,{method:"POST",mode:"no-cors",body:JSON.stringify(data)});
   document.getElementById('ok').classList.remove('hidden'); document.getElementById('formFields').classList.add('hidden');
-  setTimeout(()=>{document.getElementById('formBox').classList.add('hidden');document.getElementById('clienteBox').classList.remove('hidden');document.getElementById('formFields').classList.remove('hidden');document.getElementById('ok').classList.add('hidden'); btn.innerText='ENVIAR A INGEX'; btn.disabled=false; document.getElementById('fotos').value=''; document.getElementById('previewFotos').innerHTML=''; login();},2500);
- }catch(e){btn.innerText='Error, reintentá'; btn.disabled=false; alert('Error: '+e.message);}
+  setTimeout(()=>{document.getElementById('formBox').classList.add('hidden');document.getElementById('clienteBox').classList.remove('hidden');document.getElementById('ok').classList.add('hidden');document.getElementById('formFields').classList.remove('hidden');btn.innerText='ENVIAR SEGURO';btn.disabled=false;document.getElementById('fotos').value='';document.getElementById('previewFotos').innerHTML='';login();},2500);
+ }catch(e){btn.innerText='Error';btn.disabled=false;}
 }
 </script>
 </body>
