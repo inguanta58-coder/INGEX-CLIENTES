@@ -1,0 +1,16 @@
+{
+  "name": "INGEX Argentina - Clientes",
+  "short_name": "INGEX",
+  "description": "Portal de clientes INGEX Argentina",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#6aa9d5",
+  "theme_color": "#0f2f4d",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3135/3135679.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
