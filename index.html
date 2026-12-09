@@ -1,21 +1,23 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f2f4d">
 <title>INGEX - Clientes</title>
 <style>
-body{margin:0;font-family:Arial;background:#eef6ff}.header{background:#6aa9d5;color:white;padding:22px;text-align:center}.logo{font-size:28px;font-weight:900}.box{max-width:520px;margin:18px auto;background:white;padding:22px;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,.1)}input,select,textarea{width:100%;padding:11px;margin:7px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}button{background:#1a3c5e;color:white;padding:13px;width:100%;border:none;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:7px}.hidden{display:none}.info{background:#f0f7ff;padding:10px;border-radius:8px;margin:8px 0;font-size:13px}.ok{background:#d4edda;color:#155724;padding:10px;border-radius:8px;margin-top:10px;text-align:center;display:none}.poliza-card{border:1px solid #dbeafe;padding:10px;border-radius:8px;margin:6px 0;background:#f8fafc}
+body{margin:0;font-family:Arial;background:#eef6ff}.header{background:#6aa9d5;color:white;padding:22px;text-align:center}.logotipo{font-size:28px;font-weight:900}.caja{max-width:520px;margin:18px auto;background:white;padding:22px;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,.1)}input,select,textarea{width:100%;padding:11px;margin:7px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}button{background:#1a3c5e;color:white;padding:13px;width:100%;border:none;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:7px}.oculto{display:none}.info{background:#f0f7ff;padding:10px;border-radius:8px;margin:8px 0;font-size:13px}.ok{background:#d4edda;color:#155724;padding:10px;border-radius:8px;margin-top:10px;text-align:center;display:none}
 </style>
 </head>
 <body>
-<div class="header"><div class="logo">INGEX ARGENTINA</div><div>Portal Clientes</div></div>
-<div class="box" id="loginBox"><h3>Ingresá tu DNI</h3><input id="dniLogin" placeholder="DNI sin puntos" value="41365167"><button onclick="login()">INGRESAR</button><p id="msg" style="text-align:center;margin-top:10px"></p></div>
-<div class="box hidden" id="clienteBox"><h3 id="saludo"></h3><div id="datosCliente" class="info"></div><div id="misPolizas"></div><button onclick="mostrar('cotizar')">+ Nueva Cotización</button><button onclick="mostrar('siniestro')" style="background:#c0392b">Denunciar Siniestro</button><button onclick="location.reload()" style="background:#888">Salir</button></div>
-<div class="box hidden" id="formBox"><h3 id="formTitulo"></h3><input id="nombre" placeholder="Nombre"><input id="telefono" placeholder="WhatsApp"><input id="email" placeholder="Email"><select id="ramo"><option>Automotor</option><option>Hogar</option><option>Comercio</option><option>ART</option><option>Vida</option></select><input id="poliza" placeholder="N° Póliza / Patente"><textarea id="detalle" placeholder="Detalle"></textarea><button onclick="enviar()">ENVIAR</button><div id="ok" class="ok">✅ Enviado!</div></div>
+<div class="header"><div class="logotipo">INGEX ARGENTINA</div><div>Portal Clientes</div></div>
+<div class="caja" id="loginBox"><h3>Ingresá tu DNI</h3><input id="dniLogin" placeholder="DNI sin puntos" value="41365167"><button onclick="login()">INGRESAR</button><p id="msg" style="text-align:center;margin-top:10px;color:#333"></p></div>
+<div class="caja oculto" id="clienteBox"><h3 id="saludo"></h3><div id="datosCliente" class="info"></div><div id="misPolizas"></div><button onclick="mostrar('cotizar')">+ Nueva Cotización</button><button onclick="mostrar('siniestro')" style="background:#c0392b">Denunciar Siniestro</button><button onclick="location.reload()" style="background:#888">Salir</button></div>
+<div class="caja oculto" id="formBox"><h3 id="formTitulo"></h3><input id="nombre" placeholder="Nombre"><input id="telefono" placeholder="WhatsApp"><input id="email" placeholder="Email"><select id="ramo"><option>Automotor</option><option>Hogar</option><option>Comercio</option><option>ART</option><option>Vida</option></select><input id="poliza" placeholder="N° Póliza / Patente"><textarea id="detalle" placeholder="Detalle"></textarea><button onclick="enviar()">ENVIAR</button><div id="ok" class="ok">✅ Enviado a INGEX!</div></div>
 <script>
 const WEB_APP_URL="https://script.google.com/macros/s/AKfycbxTdbnHQUVtW2zH4RI3YnMvQUYuGU8IeZ097gbZTBJysPoW2I_9W8tm-wZKGMNtUDlxUA/exec";
 const TOKEN="INGEX_2026_SECURE_8xT9";const ADMIN_PASS="INGEX2026";
-let clienteActual=null;
 async function login(){
  const dni=document.getElementById('dniLogin').value.trim();if(!dni)return;
  const msg=document.getElementById('msg');msg.innerText='Buscando...';
@@ -23,26 +25,23 @@ async function login(){
   const res=await fetch(`${WEB_APP_URL}?token=${TOKEN}&pass=${ADMIN_PASS}&t=${Date.now()}`);
   const txt=await res.text();
   let d=JSON.parse(txt);
-  // FIX: Si viene array directo [ [fila], [fila] ], lo usamos como solicitudes
   let sols = Array.isArray(d) ? d : (d.solicitudes || []);
-  if(sols.length>0 && String(sols[0][0]).includes('Fecha')) sols = sols.slice(1); // sacar encabezado si existe
+  if(sols.length>0 && String(sols[0][0]).toLowerCase().includes('fecha')) sols = sols.slice(1);
   const enc = sols.find(r=>String(r[2]).replace(/\D/g,'')==dni.replace(/\D/g,''));
   if(enc){
-    clienteActual=enc;
-    document.getElementById('loginBox').classList.add('hidden');
-    document.getElementById('clienteBox').classList.remove('hidden');
+    document.getElementById('loginBox').classList.add('oculto');
+    document.getElementById('clienteBox').classList.remove('oculto');
     document.getElementById('saludo').innerText='Hola, '+enc[1]+'!';
-    document.getElementById('datosCliente').innerHTML=`DNI: ${enc[2]}<br>Tel: ${enc[3]}<br>Email: ${enc[4]}<br>Estado: ${enc[11]}`;
+    document.getElementById('datosCliente').innerHTML=`DNI: ${enc[2]}<br>Tel: ${enc[3]}<br>Email: ${enc[4]}<br>Estado: ${enc[11]||enc[10]}`;
     document.getElementById('nombre').value=enc[1];document.getElementById('telefono').value=enc[3];document.getElementById('email').value=enc[4];
-    msg.innerText='';
   }else{
-    msg.innerText='DNI no encontrado, podés darte de alta como nuevo cliente';
-    document.getElementById('formBox').classList.remove('hidden');
+    msg.innerText='DNI no encontrado, te damos de alta';
+    document.getElementById('formBox').classList.remove('oculto');
     document.getElementById('formTitulo').innerText='Alta nuevo cliente';
   }
  }catch(err){msg.innerText='Error: '+err.message;}
 }
-function mostrar(t){document.getElementById('formBox').classList.remove('hidden');document.getElementById('formTitulo').innerText=t=='cotizar'?'Nueva Cotización':'Denuncia Siniestro';}
+function mostrar(t){document.getElementById('formBox').classList.remove('oculto');document.getElementById('formTitulo').innerText=t=='cotizar'?'Nueva Cotización':'Denuncia Siniestro';}
 async function enviar(){
  const data={token:TOKEN,nombre:document.getElementById('nombre').value,dni:document.getElementById('dniLogin').value,telefono:document.getElementById('telefono').value,email:document.getElementById('email').value,gestion:document.getElementById('formTitulo').innerText,ramo:document.getElementById('ramo').value,poliza:document.getElementById('poliza').value,detalle:document.getElementById('detalle').value};
  await fetch(WEB_APP_URL,{method:"POST",mode:"no-cors",body:JSON.stringify(data)});
