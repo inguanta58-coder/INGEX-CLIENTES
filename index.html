@@ -4,8 +4,6 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INGEX Clientes</title>
 <meta name="theme-color" content="#0f172a">
-<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjEwMCIgZmlsbD0iIzBmMTcyYSIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1NiAyNTYpIj48cGF0aCBkPSJNIDAgLTkwIEwgMzAgLTkwIEwgMzAgLTcwIEwgMTIwIC03MCBMIDEyMCAtNTAgTCAtMTIwIC01MCBMIC0xMjAgLTcwIEwgLTQwIC03MCBMIC00MCAtOTAgWiIgZmlsbD0id2hpdGUiLz48cGF0aCBkPSJNIDAgLTYwIEwgNDAgLTYwIEwgNDAgNjAgTCAzMCA2MCBMIDMwIDgwIEwgMzAgMTAwIEwgMzAgMTIwIEwgLTEyMCAxMjAgTCAtMTIwIDEwMCBMIC0zMCAxMDAgTCAtMzAgODAgTCAtMzAgNjAgTCAtNDAgNjAgTCAtNDAgLTYwIFoiIGZpbGw9IndoaXRlIi8+PC9nPjwvc3ZnPg==">
-<link rel="manifest" href="manifest.json">
 <style>
 *{box-sizing:border-box;font-family:system-ui}body{margin:0;background:#f5f7fb}
 .top{background:#0f172a;color:#fff;padding:18px;display:flex;justify-content:space-between;position:sticky;top:0;z-index:10}
@@ -14,35 +12,81 @@
 .btn{width:100%;padding:15px;border:0;border-radius:14px;font-weight:800;cursor:pointer} .btn-dark{background:#0f172a;color:#fff}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px} .action{border:1px solid #e2e8f0;border-radius:20px;padding:18px;text-align:center;cursor:pointer;background:#fff} .action:hover{border-color:#0f172a}
 .hidden{display:none} .item{border:1px solid #eef2f7;border-radius:16px;padding:14px;margin-bottom:10px}
-.badge{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800} .pend{background:#fef3c7} .ok{background:#dcfce7}
 </style>
 </head>
 <body>
 <div class="top"><div><b>INGEX ARGENTINA</b><br><small style="opacity:.7">Portal Seguro 🔒</small></div><div id="dniTop">-</div></div>
-<div class="card" id="login"><h2 style="text-align:center">Portal INGEX</h2><p style="text-align:center;color:#64748b;font-size:13px">DNI + últimos 4 dígitos de tu WhatsApp</p><input id="dni" class="input" placeholder="DNI sin puntos"><input id="code" class="input" placeholder="Últimos 4 dígitos WhatsApp" maxlength="4"><button class="btn btn-dark" onclick="entrar()">🔒 Ingresar seguro</button><div id="msg" style="text-align:center;color:red;margin-top:8px;font-weight:700"></div></div>
-<div class="card hidden" id="panel"><h2 id="hola"></h2><small id="sub" style="color:#64748b"></small><div class="grid" style="margin-top:18px"><div class="action" onclick="openForm('Cotizar')"><div>🚗</div><b>COTIZAR</b></div><div class="action" onclick="openForm('Siniestro')"><div>🚨</div><b>SINIESTRO</b></div><div class="action" onclick="openForm('Solicitar Recibo')"><div>🧾</div><b>RECIBO</b></div><div class="action" onclick="openForm('Solicitar Póliza')"><div>📄</div><b>PÓLIZA</b></div><div class="action" onclick="openForm('Solicitar Carnet')"><div>🪪</div><b>CARNET</b></div><div class="action" onclick="openForm('Solicitar Grúa')"><div>🚛</div><b>GRÚA</b></div><div class="action" onclick="openForm('Reclamo')"><div>⚠️</div><b>RECLAMO</b></div><div class="action" onclick="showTramites()"><div>📋</div><b>MIS TRÁMITES</b></div></div><div id="formBox" class="hidden" style="margin-top:20px"><h3 id="formTitle"></h3><input id="fPoliza" class="input" placeholder="Póliza/Patente"><textarea id="fDetalle" class="input" placeholder="Detalle"></textarea><input id="fFoto" type="file" accept="image/*" class="input hidden"><button class="btn btn-dark" onclick="enviar()">Enviar</button><div id="fMsg"></div></div><div id="tramitesBox" class="hidden" style="margin-top:20px"><h3>Mis trámites</h3><div id="lista"></div></div></div>
+
+<div class="card" id="login">
+<h2 style="text-align:center">Portal INGEX</h2>
+<p style="text-align:center;color:#64748b;font-size:13px">DNI + últimos 4 dígitos de tu WhatsApp registrado</p>
+<input id="dni" class="input" placeholder="DNI sin puntos">
+<input id="code" class="input" placeholder="Últimos 4 dígitos WhatsApp" maxlength="4">
+<button class="btn btn-dark" onclick="entrar()">🔒 Ingresar seguro</button>
+<div id="msg" style="text-align:center;color:red;margin-top:8px;font-weight:700"></div>
+</div>
+
+<div class="card hidden" id="panel">
+<h2 id="hola"></h2><small id="sub" style="color:#64748b"></small>
+<div class="grid" style="margin-top:18px">
+<div class="action" onclick="openForm('Cotizar')"><div>🚗</div><b>COTIZAR</b></div>
+<div class="action" onclick="openForm('Siniestro')"><div>🚨</div><b>SINIESTRO</b></div>
+<div class="action" onclick="openForm('Solicitar Recibo')"><div>🧾</div><b>RECIBO</b></div>
+<div class="action" onclick="openForm('Solicitar Póliza')"><div>📄</div><b>PÓLIZA</b></div>
+<div class="action" onclick="openForm('Solicitar Carnet')"><div>🪪</div><b>CARNET</b></div>
+<div class="action" onclick="openForm('Solicitar Grúa')"><div>🚛</div><b>GRÚA</b></div>
+<div class="action" onclick="openForm('Reclamo')"><div>⚠️</div><b>RECLAMO</b></div>
+<div class="action" onclick="showTramites()"><div>📋</div><b>MIS TRÁMITES</b></div>
+</div>
+
+<div id="formBox" class="hidden" style="margin-top:20px">
+<h3 id="formTitle"></h3>
+<input id="fPoliza" class="input" placeholder="Póliza/Patente">
+<textarea id="fDetalle" class="input" placeholder="Detalle"></textarea>
+<input id="fFoto" type="file" accept="image/*" class="input hidden">
+<button class="btn btn-dark" onclick="enviar()">Enviar</button>
+<div id="fMsg"></div>
+</div>
+
+<div id="tramitesBox" class="hidden" style="margin-top:20px">
+<h3>Mis trámites</h3>
+<div id="lista"></div>
+</div>
+</div>
+
 <script>
 const TOKEN="INGEX_2026_SECURE_8xT9_M6vLq2";
 const API_URL="https://script.google.com/macros/s/AKfycbzsJi_tY0nAVsEFy9QEEBXrFSUSy_0q1W8IpAgwown6BwKtwuA9zI0-73uwZcrnBabD2A/exec";
 let DNI="",CODE="",MIS=[],GEST="";
+
 async function entrar(){
-  DNI=document.getElementById('dni').value.replace(/\D/g,'');CODE=document.getElementById('code').value.replace(/\D/g,'');
-  if(DNI.length<7||CODE.length<4){document.getElementById('msg').innerText="Falta DNI y 4 dígitos";return;}
-  document.getElementById('msg').innerText="Verificando seguro...";
+  DNI=document.getElementById('dni').value.replace(/\D/g,'');
+  CODE=document.getElementById('code').value.replace(/\D/g,'');
+  if(DNI.length<7||CODE.length!=4){document.getElementById('msg').innerText="Falta DNI y 4 dígitos";return;}
+  
+  document.getElementById('msg').innerText="Verificando DNI + WhatsApp...";
   try{
-    const r=await fetch(`${API_URL}?token=${TOKEN}&dni=${DNI}&code=${CODE}`);
-    const data=await r.json();
-    if(data.error){document.getElementById('msg').innerText=data.error;return;}
-    if(!data.length){document.getElementById('msg').innerText="No tenés gestiones, pero podés crear una"; MIS=[];}
-    else MIS=data;
+    const r=await fetch(`${API_URL}?token=${TOKEN}&accion=check_cliente&dni=${DNI}&code=${CODE}`);
+    const j=await r.json();
+
+    if(j.ok===false){
+      document.getElementById('msg').innerText="❌ DNI y últimos 4 no coinciden. No podés entrar.";
+      return;
+    }
+    if(j.error){document.getElementById('msg').innerText=j.error;return;}
+    
+    MIS=j.data || j;
+    if(!MIS.length){document.getElementById('msg').innerText="Validado OK, sin trámites"; MIS=[];}
+
     document.getElementById('login').classList.add('hidden');
     document.getElementById('panel').classList.remove('hidden');
     document.getElementById('dniTop').innerText=DNI;
     document.getElementById('hola').innerText='Hola, '+(MIS[0]?.[1]?.split(' ')[0]||'Cliente')+' 👋';
-    document.getElementById('sub').innerText=MIS.length+' trámites • Seguro';
+    document.getElementById('sub').innerText=MIS.length+' trámites • Validado';
     render();
   }catch(e){document.getElementById('msg').innerText="Error: "+e.message;}
 }
+
 function render(){document.getElementById('lista').innerHTML=MIS.map(r=>`<div class="item"><b>${r[5]} - ${r[8]||''}</b><br><small>${r[11]||'Pendiente'} - ${r[9]||''}</small><br>${r[14]?`<a href="${r[14]}" target="_blank" style="background:#0f172a;color:#fff;padding:6px 10px;border-radius:8px;text-decoration:none;font-size:12px">📄 Ver PDF Real</a>`:'<small>⏳ En gestión</small>'}</div>`).join('');}
 function openForm(g){GEST=g;document.getElementById('formBox').classList.remove('hidden');document.getElementById('tramitesBox').classList.add('hidden');document.getElementById('formTitle').innerText=g;document.getElementById('fFoto').classList.toggle('hidden', g!=='Siniestro');}
 function showTramites(){document.getElementById('formBox').classList.add('hidden');document.getElementById('tramitesBox').classList.remove('hidden');render();}
