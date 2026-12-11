@@ -3,131 +3,108 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>INGEX ARGENTINA - Portal Clientes Seguro</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e3a8a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter,Arial' font-weight='900' font-size='34' fill='white'%3EI%3C/text%3E%3C/svg%3E">
-<link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiSU5HRVggQ2xpZW50ZXMiLCJzaG9ydF9uYW1lIjoiSU5HRVgiLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImJhY2tncm91bmRfY29sb3IiOiIjZjNmNWY5IiwidGhlbWVfY29sb3IiOiIjMWUzYThhIiwiaWNvbnMiOlt7InNyYyI6ImRhdGE6aW1hZ2Uvc3ZnK3htbCwlM0NzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB2aWV3Qm94PScwIDAgNjQgNjQnJTNFJTNDcmVjdCB3aWR0aD0nNjQnIGhlaWdodD0nNjQnIHJ4PScxNCcgZmlsbD0nJTIzMWUzYThhJy8lM0UlM0N0ZXh0IHg9JzUwJTI1JyB5PSc1NCUyNScgZG9taW5hbnQtYmFzZWxpbmU9J21pZGRsZScgdGV4dC1hbmNob3I9J21pZGRsZScgZm9udC1mYW1pbHk9J0ludGVyLEFyaWFsJyBmb250LXdlaWdodD0nOTAwJyBmb250LXNpemU9JzM0JyBmaWxsPSd3aGl0ZSclM0VJJTNDL3RleHQlM0UlM0Mvc3ZnJTNFIiwiY29sb3JzIjoiIzFlM2E4YSJ9XX0=">
+<title>INGEX ARGENTINA - Portal Clientes Seguro v34</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231e3a8a'/%3E%3Ctext x='50%25' y='58%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter,Arial' font-weight='900' font-size='56' fill='white'%3EI%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiSU5HRVggQ0xJRU5URVMiLCJzaG9ydF9uYW1lIjoiSU5HRVgiLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImJhY2tncm91bmRfY29sb3IiOiIjZjNmNWY5IiwidGhlbWVfY29sb3IiOiIjMWUzYThhIiwiaWNvbnMiOlt7InNyYyI6ImRhdGE6aW1hZ2Uvc3ZnK3htbCwlM0NzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB2aWV3Qm94PScwIDAgMTAwIDEwMCc+JTNDeCcgJTNFeCcgJTNFeCIsInNpemVzIjoiNTEyeDUxMiJ9XX0=">
 <meta name="theme-color" content="#1e3a8a">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f5f9;--card:#ffffff;--border:#e6e8ee;--text:#0f172a;--muted:#64748b;--primary:#0f172a;--blue:#1e3a8a;--green:#059669;--amber:#d97706;--red:#dc2626;--radius:16px}
-*{box-sizing:border-box;font-family:Inter,system-ui,-apple-system}
-body{margin:0;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
-.top{background:var(--card);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20;backdrop-filter:blur(8px)}
-.logo{width:36px;height:36px;background:var(--blue);border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px;box-shadow:0 4px 12px rgba(30,58,138,.25)}
-.wrap{max-width:900px;margin:0 auto;padding:14px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:12px;box-shadow:0 1px 3px rgba(15,23,42,.05)}
-.h2{font-size:18px;font-weight:800;margin:0 0 4px;letter-spacing:-.3px}
-.sub{font-size:12.5px;color:var(--muted);line-height:1.4}
+:root{--bg:#f3f5f9;--card:#ffffff;--border:#e2e8f0;--border2:#f1f5f9;--text:#0f172a;--muted:#64748b;--muted2:#94a3b8;--primary:#0f172a;--blue:#1e3a8a;--blue-light:#eff6ff;--green:#059669;--green-light:#dcfce7;--yellow:#fef3c7;--red:#fef2f2;--radius:16px}
+*{box-sizing:border-box;font-family:Inter,system-ui,-apple-system}body{margin:0;background:var(--bg);color:var(--text);letter-spacing:-0.01em}
+.top{background:var(--card);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;backdrop-filter:blur(8px)}
+.wrap{max-width:860px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
 .input,.select,.textarea{width:100%;padding:12px 12px;border:1px solid var(--border);border-radius:10px;font-size:14px;margin:5px 0;outline:none;background:#fff;transition:.15s}
-.input:focus,.select:focus,.textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(30,58,138,.1)}
+.input:focus,.select:focus,.textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-light)}
 .textarea{min-height:90px;resize:vertical}
-.btn{padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:#fff;font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.15s}
-.btn:hover{transform:translateY(-1px)}
-.btn-primary{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 4px 14px rgba(15,23,42,.15)}
+.btn{padding:11px 14px;border-radius:10px;border:1px solid var(--border);background:#fff;font-weight:700;font-size:13px;cursor:pointer;transition:.15s}
+.btn:hover{transform:translateY(-1px);border-color:var(--text)}
+.btn-primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+.btn-primary:hover{background:#000}
 .btn-blue{background:var(--blue);color:#fff;border-color:var(--blue)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.action{border:1px solid var(--border);border-radius:14px;padding:14px;text-align:center;cursor:pointer;background:#fff;transition:.15s}
+.action{border:1px solid var(--border);border-radius:14px;padding:16px;text-align:center;cursor:pointer;background:#fff;transition:.15s}
 .action:hover{border-color:var(--primary);transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.06)}
 .action.active{background:var(--primary);color:#fff;border-color:var(--primary)}
-.action b{font-size:12px;display:block;margin-top:4px}
-.action small{font-size:11px;color:var(--muted);line-height:1.3;display:block;margin-top:2px}
-.action.active small{color:#cbd5e1}
 .hidden{display:none !important}
-.item{border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:8px;background:#fff}
-.badge{padding:4px 8px;border-radius:999px;font-size:10px;font-weight:800;border:1px solid;display:inline-block}
-.badge-pend{background:#fef3c7;color:#92400e;border-color:#fde68a}
-.badge-ok{background:#dcfce7;color:#166534;border-color:#bbf7d0}
-.badge-nuevo{background:#dbeafe;color:#1e40af;border-color:#bfdbfe}
+.item{border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:10px;background:#fff}
+.badge{padding:4px 9px;border-radius:999px;font-size:10px;font-weight:800;border:1px solid;display:inline-flex}
+.badge-pend{background:var(--yellow);color:#92400e;border-color:#fde68a}
+.badge-ok{background:var(--green-light);color:#166534;border-color:#bbf7d0}
 label{font-size:10px;font-weight:800;letter-spacing:.7px;color:var(--muted);margin-top:8px;display:block;text-transform:uppercase}
-.kpi{border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center;background:#fff}
-.kpi b{font-size:18px;display:block}
-.kpi small{font-size:11px;color:var(--muted)}
-.preview{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.preview img{width:62px;height:62px;object-fit:cover;border-radius:8px;border:1px solid var(--border)}
-.alert{border-radius:10px;padding:10px 12px;font-size:12px;margin:8px 0;border:1px solid}
-.alert-blue{background:#eff6ff;border-color:#bfdbfe;color:#1e40af}
-.alert-amber{background:#fef3c7;border-color:#fde68a;color:#92400e}
-.alert-green{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
-@media(max-width:720px){.grid2,.grid3{grid-template-columns:1fr}}
+small{line-height:1.4}
+@media(max-width:700px){.grid2,.grid3{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="top">
 <div style="display:flex;gap:10px;align-items:center">
-<div class="logo">I</div>
-<div><b style="font-size:14px;letter-spacing:-.2px">INGEX ARGENTINA</b><br><small style="font-size:11px;color:var(--muted);font-weight:600">Portal Clientes • APK Seguro • v33</small></div>
+<div style="width:36px;height:36px;background:#1e3a8a;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px">I</div>
+<div><b style="font-size:14px">INGEX ARGENTINA</b><br><small style="font-size:11px;color:var(--muted)">Portal Clientes Seguro • APK • v34</small></div>
 </div>
-<div id="dniTop" style="font-size:11px;background:#f1f5f9;border:1px solid var(--border);padding:6px 10px;border-radius:8px;font-weight:700">-</div>
+<div id="dniTop" style="font-size:11px;background:#f1f5f9;padding:6px 10px;border-radius:8px;font-weight:700">-</div>
 </div>
 
 <div class="wrap">
 <!-- LOGIN -->
 <div class="card" id="login">
-<div style="display:flex;gap:12px;align-items:center;margin-bottom:12px">
-<div class="logo" style="width:44px;height:44px;font-size:22px">I</div>
-<div><div class="h2">Acceso 100% Seguro</div><div class="sub">Validación server-side DNI + WhatsApp exacto de base 20k. Anti-bot 30/min. Si sos nuevo, tu alta queda en PRE_ALTA hasta aprobación ADMIN.</div></div>
-</div>
+<h3 style="margin:0 0 6px;font-size:18px">Acceso Seguro 100%</h3>
+<p style="font-size:12px;color:var(--muted);margin:0 0 12px;line-height:1.5">DNI + WhatsApp exacto de base 20 mil. Si sos nuevo, tu alta queda <b style="color:#dc2626">BLOQUEADA hasta que ADMIN te apruebe</b> en panel. Anti-bot 30/min.</p>
 <div class="grid2">
-<div><label>DNI exacto de base</label><input id="dni" class="input" placeholder="30123456" inputmode="numeric" autocomplete="off"></div>
-<div><label>WhatsApp exacto registrado</label><input id="tel" class="input" placeholder="11 1234 5678" inputmode="numeric" autocomplete="off"></div>
+<div><label>DNI exacto de base</label><input id="dni" class="input" placeholder="Ej: 30123456" inputmode="numeric"></div>
+<div><label>WhatsApp exacto registrado</label><input id="tel" class="input" placeholder="Ej: 11 1234 5678" inputmode="numeric"></div>
 </div>
-<button class="btn btn-primary" style="width:100%;margin-top:10px;padding:13px" onclick="entrar()">🔒 VALIDAR EN SERVIDOR</button>
-<div id="msg" style="text-align:center;margin-top:10px;font-weight:700;font-size:12.5px;white-space:pre-wrap;min-height:20px"></div>
-<div style="margin-top:14px;padding-top:14px;border-top:1px solid #eef2f7">
-<div class="alert alert-blue"><b>¿No estás en la base?</b> Si tu DNI no está en los 20 mil, hacé clic acá. Se crea en PRE_ALTA y no podrás entrar hasta que ADMIN apruebe.</div>
-<button class="btn" style="width:100%;background:#eff6ff;border-color:#bfdbfe;color:#1e40af" onclick="openNuevoAsegurado()">➕ SOY NUEVO ASEGURADO - ALTA Y COTIZAR</button>
+<button class="btn btn-primary" style="width:100%;padding:13px;margin-top:10px;font-size:14px" onclick="entrar()">🔐 VALIDAR EN SERVIDOR SEGURO</button>
+<div id="msg" style="text-align:center;margin-top:12px;font-weight:800;font-size:13px;white-space:pre-wrap;min-height:20px"></div>
+<div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border2)">
+<button class="btn" style="width:100%;background:var(--blue-light);border-color:#bfdbfe;color:#1e40af;padding:13px" onclick="openNuevoAsegurado()">➕ SOY NUEVO ASEGURADO - ALTA Y COTIZAR (BLOQUEADO HASTA APROBAR)</button>
+<small style="display:block;text-align:center;margin-top:8px;color:var(--muted);font-size:11px">Si no estás en base 20 mil, acá te das de alta. Quedás en PRE_ALTA pendiente aprobación ADMIN y no podrás entrar hasta ser aprobado.</small>
 </div>
 </div>
 
 <!-- PANEL -->
 <div id="panel" class="hidden">
 <div class="card">
-<div style="display:flex;justify-content:space-between;align-items:center">
-<div><h3 id="hola" style="margin:0;font-size:16px">Hola</h3><small id="sub" style="color:var(--muted);font-size:11.5px"></small></div>
-<div style="text-align:right"><small style="font-size:10px;color:var(--muted)">APK</small><br><div style="width:10px;height:10px;background:#22c55e;border-radius:50%;display:inline-block"></div> <small style="font-size:11px;font-weight:700;color:#16a34a">Validado</small></div>
-</div>
+<h3 id="hola" style="margin:0;font-size:18px">Hola</h3><small id="sub" style="color:var(--muted);font-size:12px"></small>
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px">
-<div class="kpi"><b id="cTotal">0</b><small>Trámites Drive</small></div>
-<div class="kpi" style="background:#fef3c7;border-color:#fde68a"><b id="cPend">0</b><small>Pendientes</small></div>
-<div class="kpi" style="background:#dcfce7;border-color:#bbf7d0"><b id="cOk">0</b><small>Resueltos con PDF</small></div>
+<div style="background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center"><b id="cTotal" style="font-size:18px">0</b><br><small style="font-size:11px;color:var(--muted)">Trámites</small></div>
+<div style="background:#fef3c7;border:1px solid #fde68a;border-radius:12px;padding:12px;text-align:center"><b id="cPend" style="font-size:18px">0</b><br><small style="font-size:11px;color:#92400e">Pendientes</small></div>
+<div style="background:#dcfce7;border:1px solid #bbf7d0;border-radius:12px;padding:12px;text-align:center"><b id="cOk" style="font-size:18px">0</b><br><small style="font-size:11px;color:#166534">Resueltos con PDF</small></div>
 </div>
 </div>
 
 <div class="card">
-<div style="font-weight:800;font-size:12.5px;margin-bottom:12px;letter-spacing:.3px">NUEVA GESTIÓN PROFESIONAL - TODOS LOS BOTONES FUNCIONANDO</div>
+<div style="font-weight:800;font-size:13px;margin-bottom:12px;letter-spacing:-0.2px">NUEVA GESTIÓN PROFESIONAL COMPLETA - TODOS LOS BOTONES FUNCIONANDO</div>
 <div class="grid2">
-<div class="action" onclick="openGestion('Siniestro')" id="act-Siniestro"><div style="font-size:24px">🚨</div><b>SINIESTRO COMPLETO</b><small>Fecha, hora, patente, calle, altura, entre calles, cruce, relato, fotos (6)</small></div>
-<div class="action" onclick="openGestion('Cotizar')" id="act-Cotizar"><div style="font-size:24px">🚗</div><b>COTIZAR SEGURO</b><small>Marca, modelo, año, versión, patente/0km, GNC, uso, CP, suma, cobertura</small></div>
-<div class="action" onclick="openGestion('Recibo')" id="act-Recibo"><div style="font-size:22px">🧾</div><b>RECIBO / CUPÓN</b><small>Mes, póliza, aviso mensual único</small></div>
-<div class="action" onclick="openGestion('Póliza')" id="act-Póliza"><div style="font-size:22px">📄</div><b>PÓLIZA / CARNET</b><small>Póliza, compañía, carnet circulación</small></div>
-<div class="action" onclick="openGestion('Grúa')" id="act-Grúa"><div style="font-size:22px">🚛</div><b>GRÚA / ASISTENCIA</b><small>Patente varada, motivo, ubicación exacta, tel</small></div>
-<div class="action" onclick="showTramites()" style="background:#0f172a;color:#fff;border-color:#0f172a"><div style="font-size:22px">📋</div><b>MIS TRÁMITES</b><small style="color:#cbd5e1">Ver PDFs cargados por ADMIN</small></div>
+<div class="action" onclick="openGestion('Siniestro')" id="act-Siniestro"><div style="font-size:28px;margin-bottom:4px">🚨</div><b style="font-size:12px">SINIESTRO</b><br><small style="font-size:11px;color:var(--muted)">Calles, altura, entre calles, cruce, patente, hora, relato, fotos (6)</small></div>
+<div class="action" onclick="openGestion('Cotizar')" id="act-Cotizar"><div style="font-size:28px;margin-bottom:4px">🚗</div><b style="font-size:12px">COTIZAR</b><br><small style="font-size:11px;color:var(--muted)">Marca, modelo, año, versión, GNC, uso, CP, suma, cobertura</small></div>
+<div class="action" onclick="openGestion('Recibo')" id="act-Recibo"><div style="font-size:28px;margin-bottom:4px">🧾</div><b style="font-size:12px">RECIBO / CUPÓN</b><br><small style="font-size:11px;color:var(--muted)">Mes, póliza, aviso único mensual</small></div>
+<div class="action" onclick="openGestion('Póliza')" id="act-Póliza"><div style="font-size:28px;margin-bottom:4px">📄</div><b style="font-size:12px">PÓLIZA / CARNET</b><br><small style="font-size:11px;color:var(--muted)">Póliza completa, carnet, credencial, certificado</small></div>
+<div class="action" onclick="openGestion('Grúa')" id="act-Grúa"><div style="font-size:28px;margin-bottom:4px">🚛</div><b style="font-size:12px">GRÚA / ASISTENCIA</b><br><small style="font-size:11px;color:var(--muted)">Patente, motivo, ubicación exacta, tel, lugar seguro</small></div>
+<div class="action" onclick="showTramites()" style="background:#0f172a;color:#fff"><div style="font-size:28px;margin-bottom:4px">📋</div><b style="font-size:12px">MIS TRÁMITES</b><br><small style="font-size:11px;color:#cbd5e1">Ver PDFs cargados por admin</small></div>
 </div>
 </div>
 
 <div class="card hidden" id="formCard"><div id="formContent"></div></div>
-
-<div class="card hidden" id="tramitesCard">
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h4 style="margin:0">📋 Mis Trámites - Drive + Mensual</h4><button class="btn" style="padding:6px 10px" onclick="document.getElementById('tramitesCard').classList.add('hidden')">Cerrar</button></div>
-<div id="lista"></div>
-</div>
+<div class="card hidden" id="tramitesCard"><h3 style="margin:0 0 12px;font-size:16px">📋 Mis Trámites - Drive</h3><div id="lista"></div><button class="btn" style="width:100%;margin-top:12px" onclick="document.getElementById('tramitesCard').classList.add('hidden')">Cerrar</button></div>
 </div>
 
-<!-- NUEVO ASEGURADO -->
+<!-- NUEVO ASEGURADO COMPLETO -->
 <div class="card hidden" id="nuevoCard">
-<h3 style="margin:0">Alta Nuevo Asegurado - Deriva a Cotizar</h3>
-<div class="alert alert-amber" style="margin-top:8px"><b>Importante:</b> Tu alta va a PRE_ALTA, queda <b>pendiente aprobación ADMIN</b>. No podrás entrar al portal hasta ser aprobado y pasar a base 20 mil. Luego derivamos a cotización.</div>
-<div style="margin-top:12px">
-<div class="grid2"><div><label>Nombre y Apellido *</label><input id="n_nombre" class="input" placeholder="Juan Perez"></div><div><label>DNI *</label><input id="n_dni" class="input" placeholder="30123456" inputmode="numeric"></div></div>
-<div class="grid2"><div><label>WhatsApp *</label><input id="n_tel" class="input" placeholder="11 1234 5678" inputmode="numeric"></div><div><label>Email</label><input id="n_email" class="input" placeholder="mail@gmail.com"></div></div>
-<div class="grid3"><div><label>Marca *</label><input id="n_marca" class="input" placeholder="Peugeot"></div><div><label>Modelo *</label><input id="n_modelo" class="input" placeholder="206"></div><div><label>Año *</label><input id="n_anio" type="number" class="input" placeholder="2006"></div></div>
-<div class="grid2"><div><label>Versión</label><input id="n_version" class="input" placeholder="XDR"></div><div><label>Patente / 0KM</label><input id="n_pat" class="input" placeholder="VZK 091"></div></div>
-<div class="grid3"><div><label>¿GNC?</label><select id="n_gnc" class="select"><option>No</option><option>Si - GNC</option></select></div><div><label>Uso</label><select id="n_uso" class="select"><option>Particular</option><option>Comercial</option><option>Remis/Uber</option></select></div><div><label>CP</label><input id="n_cp" class="input" placeholder="1663"></div></div>
-<div class="grid2"><div><label>Suma asegurada</label><input id="n_suma" class="input" placeholder="$ 10M"></div><div><label>Cobertura deseada</label><select id="n_cob" class="select"><option>Terceros Completo</option><option>Todo Riesgo con Franquicia</option><option>Terceros Pelado</option></select></div></div>
-<label>Detalle / Alarma, rastreo, cochera</label><textarea id="n_det" class="textarea" placeholder="Detalles del vehículo, alarma, etc."></textarea>
-<div style="display:flex;gap:8px;margin-top:12px"><button class="btn" style="flex:1" onclick="document.getElementById('nuevoCard').classList.add('hidden');document.getElementById('login').classList.remove('hidden')">Volver</button><button class="btn btn-blue" style="flex:2" onclick="enviarNuevo()">📨 ENVIAR ALTA Y COTIZAR</button></div>
-<div id="nMsg" style="text-align:center;margin-top:10px;font-weight:700;font-size:12.5px;min-height:20px"></div>
+<h3 style="margin:0;font-size:17px">Alta Nuevo Asegurado - Completo con Cotización</h3>
+<small style="color:#dc2626;font-weight:800;font-size:12px">⛔ QUEDA BLOQUEADO EN PRE_ALTA - No podrás entrar hasta que ADMIN te apruebe y pases a base 20 mil</small>
+<div style="margin-top:14px">
+<div class="grid2"><div><label>Nombre y Apellido Completo *</label><input id="n_nombre" class="input" placeholder="Ej: Juan Pérez"></div><div><label>DNI *</label><input id="n_dni" class="input" placeholder="Ej: 30123456" inputmode="numeric"></div></div>
+<div class="grid2"><div><label>WhatsApp *</label><input id="n_tel" class="input" placeholder="Ej: 11 1234 5678" inputmode="numeric"></div><div><label>Email</label><input id="n_email" class="input" placeholder="Ej: juan@mail.com" type="email"></div></div>
+<div style="margin-top:12px;padding:12px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px"><b style="font-size:12px;color:#1e40af">DATOS DEL VEHÍCULO A COTIZAR - Criterio compañía (Sancor, San Cristobal, Rivadavia)</b></div>
+<div class="grid3"><div><label>Marca *</label><input id="n_marca" class="input" placeholder="Ej: Toyota"></div><div><label>Modelo *</label><input id="n_modelo" class="input" placeholder="Ej: Corolla"></div><div><label>Año Modelo *</label><input id="n_anio" type="number" class="input" placeholder="Ej: 2020" min="1990" max="2026"></div></div>
+<div class="grid2"><div><label>Versión</label><input id="n_version" class="input" placeholder="Ej: XEI 1.8"></div><div><label>Patente / 0KM</label><input id="n_pat" class="input" placeholder="Ej: AB123CD o 0KM"></div></div>
+<div class="grid3"><div><label>¿Tiene GNC? *</label><select id="n_gnc" class="select"><option value="No">No</option><option value="Si">Si - GNC</option></select></div><div><label>Uso *</label><select id="n_uso" class="select"><option>Particular</option><option>Comercial</option><option>Remis / Uber</option></select></div><div><label>Código Postal *</label><input id="n_cp" class="input" placeholder="Ej: 1661" inputmode="numeric"></div></div>
+<div class="grid2"><div><label>Suma asegurada deseada</label><input id="n_suma" class="input" placeholder="Ej: $ 15.000.000"></div><div><label>Cobertura deseada *</label><select id="n_cob" class="select"><option>Terceros Completo</option><option>Todo Riesgo con Franquicia</option><option>Terceros Pelado</option><option>Todo Riesgo sin Franquicia</option></select></div></div>
+<label>Detalle adicional - Alarma, rastreo, cochera, etc</label><textarea id="n_det" class="textarea" placeholder="Ej: Tiene alarma X28, cochera en Bella Vista, uso diario..."></textarea>
+<div style="display:flex;gap:10px;margin-top:16px"><button class="btn" style="flex:1;padding:12px" onclick="document.getElementById('nuevoCard').classList.add('hidden');document.getElementById('login').classList.remove('hidden')">Volver a Login</button><button class="btn btn-primary" style="flex:2;padding:12px;background:#dc2626;border-color:#dc2626" onclick="enviarNuevo()">⛔ ENVIAR ALTA BLOQUEADA - ESPERAR APROBACIÓN</button></div>
+<div id="nMsg" style="text-align:center;margin-top:12px;font-weight:800;font-size:13px;white-space:pre-wrap;min-height:20px"></div>
 </div>
 </div>
 </div>
@@ -135,72 +112,177 @@ label{font-size:10px;font-weight:800;letter-spacing:.7px;color:var(--muted);marg
 <script>
 const TOKEN="INGEX_2026_SECURE_8xT9_M6vLq2";
 const API_URL="https://script.google.com/macros/s/AKfycbyuUSrSkaQu5BJ0AQrixsEN3EUG4Rxvm0zpanPQ18EdGEgePAJwAK_Tq0l8pLQHKbirPw/exec";
-const WSP="5491154555555";
 let DNI="",TEL="",MIS=[],GEST="",FOTOS=[];
 
 async function entrar(){
- var d=document.getElementById('dni').value.replace(/\D/g,'');
- var t=document.getElementById('tel').value.replace(/\D/g,'');
- var m=document.getElementById('msg');
- if(d.length<7||t.length<8){m.style.color="#dc2626";m.innerText="❌ Completá DNI y WhatsApp exactos";return;}
- m.style.color="#2563eb";m.innerText="🔒 Validando en servidor seguro V33...";
+ var dniVal=document.getElementById('dni').value.replace(/\D/g,'');
+ var telVal=document.getElementById('tel').value.replace(/\D/g,'');
+ var msg=document.getElementById('msg');
+ if(dniVal.length<7||telVal.length<8){msg.style.color="#dc2626";msg.innerText="❌ Completá DNI (7 dígitos) y WhatsApp (10 dígitos) exactos";return;}
+ msg.style.color="#2563eb";msg.innerText="🔐 Validando en servidor 100% seguro (V34 bloqueo)...";
  try{
-  var r=await fetch(API_URL+"?token="+TOKEN+"&dni="+d+"&tel="+t);
+  var r=await fetch(API_URL+"?token="+TOKEN+"&dni="+dniVal+"&tel="+telVal);
   var j=await r.json();
-  if(j.error){m.style.color="#dc2626";m.innerText="❌ BLOQUEADO: "+j.error;return;}
-  var data=Array.isArray(j)?j:j.data||[];
-  if(data.length===0){m.style.color="#dc2626";m.innerText="❌ No coincide";return;}
-  MIS=data; DNI=d; TEL=t;
+  if(j.error){msg.style.color="#dc2626";msg.innerText="❌ BLOQUEADO: "+j.error;return;}
+  var data=Array.isArray(j)?j:(j.data||[]);
+  if(data.length===0){msg.style.color="#dc2626";msg.innerText="❌ BLOQUEADO: DNI y Tel no coinciden en base 20 mil";return;}
+  MIS=data; DNI=dniVal; TEL=telVal;
   document.getElementById('login').classList.add('hidden');
   document.getElementById('panel').classList.remove('hidden');
-  document.getElementById('dniTop').innerText="DNI "+DNI+" ✓ Seguro";
-  document.getElementById('hola').innerText="Hola, "+(MIS[0][1]?MIS[0][1].split(' ')[0]:'Cliente')+" 👋";
-  document.getElementById('sub').innerText=(MIS[0][1]||'')+" • DNI "+DNI+" • Validación server-side OK";
+  document.getElementById('dniTop').innerText="DNI "+DNI+" ✓ Validado";
+  document.getElementById('hola').innerText="Hola, "+(MIS[0][1]?MIS[0][1].split(' ')[0]:'Cliente')+" 👋 Validado";
+  document.getElementById('sub').innerText=MIS[0][1]+" • DNI "+DNI+" • Tel ..."+TEL.slice(-4)+" • Validación server-side OK";
   updateCounts(); render();
- }catch(e){m.style.color="#dc2626";m.innerText="❌ Error: "+e.message;}
+ }catch(e){msg.style.color="#dc2626";msg.innerText="❌ Error conexión: "+e.message;}
 }
-function openNuevoAsegurado(){document.getElementById('login').classList.add('hidden');document.getElementById('panel').classList.add('hidden');document.getElementById('nuevoCard').classList.remove('hidden');}
+
+function openNuevoAsegurado(){
+ document.getElementById('login').classList.add('hidden');
+ document.getElementById('panel').classList.add('hidden');
+ document.getElementById('nuevoCard').classList.remove('hidden');
+ window.scrollTo(0,0);
+}
+
 async function enviarNuevo(){
- var nombre=document.getElementById('n_nombre').value; var dni=document.getElementById('n_dni').value.replace(/\D/g,''); var tel=document.getElementById('n_tel').value; var email=document.getElementById('n_email').value; var marca=document.getElementById('n_marca').value; var modelo=document.getElementById('n_modelo').value; var anio=document.getElementById('n_anio').value; var ver=document.getElementById('n_version').value; var pat=document.getElementById('n_pat').value; var gnc=document.getElementById('n_gnc').value; var uso=document.getElementById('n_uso').value; var cp=document.getElementById('n_cp').value; var suma=document.getElementById('n_suma').value; var cob=document.getElementById('n_cob').value; var det=document.getElementById('n_det').value;
- var msg=document.getElementById('nMsg'); if(!nombre||dni.length<7||!tel){msg.style.color="#dc2626";msg.innerText="❌ Completá nombre, DNI y WhatsApp";return;}
- var full="ALTA NUEVO - PENDIENTE APROBACION\nMarca:"+marca+" Modelo:"+modelo+" Año:"+anio+" Ver:"+ver+" Pat:"+pat+" GNC:"+gnc+" Uso:"+uso+" CP:"+cp+" Suma:"+suma+" Cob:"+cob+"\n"+det;
- var payload={token:TOKEN,nombre:nombre,dni:dni,telefono:tel,email:email,gestion:"Alta Nuevo - Cotizar",poliza:pat,detalleFull:full,estado:"Nuevo - Pendiente Aprobación",obs:"PRE_ALTA"};
- msg.style.color="#2563eb";msg.innerText="Enviando a PRE_ALTA..."; try{var r=await fetch(API_URL,{method:'POST',body:JSON.stringify(payload)});var j=await r.json(); if(j.ok){msg.style.color="#059669";msg.innerText="✅ Alta enviada a PRE_ALTA. No podrás entrar hasta que ADMIN apruebe. Luego pasás a base 20 mil."; setTimeout(function(){window.open("https://wa.me/"+WSP+"?text="+encodeURIComponent("Hola INGEX! Soy NUEVO ASEGURADO:\n"+full+"\nDNI:"+dni+" Tel:"+tel),"_blank");},600);}else{msg.style.color="#dc2626";msg.innerText="❌ "+(j.error||'');}}catch(e){msg.innerText="❌ "+e.message;}
+ var nombre=document.getElementById('n_nombre').value.trim();
+ var dni=document.getElementById('n_dni').value.replace(/\D/g,'');
+ var tel=document.getElementById('n_tel').value.trim();
+ var email=document.getElementById('n_email').value.trim();
+ var marca=document.getElementById('n_marca').value.trim();
+ var modelo=document.getElementById('n_modelo').value.trim();
+ var anio=document.getElementById('n_anio').value.trim();
+ var version=document.getElementById('n_version').value.trim();
+ var pat=document.getElementById('n_pat').value.trim();
+ var gnc=document.getElementById('n_gnc').value;
+ var uso=document.getElementById('n_uso').value;
+ var cp=document.getElementById('n_cp').value.trim();
+ var suma=document.getElementById('n_suma').value.trim();
+ var cob=document.getElementById('n_cob').value;
+ var det=document.getElementById('n_det').value.trim();
+ var msg=document.getElementById('nMsg');
+ if(!nombre||dni.length<7||!tel){msg.style.color="#dc2626";msg.innerText="❌ Completá al menos Nombre, DNI y WhatsApp obligatorios";return;}
+ if(!marca||!modelo||!anio){msg.style.color="#dc2626";msg.innerText="❌ Completá Marca, Modelo y Año del vehículo";return;}
+ var detalleFull="ALTA NUEVO ASEGURADO - PENDIENTE APROBACIÓN ADMIN (BLOQUEADO)\nNombre: "+nombre+"\nDNI: "+dni+" Tel: "+tel+" Email: "+email+"\nVEHÍCULO: Marca: "+marca+" Modelo: "+modelo+" Año: "+anio+" Versión: "+version+" Patente: "+pat+" GNC: "+gnc+" Uso: "+uso+" CP: "+cp+" Suma: "+suma+" Cobertura: "+cob+"\nDetalle: "+det+"\nESTADO: Nuevo - Pendiente Aprobación (No puede entrar hasta aprobar)";
+ var payload={token:TOKEN,nombre:nombre,dni:dni,telefono:tel,email:email,gestion:"Alta Nuevo - Cotizar",poliza:pat,detalle:detalleFull,detalleFull:detalleFull,estado:"Nuevo - Pendiente Aprobación",obs:"PRE_ALTA BLOQUEADO HASTA APROBAR - V34"};
+ msg.style.color="#2563eb";msg.innerText="⏳ Enviando alta BLOQUEADA a PRE_ALTA...";
+ try{
+  var r=await fetch(API_URL,{method:'POST',body:JSON.stringify(payload)});
+  var j=await r.json();
+  if(j.ok){
+   msg.style.color="#dc2626";
+   msg.innerText="⛔ ALTA ENVIADA Y BLOQUEADA CON ÉXITO\n\nTu DNI "+dni+" quedó en PRE_ALTA pendiente.\nNO podrás ingresar al portal hasta que ADMIN te apruebe en panel.\n\nCuando te aprueben, podrás entrar con:\nDNI: "+dni+"\nWhatsApp: "+tel+"\n\nTe avisamos por WhatsApp.";
+   setTimeout(function(){document.getElementById('nuevoCard').classList.add('hidden');document.getElementById('login').classList.remove('hidden');},5000);
+  } else {
+   msg.style.color="#dc2626";msg.innerText="❌ Error: "+(j.error||'No se pudo enviar');
+  }
+ }catch(e){msg.style.color="#dc2626";msg.innerText="❌ Error conexión: "+e.message;}
 }
-function updateCounts(){document.getElementById('cTotal').innerText=MIS.length;document.getElementById('cPend').innerText=MIS.filter(function(x){return String(x[11]||"").toLowerCase().indexOf('pendiente')>-1;}).length;document.getElementById('cOk').innerText=MIS.filter(function(x){var s=String(x[11]||"").toLowerCase();return s.indexOf('resuelto')>-1||s.indexOf('aprobado')>-1||s.indexOf('cargado')>-1;}).length;}
+
+function updateCounts(){
+ document.getElementById('cTotal').innerText=MIS.length;
+ document.getElementById('cPend').innerText=MIS.filter(function(x){return String(x[11]||"").toLowerCase().indexOf('pendiente')>-1;}).length;
+ document.getElementById('cOk').innerText=MIS.filter(function(x){var e=String(x[11]||"").toLowerCase();return e.indexOf('resuelto')>-1||e.indexOf('cargado')>-1||e.indexOf('aprobado')>-1;}).length;
+}
+
 function openGestion(g){
- GEST=g;FOTOS=[];document.querySelectorAll('.action').forEach(function(a){a.classList.remove('active');});var el=document.getElementById('act-'+g);if(el) el.classList.add('active');
- document.getElementById('formCard').classList.remove('hidden');document.getElementById('tramitesCard').classList.add('hidden');
- var html="<div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:10px'><h4 style='margin:0'>"+g+" - Profesional Completo</h4><button class='btn' style='padding:6px 10px' onclick=\"document.getElementById('formCard').classList.add('hidden')\">Cerrar</button></div>";
+ GEST=g; FOTOS=[];
+ document.querySelectorAll('.action').forEach(function(a){a.classList.remove('active');});
+ var el=document.getElementById('act-'+g); if(el) el.classList.add('active');
+ document.getElementById('formCard').classList.remove('hidden');
+ document.getElementById('tramitesCard').classList.add('hidden');
+ var html="<h3 style='margin:0 0 12px;font-size:16px'>"+g+" - Completo Profesional Tango</h3>";
  if(g==='Siniestro'){
-  html+="<div class='alert alert-blue'><b>Criterio Compañía:</b> Fecha, hora, patente, calle, altura, entre calles, cruce, localidad, relato y fotos obligatorias.</div><div class='grid2'><div><label>Fecha Siniestro *</label><input id='f_fecha' type='date' class='input'></div><div><label>Hora *</label><input id='f_hora' type='time' class='input'></div></div><div class='grid2'><div><label>Patente / Dominio *</label><input id='f_pat' class='input' placeholder='AB123CD'></div><div><label>Localidad / Partido</label><input id='f_loc' class='input' placeholder='Bella Vista - San Miguel'></div></div><label>Calle / Altura del hecho *</label><input id='f_calle' class='input' placeholder='Av. Senador Moron 2800'><div class='grid2'><div><label>Entre calles</label><input id='f_entre' class='input' placeholder='Entre ... y ...'></div><div><label>Cruce / Intersección</label><input id='f_cruce' class='input' placeholder='Esq. Gaspar Campos'></div></div><label>Relato del hecho * (cómo ocurrió, daños, terceros)</label><textarea id='f_relato' class='textarea' placeholder='Relato completo...'></textarea><label>Fotos del siniestro (hasta 6) - DNI del frente y dorso, siniestro</label><input type='file' id='f_fotos' accept='image/*' multiple class='input' onchange='loadFotos(this)'><div id='previewFotos' class='preview'></div>";
- }else if(g==='Cotizar'){
-  html+="<div class='alert alert-blue'><b>Criterio compañía:</b> Sancor, San Cristobal, Rivadavia, Mercantil. Necesitamos año, modelo, GNC, CP.</div><div class='grid3'><div><label>Marca *</label><input id='f_marca' class='input' placeholder='Peugeot'></div><div><label>Modelo *</label><input id='f_modelo' class='input' placeholder='206'></div><div><label>Año Modelo *</label><input id='f_anio' type='number' class='input' placeholder='2006'></div></div><div class='grid2'><div><label>Versión *</label><input id='f_version' class='input' placeholder='XDR 1.6'></div><div><label>Patente / 0km *</label><input id='f_pat2' class='input' placeholder='VZK 091 o 0KM'></div></div><div class='grid3'><div><label>¿GNC?</label><select id='f_gnc' class='select'><option>No</option><option>Si - GNC</option></select></div><div><label>Uso</label><select id='f_uso' class='select'><option>Particular</option><option>Comercial</option><option>Remis/Uber</option></select></div><div><label>CP</label><input id='f_cp' class='input' placeholder='1663'></div></div><div class='grid2'><div><label>Suma asegurada</label><input id='f_suma' class='input' placeholder='$ 15.000.000'></div><div><label>Cobertura deseada</label><select id='f_cob' class='select'><option>Terceros Completo</option><option>Todo Riesgo con Franquicia</option><option>Terceros Pelado</option></select></div></div><label>Detalle / Alarma, rastreo, cochera</label><textarea id='f_det' class='textarea' placeholder='Alarma, rastreo, cochera, etc.'></textarea>";
- }else if(g==='Recibo'){
-  html+="<div class='alert alert-amber'><b>Aviso único mensual:</b> Solicitá tu cupón. Luego ADMIN carga el PDF y te aparece en Mis Trámites.</div><div class='grid2'><div><label>Mes / Período *</label><input id='f_mes' type='month' class='input'></div><div><label>Póliza relacionada</label><input id='f_pol' class='input' placeholder='N° póliza'></div></div><label>Detalle</label><textarea id='f_det2' class='textarea' placeholder='Solicito cupón de pago de...'></textarea>";
- }else if(g==='Póliza'){
-  html+="<label>¿Qué necesitás? *</label><select id='f_tipo' class='select'><option>Póliza completa en PDF</option><option>Carnet de circulación</option><option>Credencial / Tarjeta</option><option>Certificado de cobertura</option></select><div class='grid2'><div><label>Póliza / Patente</label><input id='f_pol2' class='input' placeholder='Póliza o patente'></div><div><label>Compañía</label><input id='f_cia' class='input' placeholder='Sancor, Rivadavia...'></div></div><label>Observaciones</label><textarea id='f_obs' class='textarea'></textarea>";
- }else if(g==='Grúa'){
-  html+="<div class='alert' style='background:#fef2f2;border-color:#fecaca;color:#991b1b'><b>🚨 Aviso inmediato de grúa:</b> Completá ubicación exacta.</div><div class='grid2'><div><label>Patente varada *</label><input id='f_pat3' class='input' placeholder='VZK 091'></div><div><label>Motivo *</label><select id='f_mot' class='select'><option>No arranca</option><option>Choque</option><option>Pinchadura</option><option>Batería</option><option>Otro</option></select></div></div><label>Ubicación actual (calle, altura, km, referencia) *</label><input id='f_ubi' class='input' placeholder='Panamericana km 32, mano a...'><div class='grid2'><div><label>Tel contacto grúa *</label><input id='f_telg' class='input' value='"+(MIS[0]?MIS[0][3]:TEL)+"'></div><div><label>¿Lugar seguro?</label><select id='f_seg' class='select'><option>Si, seguro</option><option>No, sobre calzada</option></select></div></div><label>Detalle adicional</label><textarea id='f_det3' class='textarea'></textarea>";
+  html+="<div style='background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:10px;font-size:12px;margin-bottom:12px;color:#991b1b'><b>🚨 SINIESTRO - Datos obligatorios para compañía (Sancor, Rivadavia, San Cristobal)</b><br>Fecha, hora, patente, localidad, calle/altura, entre calles, cruce, relato y fotos hasta 6</div>";
+  html+="<div class='grid2'><div><label>Fecha Siniestro *</label><input id='f_fecha' type='date' class='input'></div><div><label>Hora Siniestro *</label><input id='f_hora' type='time' class='input'></div></div>";
+  html+="<div class='grid2'><div><label>Patente / Dominio *</label><input id='f_pat' class='input' placeholder='Ej: AB123CD'></div><div><label>Localidad / Partido *</label><input id='f_loc' class='input' placeholder='Ej: Bella Vista, San Miguel'></div></div>";
+  html+="<label>Calle / Altura del hecho *</label><input id='f_calle' class='input' placeholder='Ej: Av. Senador Moron 2800'>";
+  html+="<div class='grid2'><div><label>Entre calles</label><input id='f_entre' class='input' placeholder='Ej: Entre Santa Fe y Entre Rios'></div><div><label>Cruce / Intersección</label><input id='f_cruce' class='input' placeholder='Ej: Cruce con Gaspar Campos'></div></div>";
+  html+="<label>Relato del hecho - Cómo ocurrió (obligatorio compañía) *</label><textarea id='f_relato' class='textarea' placeholder='Ej: Circulaba por Av. Moron y me chocaron de atrás... daños en paragolpe, etc.'></textarea>";
+  html+="<label>Fotos del siniestro - Hasta 6 fotos (frente, costados, patente, daños)</label><input type='file' id='f_fotos' accept='image/*' multiple class='input' onchange='loadFotos(this)'><div id='previewFotos' style='display:flex;gap:6px;flex-wrap:wrap;margin-top:8px'></div>";
+ } else if(g==='Cotizar'){
+  html+="<div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px;font-size:12px;margin-bottom:12px;color:#1e40af'><b>🚗 COTIZACIÓN - Criterio compañía completo</b><br>Marca, modelo, año, versión, patente, GNC, uso, CP, suma, cobertura, alarma, cochera</div>";
+  html+="<div class='grid3'><div><label>Marca *</label><input id='f_marca' class='input' placeholder='Toyota'></div><div><label>Modelo *</label><input id='f_modelo' class='input' placeholder='Corolla'></div><div><label>Año Modelo *</label><input id='f_anio' type='number' class='input' placeholder='2020' min='1990' max='2026'></div></div>";
+  html+="<div class='grid2'><div><label>Versión</label><input id='f_version' class='input' placeholder='Ej: XEI 1.8'></div><div><label>Patente / 0km *</label><input id='f_pat2' class='input' placeholder='AB123CD o 0KM'></div></div>";
+  html+="<div class='grid3'><div><label>¿GNC? *</label><select id='f_gnc' class='select'><option>No</option><option>Si - GNC</option></select></div><div><label>Uso *</label><select id='f_uso' class='select'><option>Particular</option><option>Comercial</option><option>Remis/Uber</option></select></div><div><label>Código Postal *</label><input id='f_cp' class='input' placeholder='1661'></div></div>";
+  html+="<div class='grid2'><div><label>Suma asegurada deseada</label><input id='f_suma' class='input' placeholder='$ 15.000.000'></div><div><label>Cobertura deseada *</label><select id='f_cob' class='select'><option>Terceros Completo</option><option>Todo Riesgo con Franquicia</option><option>Terceros Pelado</option><option>Todo Riesgo sin Franquicia</option></select></div></div>";
+  html+="<label>Detalle - Alarma, rastreo, cochera, etc</label><textarea id='f_det' class='textarea' placeholder='Tiene alarma, cochera, etc'></textarea>";
+ } else if(g==='Recibo'){
+  html+="<div style='background:#fef3c7;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:12px;margin-bottom:12px'><b>🧾 RECIBO / CUPÓN - Aviso único mensual</b><br>Solicitá tu cupón, luego admin te carga el PDF y te aparece automático</div>";
+  html+="<div class='grid2'><div><label>Mes / Período *</label><input id='f_mes' type='month' class='input'></div><div><label>Póliza relacionada *</label><input id='f_pol' class='input' placeholder='N° póliza'></div></div>";
+  html+="<label>Detalle - Qué recibo necesitás</label><textarea id='f_det2' class='textarea' placeholder='Solicito cupón de pago del mes...'></textarea>";
+ } else if(g==='Póliza'){
+  html+="<div style='background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:10px;font-size:12px;margin-bottom:12px'><b>📄 PÓLIZA / CARNET / CREDENCIAL</b><br>Pedí tu póliza completa, carnet o credencial en PDF</div>";
+  html+="<label>¿Qué necesitás? *</label><select id='f_tipo' class='select'><option>Póliza completa en PDF</option><option>Carnet de circulación</option><option>Credencial / Tarjeta</option><option>Certificado de cobertura</option></select>";
+  html+="<div class='grid2'><div><label>Póliza / Patente *</label><input id='f_pol2' class='input' placeholder='N° póliza o patente'></div><div><label>Compañía</label><input id='f_cia' class='input' placeholder='Sancor, Rivadavia...'></div></div>";
+  html+="<label>Observaciones</label><textarea id='f_obs' class='textarea' placeholder='Necesito urgente para circular...'></textarea>";
+ } else if(g==='Grúa'){
+  html+="<div style='background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:10px;font-size:12px;margin-bottom:12px;color:#991b1b'><b>🚛 GRÚA / ASISTENCIA - Aviso inmediato</b><br>Patente varada, motivo, ubicación exacta, tel contacto, si estás en lugar seguro</div>";
+  html+="<div class='grid2'><div><label>Patente varada *</label><input id='f_pat3' class='input' placeholder='AB123CD'></div><div><label>Motivo *</label><select id='f_mot' class='select'><option>No arranca</option><option>Choque - No puede circular</option><option>Pinchadura / Rueda</option><option>Batería</option><option>Recalentamiento</option><option>Otro</option></select></div></div>";
+  html+="<label>Ubicación actual exacta (calle, altura, km, referencia) *</label><input id='f_ubi' class='input' placeholder='Ej: Panamericana km 32 mano a Pilar, altura 202'>"; 
+  html+="<div class='grid2'><div><label>Tel contacto grúa *</label><input id='f_telg' class='input' value='"+(MIS[0]?MIS[0][3]:TEL)+"' placeholder='11 1234 5678'></div><div><label>¿Estás en lugar seguro? *</label><select id='f_seg' class='select'><option>Si - Estoy en lugar seguro</option><option>No - Estoy sobre calzada / autopista</option></select></div></div>";
+  html+="<label>Detalle adicional - Referencias, color auto, etc</label><textarea id='f_det3' class='textarea' placeholder='Auto blanco, estoy con familia, etc'></textarea>";
  }
- html+="<div style='display:flex;gap:8px;margin-top:14px'><button class='btn' style='flex:1' onclick=\"document.getElementById('formCard').classList.add('hidden')\">Cancelar</button><button class='btn btn-primary' style='flex:2' onclick='enviarGestion()'>📨 ENVIAR AVISO PROFESIONAL</button></div><div id='fMsg' style='text-align:center;margin-top:10px;font-weight:700;font-size:12px;min-height:20px'></div>";
- document.getElementById('formContent').innerHTML=html; window.scrollTo(0,500);
+ html+="<div style='display:flex;gap:10px;margin-top:16px'><button class='btn' style='flex:1;padding:12px' onclick=\"document.getElementById('formCard').classList.add('hidden')\">Cancelar</button><button class='btn btn-primary' style='flex:2;padding:12px;font-size:14px' onclick='enviarGestion()'>📨 ENVIAR AVISO PROFESIONAL A DRIVE</button></div><div id='fMsg' style='text-align:center;margin-top:12px;font-weight:800;font-size:13px;min-height:20px'></div>";
+ document.getElementById('formContent').innerHTML=html;
+ window.scrollTo({top:600,behavior:'smooth'});
 }
-function loadFotos(input){FOTOS=[];var prev=document.getElementById('previewFotos');prev.innerHTML="";for(var i=0;i<Math.min(input.files.length,6);i++){var file=input.files[i];var reader=new FileReader();reader.onload=function(e){FOTOS.push({base64:e.target.result.split(',')[1],type:'image/jpeg'});var img=document.createElement('img');img.src=e.target.result;prev.appendChild(img);};reader.readAsDataURL(file);}}
+
+function loadFotos(input){
+ FOTOS=[]; var prev=document.getElementById('previewFotos'); prev.innerHTML="";
+ var files=input.files;
+ for(var i=0;i<Math.min(files.length,6);i++){
+  (function(file){
+   var reader=new FileReader();
+   reader.onload=function(e){
+    FOTOS.push({base64:e.target.result.split(',')[1],type:file.type});
+    var img=document.createElement('img'); img.src=e.target.result; img.style.width="70px"; img.style.height="70px"; img.style.objectFit="cover"; img.style.borderRadius="8px"; img.style.border="1px solid #e2e8f0"; prev.appendChild(img);
+   };
+   reader.readAsDataURL(file);
+  })(files[i]);
+ }
+}
+
 function showTramites(){document.getElementById('formCard').classList.add('hidden');document.getElementById('tramitesCard').classList.remove('hidden');render();}
 function render(){
- var html="";for(var i=MIS.length-1;i>=0;i--){var r=MIS[i];var pdf=r[15]||"";var tiene=String(pdf).indexOf('http')>-1;var est=String(r[11]||'');var badgeClass="badge-pend";if(est.toLowerCase().indexOf('resuelto')>-1||est.toLowerCase().indexOf('aprobado')>-1) badgeClass="badge-ok";else if(est.toLowerCase().indexOf('nuevo')>-1) badgeClass="badge-nuevo";html+="<div class='item'><div style='display:flex;justify-content:space-between;align-items:center'><b style='font-size:13px'>"+(r[5]||'Gestión')+"</b><span class='badge "+badgeClass+"'>"+est+"</span></div><small style='color:#64748b'>"+(r[8]||'')+" • "+(r[0]?new Date(r[0]).toLocaleDateString('es-AR'):'')+"</small><div style='margin-top:6px;font-size:12.5px;white-space:pre-wrap;line-height:1.4'>"+(r[9]||r[10]||'')+"</div><div style='margin-top:10px'>"+(tiene?"<a href='"+pdf+"' target='_blank' class='btn btn-primary' style='text-decoration:none;font-size:11px'>📄 VER PDF CARGADO POR ADMIN</a>":"<small style='background:#fef3c7;padding:5px 8px;border-radius:8px;font-size:11px'>⏳ Pendiente de carga por admin</small>")+"</div></div>";}
- document.getElementById('lista').innerHTML=html||"<div style='text-align:center;padding:20px;color:#94a3b8'>Sin trámites aún</div>";
+ var html="";
+ for(var i=MIS.length-1;i>=0;i--){
+  var r=MIS[i]; var pdf=r[15]||""; var tienePdf=String(pdf).indexOf('http')>-1;
+  var estado=r[11]||''; var badgeClass=estado.toLowerCase().indexOf('resuelto')>-1||estado.toLowerCase().indexOf('aprobado')>-1||estado.toLowerCase().indexOf('cargado')>-1?'badge-ok':'badge-pend';
+  html+="<div class='item'><div style='display:flex;justify-content:space-between;align-items:center'><b style='font-size:13px'>"+(r[5]||'Gestión')+"</b><span class='badge "+badgeClass+"'>"+estado+"</span></div><small style='color:var(--muted);font-size:11px'>"+(r[8]||'')+" • "+(r[0]?new Date(r[0]).toLocaleDateString('es-AR'):'')+"</small><div style='margin-top:6px;font-size:13px;white-space:pre-wrap;line-height:1.4'>"+(r[9]||r[10]||'')+"</div><div style='margin-top:10px'>"+(tienePdf?"<a href='"+pdf+"' target='_blank' class='btn btn-primary' style='text-decoration:none;display:inline-block;font-size:12px;padding:8px 12px'>📄 VER PDF CARGADO POR ADMIN</a>":"<small style='background:#fef3c7;padding:6px 10px;border-radius:8px;font-size:11px'>⏳ Pendiente de carga por admin - Te avisa cuando suba PDF</small>")+"</div></div>";
+ }
+ document.getElementById('lista').innerHTML=html||"<div style='text-align:center;padding:20px;color:var(--muted)'>Sin trámites aún. Hacé tu primera gestión arriba.</div>";
 }
+
 async function enviarGestion(){
- var msg=document.getElementById('fMsg');msg.style.color="#2563eb";msg.innerText="Enviando aviso seguro...";var poliza="",full="";
- if(GEST==='Siniestro'){var fecha=document.getElementById('f_fecha').value;var hora=document.getElementById('f_hora').value;var pat=document.getElementById('f_pat').value;var calle=document.getElementById('f_calle').value;var entre=document.getElementById('f_entre').value;var cruce=document.getElementById('f_cruce').value;var loc=document.getElementById('f_loc').value;var relato=document.getElementById('f_relato').value;if(!pat||!fecha||!relato){msg.style.color="#dc2626";msg.innerText="❌ Completá patente, fecha y relato";return;}poliza=pat;full="SINIESTRO PROFESIONAL Fecha:"+fecha+" Hora:"+hora+" Pat:"+pat+" Lugar:"+calle+" Entre:"+entre+" Cruce:"+cruce+" Loc:"+loc+" Relato:"+relato;}
- else if(GEST==='Cotizar'){var marca=document.getElementById('f_marca').value;var modelo=document.getElementById('f_modelo').value;var anio=document.getElementById('f_anio').value;var ver=document.getElementById('f_version').value;var pat2=document.getElementById('f_pat2').value;var gnc=document.getElementById('f_gnc').value;var uso=document.getElementById('f_uso').value;var cp=document.getElementById('f_cp').value;var suma=document.getElementById('f_suma').value;var det=document.getElementById('f_det').value;poliza=pat2;full="COTIZACION CRITERIO COMPAÑIA Marca:"+marca+" Modelo:"+modelo+" Año:"+anio+" Ver:"+ver+" Pat:"+pat2+" GNC:"+gnc+" Uso:"+uso+" CP:"+cp+" Suma:"+suma+" Det:"+det;}
- else if(GEST==='Recibo'){var mes=document.getElementById('f_mes').value;var pol=document.getElementById('f_pol').value;var det2=document.getElementById('f_det2').value;poliza=pol;full="RECIBO Mes:"+mes+" Pol:"+pol+" "+det2;}
- else if(GEST==='Póliza'){var tipo=document.getElementById('f_tipo').value;var pol2=document.getElementById('f_pol2').value;var cia=document.getElementById('f_cia').value;var obs=document.getElementById('f_obs').value;poliza=pol2;full=tipo+" Pol:"+pol2+" Cia:"+cia+" "+obs;}
- else if(GEST==='Grúa'){var pat3=document.getElementById('f_pat3').value;var mot=document.getElementById('f_mot').value;var ubi=document.getElementById('f_ubi').value;var telg=document.getElementById('f_telg').value;var seg=document.getElementById('f_seg').value;var det3=document.getElementById('f_det3').value;poliza=pat3;full="GRUA Mot:"+mot+" Pat:"+pat3+" Ubi:"+ubi+" Tel:"+telg+" Seguro:"+seg+" "+det3;}
- var payload={token:TOKEN,nombre:MIS[0][1],dni:DNI,telefono:TEL,poliza:poliza,detalleFull:full,estado:"Pendiente",fotos:FOTOS,gestion:GEST};
- try{var r=await fetch(API_URL,{method:'POST',body:JSON.stringify(payload)});var j=await r.json();if(j.ok){msg.style.color="#059669";msg.innerText="✅ Aviso enviado! Queda en Drive + mensual";MIS.push([new Date(),payload.nombre,payload.dni,payload.telefono,"",GEST,"","",poliza,full,"","Pendiente"]);updateCounts();setTimeout(function(){showTramites();},800);}else{msg.style.color="#dc2626";msg.innerText="❌ "+(j.error||'');}}catch(e){msg.style.color="#dc2626";msg.innerText="❌ "+e.message;}
+ var msg=document.getElementById('fMsg'); msg.style.color="#2563eb"; msg.innerText="⏳ Enviando aviso validado 100% seguro a Drive...";
+ var poliza=""; var detalleFull="";
+ if(GEST==='Siniestro'){
+  var fecha=document.getElementById('f_fecha').value; var hora=document.getElementById('f_hora').value; var pat=document.getElementById('f_pat').value; var calle=document.getElementById('f_calle').value; var entre=document.getElementById('f_entre').value; var cruce=document.getElementById('f_cruce').value; var loc=document.getElementById('f_loc').value; var relato=document.getElementById('f_relato').value;
+  if(!pat||!fecha||!relato){msg.style.color="#dc2626";msg.innerText="❌ Completá patente, fecha y relato obligatorios";return;}
+  poliza=pat; detalleFull="SINIESTRO PROFESIONAL - TANGO\nFecha: "+fecha+" Hora: "+hora+"\nPatente: "+pat+"\nLugar: "+calle+" Entre: "+entre+" Cruce: "+cruce+" Localidad: "+loc+"\nRelato: "+relato+"\nFotos: "+(FOTOS.length>0?FOTOS.length+" fotos adjuntas":"Sin fotos");
+ } else if(GEST==='Cotizar'){
+  var marca=document.getElementById('f_marca').value; var modelo=document.getElementById('f_modelo').value; var anio=document.getElementById('f_anio').value; var ver=document.getElementById('f_version').value; var pat2=document.getElementById('f_pat2').value; var gnc=document.getElementById('f_gnc').value; var uso=document.getElementById('f_uso').value; var cp=document.getElementById('f_cp').value; var suma=document.getElementById('f_suma').value; var cob=document.getElementById('f_cob').value; var det=document.getElementById('f_det').value;
+  if(!marca||!modelo||!anio||!pat2){msg.style.color="#dc2626";msg.innerText="❌ Completá marca, modelo, año y patente";return;}
+  poliza=pat2; detalleFull="COTIZACIÓN CRITERIO COMPAÑÍA\nMarca: "+marca+" Modelo: "+modelo+" Año: "+anio+" Versión: "+ver+" Patente: "+pat2+" GNC: "+gnc+" Uso: "+uso+" CP: "+cp+" Suma: "+suma+" Cobertura: "+cob+"\nDetalle: "+det;
+ } else if(GEST==='Recibo'){
+  var mes=document.getElementById('f_mes').value; var pol=document.getElementById('f_pol').value; var det2=document.getElementById('f_det2').value;
+  if(!mes||!pol){msg.style.color="#dc2626";msg.innerText="❌ Completá mes y póliza";return;}
+  poliza=pol; detalleFull="RECIBO / CUPÓN MENSUAL\nMes: "+mes+" Póliza: "+pol+"\nDetalle: "+det2+"\nAviso único mensual";
+ } else if(GEST==='Póliza'){
+  var tipo=document.getElementById('f_tipo').value; var pol2=document.getElementById('f_pol2').value; var cia=document.getElementById('f_cia').value; var obs=document.getElementById('f_obs').value;
+  if(!pol2){msg.style.color="#dc2626";msg.innerText="❌ Completá póliza/patente";return;}
+  poliza=pol2; detalleFull=tipo+" - PÓLIZA\nPóliza/Patente: "+pol2+" Compañía: "+cia+"\nObs: "+obs;
+ } else if(GEST==='Grúa'){
+  var pat3=document.getElementById('f_pat3').value; var mot=document.getElementById('f_mot').value; var ubi=document.getElementById('f_ubi').value; var telg=document.getElementById('f_telg').value; var seg=document.getElementById('f_seg').value; var det3=document.getElementById('f_det3').value;
+  if(!pat3||!ubi){msg.style.color="#dc2626";msg.innerText="❌ Completá patente y ubicación";return;}
+  poliza=pat3; detalleFull="GRÚA / ASISTENCIA - AVISO INMEDIATO\nPatente: "+pat3+" Motivo: "+mot+"\nUbicación: "+ubi+"\nTel contacto: "+telg+" Lugar seguro: "+seg+"\nDetalle: "+det3;
+ }
+ var payload={token:TOKEN,nombre:MIS[0][1]||"Cliente",dni:DNI,telefono:TEL,email:MIS[0][4]||"",gestion:GEST,poliza:poliza,detalle:detalleFull,detalleFull:detalleFull,estado:"Pendiente",fotos:FOTOS};
+ try{
+  var r=await fetch(API_URL,{method:'POST',body:JSON.stringify(payload)});
+  var j=await r.json();
+  if(j.ok){msg.style.color="#059669";msg.innerText="✅ Aviso enviado con éxito! Queda en Drive Hoja 1 + mensual. Admin te cargará PDF y lo verás en Mis Trámites."; MIS.push([new Date(),payload.nombre,payload.dni,payload.telefono,"",GEST,"","",poliza,detalleFull,"","Pendiente","","","","",""]); updateCounts(); setTimeout(function(){showTramites();},1200);} else {msg.style.color="#dc2626";msg.innerText="❌ Error: "+(j.error||'No se pudo enviar');}
+ } catch(e){msg.style.color="#dc2626";msg.innerText="❌ Error conexión: "+e.message;}
 }
 </script>
 </body>
