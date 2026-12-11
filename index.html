@@ -2,106 +2,204 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>INGEX ARGENTINA - Clientes</title>
+<title>INGEX - Portal Clientes</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;font-family:Inter,system-ui}body{margin:0;background:#f5f7fb;color:#0f172a}
-.top{background:#0f172a;color:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-.card{max-width:640px;margin:18px auto;background:#fff;border-radius:26px;padding:22px;box-shadow:0 12px 30px rgba(0,0,0,.06);border:1px solid #eef2f7}
-.input{width:100%;padding:15px 16px;border:2px solid #e2e8f0;border-radius:14px;margin:7px 0;font-size:16px;outline:none}
-.input:focus{border-color:#0f172a}
-.btn{width:100%;padding:15px;border:0;border-radius:14px;font-weight:900;cursor:pointer;font-size:15px}
-.btn-dark{background:#0f172a;color:#fff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.action{border:1px solid #e2e8f0;border-radius:20px;padding:20px 10px;text-align:center;cursor:pointer;background:#fff;transition:.15s}
-.action:active{transform:scale(.97)}
-.action b{display:block;margin-top:6px;font-size:13px}
+:root{--bg:#f1f3f6;--card:#fff;--border:#e5e7eb;--text:#111827;--muted:#6b7280;--primary:#111827;--blue:#2563eb}
+*{box-sizing:border-box;font-family:Inter}body{margin:0;background:var(--bg);color:var(--text)}
+.top{background:#fff;border-bottom:1px solid var(--border);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.wrap{max-width:900px;margin:0 auto;padding:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px;margin-bottom:14px}
+.input, .select, .textarea{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:10px;font-size:14px;margin:6px 0;outline:none;background:#fff}
+.textarea{min-height:90px;resize:vertical}
+.btn{padding:12px 16px;border-radius:10px;border:1px solid var(--border);background:#fff;font-weight:700;cursor:pointer}
+.btn-primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+.btn-wsp{background:#25D366;color:#fff;border-color:#25D366}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.action{border:1px solid var(--border);border-radius:16px;padding:18px;text-align:center;cursor:pointer;background:#fff;transition:.15s}
+.action:hover{border-color:var(--text);transform:translateY(-1px)}
+.action.active{border-color:var(--primary);background:#111827;color:#fff}
 .hidden{display:none}
-.item{border:1px solid #eef2f7;border-radius:16px;padding:14px;margin-bottom:12px;background:#fff}
+.badge{padding:5px 10px;border-radius:999px;font-size:11px;font-weight:800;border:1px solid}
+.badge-pend{background:#fef3c7;color:#92400e;border-color:#fde68a}
+.badge-ok{background:#dcfce7;color:#166534;border-color:#bbf7d0}
+.item{border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px;background:#fff}
+label{font-size:11px;font-weight:800;letter-spacing:.6px;color:var(--muted);margin-top:10px;display:block;text-transform:uppercase}
+@media(max-width:700px){.grid2,.grid3{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="top"><div><b>INGEX ARGENTINA</b><br><small style="opacity:.7">Portal Clientes • Hoja 1 conectada</small></div><div id="dniTop" style="background:#1e293b;padding:8px 12px;border-radius:10px;font-weight:800">-</div></div>
+<div class="top"><div style="display:flex;gap:10px;align-items:center"><div style="width:36px;height:36px;background:#111827;color:#fff;border-radius:9px;display:grid;place-items:center;font-weight:900">IN</div><div><b>INGEX ARGENTINA</b><br><small style="color:#6b7280">Portal Clientes • Sistema Profesional</small></div></div><div id="dniTop" style="background:#f3f4f6;padding:8px 12px;border-radius:10px;font-weight:800;font-size:12px">-</div></div>
 
+<div class="wrap">
 <div class="card" id="login">
-<h2 style="text-align:center;margin:6px 0 2px">Bienvenido a INGEX</h2>
-<p style="text-align:center;color:#64748b;margin-top:0">Ingresá tu DNI para ver tus pólizas y trámites</p>
-<input id="dni" class="input" placeholder="DNI sin puntos (ej: 30123456)" inputmode="numeric">
-<button class="btn btn-dark" onclick="entrar()">INGRESAR A MIS DATOS</button>
-<div id="msg" style="text-align:center;color:#ef4444;margin-top:12px;font-weight:700"></div>
-<small style="display:block;text-align:center;margin-top:16px;color:#94a3b8">Conectado a Drive: 1T03U14H... • Link AKfycbyu...</small>
+<h2 style="margin:4px 0">Acceso Clientes</h2><p style="color:#6b7280;margin-top:0;font-size:14px">Ingresá tu DNI para gestionar tus seguros con criterio profesional de compañías</p>
+<input id="dni" class="input" placeholder="DNI sin puntos" inputmode="numeric">
+<button class="btn btn-primary" style="width:100%;padding:14px" onclick="entrar()">INGRESAR A MI PANEL</button>
+<div id="msg" style="color:#dc2626;margin-top:10px;font-weight:700;text-align:center"></div>
 </div>
 
-<div class="card hidden" id="panel">
-<h2 id="hola" style="margin:0">Hola 👋</h2>
-<small id="sub" style="color:#64748b"></small>
+<div id="panel" class="hidden">
+<div class="card"><h2 id="hola" style="margin:0">Hola</h2><small id="sub" style="color:#6b7280"></small>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px">
+<div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;padding:12px;text-align:center"><b id="cTotal">0</b><br><small style="color:#6b7280">Trámites</small></div>
+<div style="background:#fef3c7;border:1px solid #fde68a;border-radius:12px;padding:12px;text-align:center"><b id="cPend">0</b><br><small>Pendientes</small></div>
+<div style="background:#dcfce7;border:1px solid #bbf7d0;border-radius:12px;padding:12px;text-align:center"><b id="cOk">0</b><br><small>Resueltos</small></div>
+<div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:12px;padding:12px;text-align:center"><b>24/7</b><br><small>Soporte</small></div>
+</div></div>
 
-<div class="grid" style="margin-top:18px">
-<div class="action" onclick="openForm('Cotizar')"><div style="font-size:28px">🚗</div><b>COTIZAR SEGURO</b><small style="color:#64748b">Auto, moto, hogar</small></div>
-<div class="action" onclick="openForm('Siniestro')"><div style="font-size:28px">🚨</div><b>SINIESTRO</b><small style="color:#64748b">Denuncia choque</small></div>
-<div class="action" onclick="openForm('Recibo')"><div style="font-size:28px">🧾</div><b>RECIBO / DEUDA</b><small style="color:#64748b">Estado de cuenta</small></div>
-<div class="action" onclick="openForm('Póliza')"><div style="font-size:28px">📄</div><b>PÓLIZA / CARNET</b><small style="color:#64748b">Descargar PDF</small></div>
-<div class="action" onclick="openForm('Grúa')"><div style="font-size:28px">🚛</div><b>GRÚA</b><small style="color:#64748b">Asistencia</small></div>
-<div class="action" onclick="openForm('Carnet')"><div style="font-size:28px">🪪</div><b>CARNET</b><small style="color:#64748b">Digital</small></div>
-<div class="action" onclick="openForm('Reclamo')"><div style="font-size:28px">⚠️</div><b>RECLAMO</b><small style="color:#64748b">Terceros</small></div>
-<div class="action" onclick="showTramites()" style="background:#0f172a;color:#fff;border-color:#0f172a"><div style="font-size:28px">📋</div><b>MIS TRÁMITES</b><small style="opacity:.7">Ver estado y PDFs</small></div>
+<div class="card">
+<div style="font-weight:800;margin-bottom:10px">NUEVA GESTIÓN PROFESIONAL</div>
+<div class="grid2">
+<div class="action" onclick="openGestion('Siniestro')" id="act-Siniestro"><div style="font-size:26px">🚨</div><b>SINIESTRO</b><br><small>Denuncia completa</small></div>
+<div class="action" onclick="openGestion('Cotizar')" id="act-Cotizar"><div style="font-size:26px">🚗</div><b>COTIZAR</b><br><small>Con criterio compañía</small></div>
+<div class="action" onclick="openGestion('Recibo')" id="act-Recibo"><div style="font-size:26px">🧾</div><b>RECIBO / CUPÓN</b><br><small>Solicitar y mensual</small></div>
+<div class="action" onclick="openGestion('Póliza')" id="act-Póliza"><div style="font-size:26px">📄</div><b>PÓLIZA / CARNET</b><br><small>PDF oficial</small></div>
+<div class="action" onclick="openGestion('Grúa')" id="act-Grúa"><div style="font-size:26px">🚛</div><b>GRÚA / ASISTENCIA</b><br><small>Aviso inmediato</small></div>
+<div class="action" onclick="showTramites()" style="background:#111827;color:#fff"><div style="font-size:26px">📋</div><b>MIS TRÁMITES</b><br><small>Estado y PDFs</small></div>
+</div>
 </div>
 
-<div id="formBox" class="hidden" style="margin-top:22px;border-top:1px solid #eef2f7;padding-top:18px">
-<h3 id="formTitle" style="margin:0 0 8px"></h3>
-<small style="color:#64748b">Se enviará a Administración Central y se guardará en Hoja 1</small>
-<input id="fPoliza" class="input" placeholder="Póliza / Patente / Dominio">
-<textarea id="fDetalle" class="input" placeholder="Contanos en detalle qué necesitás..." style="min-height:100px"></textarea>
-<button class="btn btn-dark" onclick="enviar()">📨 ENVIAR AL ADMIN</button>
-<div id="fMsg" style="text-align:center;margin-top:12px;font-weight:800"></div>
-</div>
-
-<div id="tramitesBox" class="hidden" style="margin-top:22px;border-top:1px solid #eef2f7;padding-top:18px">
-<h3 style="margin:0 0 12px">📋 Mis trámites en Drive - Hoja 1</h3>
-<div id="lista"></div>
-<button class="btn" style="background:#f1f5f9;margin-top:12px" onclick="location.reload()">Cerrar sesión</button>
+<div class="card hidden" id="formCard"><div id="formContent"></div></div>
+<div class="card hidden" id="tramitesCard"><h3 style="margin:0 0 12px">📋 Mis Trámites - Hoja 1</h3><div id="lista"></div></div>
 </div>
 </div>
 
 <script>
 const TOKEN="INGEX_2026_SECURE_8xT9_M6vLq2";
 const API_URL="https://script.google.com/macros/s/AKfycbyuUSrSkaQu5BJ0AQrixsEN3EUG4Rxvm0zpanPQ18EdGEgePAJwAK_Tq0l8pLQHKbirPw/exec";
-let DNI="",TODOS=[],MIS=[],GEST="";
+const WSP_COMERCIAL="5491154555555"; // <-- CAMBIA A TU WHATSAPP COMERCIAL REAL
+let DNI="",TODOS=[],MIS=[],GEST="",FOTOS=[];
 
 async function entrar(){
  DNI=document.getElementById('dni').value.replace(/\D/g,'');
- if(DNI.length<7){document.getElementById('msg').innerText="Poné tu DNI completo";return;}
- document.getElementById('msg').innerText="Conectando a Drive Hoja 1...";
- try{
-  const r=await fetch(`${API_URL}?token=${TOKEN}`);
-  const j=await r.json();
-  TODOS=Array.isArray(j)?j:[];
-  MIS=TODOS.filter(x=>String(x[2]).replace(/\D/g,'')===DNI);
-  if(MIS.length===0){document.getElementById('msg').innerText="❌ DNI no encontrado en Hoja 1. Verificá que esté cargado en Drive.";return;}
-  document.getElementById('login').classList.add('hidden');
-  document.getElementById('panel').classList.remove('hidden');
-  document.getElementById('dniTop').innerText="DNI "+DNI;
-  document.getElementById('hola').innerText='Hola, '+(MIS[0]?.[1]?.split(' ')[0]||'Cliente')+' 👋';
-  document.getElementById('sub').innerText=MIS.length+' registro(s) encontrados en Drive • Hoja 1 • Tel: '+(MIS[0]?.[3]||'');
-  render();
- }catch(e){document.getElementById('msg').innerText="Error de conexión: "+e.message;}
+ if(DNI.length<7){document.getElementById('msg').innerText="DNI incompleto";return;}
+ document.getElementById('msg').innerText="Validando en Drive Hoja 1...";
+ const r=await fetch(`${API_URL}?token=${TOKEN}`); const j=await r.json();
+ TODOS=Array.isArray(j)?j:[]; MIS=TODOS.filter(x=>String(x[2]).replace(/\D/g,'')===DNI);
+ if(MIS.length===0){document.getElementById('msg').innerText="DNI no encontrado en base. Contactá a INGEX.";return;}
+ document.getElementById('login').classList.add('hidden'); document.getElementById('panel').classList.remove('hidden');
+ document.getElementById('dniTop').innerText="DNI "+DNI;
+ document.getElementById('hola').innerText="Hola, "+(MIS[0]?.[1]?.split(' ')[0]||'Cliente')+" 👋";
+ document.getElementById('sub').innerText=MIS[0]?.[1]+" • Tel: "+(MIS[0]?.[3]||'')+" • "+MIS.length+" registros";
+ updateCounts(); render();
 }
+function updateCounts(){
+ document.getElementById('cTotal').innerText=MIS.length;
+ document.getElementById('cPend').innerText=MIS.filter(x=>String(x[11]||"").toLowerCase().includes('pendiente')).length;
+ document.getElementById('cOk').innerText=MIS.filter(x=>String(x[11]||"").toLowerCase().includes('resuelto')||String(x[11]||"").toLowerCase().includes('cargado')).length;
+}
+function openGestion(g){
+ GEST=g; FOTOS=[];
+ document.querySelectorAll('.action').forEach(a=>a.classList.remove('active'));
+ const el=document.getElementById('act-'+g); if(el) el.classList.add('active');
+ document.getElementById('formCard').classList.remove('hidden'); document.getElementById('tramitesCard').classList.add('hidden');
+ let html=`<h3 style="margin:0 0 10px">${g}</h3>`;
+ if(g==='Siniestro'){
+  html+=`
+  <div class="grid2"><div><label>Fecha Siniestro</label><input id="f_fecha" type="date" class="input"></div><div><label>Hora</label><input id="f_hora" type="time" class="input"></div></div>
+  <div class="grid2"><div><label>Patente / Dominio</label><input id="f_pat" class="input" placeholder="AB123CD"></div><div><label>Localidad / Partido</label><input id="f_loc" class="input" placeholder="Bella Vista"></div></div>
+  <label>Calle / Altura del hecho</label><input id="f_calle" class="input" placeholder="Ej: Av. Senador Moron 2800">
+  <div class="grid2"><div><label>Entre calles</label><input id="f_entre" class="input" placeholder="Entre ... y ..."></div><div><label>Cruce / Intersección</label><input id="f_cruce" class="input"></div></div>
+  <label>Relato del hecho (obligatorio para compañía)</label><textarea id="f_relato" class="textarea" placeholder="Cómo ocurrió, daños, terceros involucrados, testigos..."></textarea>
+  <label>Fotos del siniestro (hasta 6)</label><input type="file" id="f_fotos" accept="image/*" multiple class="input" onchange="loadFotos(this)">
+  <div id="previewFotos" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"></div>
+  `;
+ }else if(g==='Cotizar'){
+  html+=`
+  <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:12px;font-size:13px;margin-bottom:10px">Cotización con criterio compañía. Datos completos para cotizar en Sancor, San Cristobal, Rivadavia, etc.</div>
+  <div class="grid3"><div><label>Marca</label><input id="f_marca" class="input" placeholder="Toyota"></div><div><label>Modelo</label><input id="f_modelo" class="input" placeholder="Corolla"></div><div><label>Año Modelo</label><input id="f_anio" type="number" class="input" placeholder="2020"></div></div>
+  <div class="grid2"><div><label>Versión</label><input id="f_version" class="input" placeholder="XEI 1.8"></div><div><label>Patente / 0km</label><input id="f_pat2" class="input" placeholder="AB123CD o 0KM"></div></div>
+  <div class="grid3"><div><label>¿GNC?</label><select id="f_gnc" class="select"><option>No</option><option>Si - GNC</option></select></div><div><label>Uso</label><select id="f_uso" class="select"><option>Particular</option><option>Comercial</option><option>Remis/Uber</option></select></div><div><label>CP</label><input id="f_cp" class="input" placeholder="1661"></div></div>
+  <div class="grid2"><div><label>Suma asegurada estimada</label><input id="f_suma" class="input" placeholder="$ 15.000.000"></div><div><label>Cobertura deseada</label><select id="f_cob" class="select"><option>Terceros Completo</option><option>Todo Riesgo con Franquicia</option><option>Terceros Pelado</option></select></div></div>
+  <label>Detalle / Antigüedad registro</label><textarea id="f_det" class="textarea" placeholder="Alarma, rastreo, cochera, etc"></textarea>
+  `;
+ }else if(g==='Recibo'){
+  html+=`
+  <div style="background:#fef3c7;border:1px solid #fde68a;border-radius:10px;padding:12px;font-size:13px;margin-bottom:10px">Generá un solo aviso. Luego el admin cargará el cupón mensual y te llegará el PDF acá.</div>
+  <div class="grid2"><div><label>Mes / Período a solicitar</label><input id="f_mes" type="month" class="input"></div><div><label>Póliza relacionada</label><input id="f_pol" class="input" placeholder="N° póliza"></div></div>
+  <label>Detalle</label><textarea id="f_det2" class="textarea" placeholder="Solicito cupón de pago / recibo..."></textarea>
+  `;
+ }else if(g==='Póliza'){
+  html+=`
+  <label>¿Qué necesitás?</label><select id="f_tipo" class="select"><option>Póliza completa en PDF</option><option>Carnet de circulación</option><option>Credencial / Tarjeta</option><option>Certificado de cobertura</option></select>
+  <div class="grid2"><div><label>Póliza / Patente</label><input id="f_pol2" class="input"></div><div><label>Compañía</label><input id="f_cia" class="input" placeholder="Sancor, Rivadavia..."></div></div>
+  <label>Observaciones</label><textarea id="f_obs" class="textarea"></textarea>
+  `;
+ }else if(g==='Grúa'){
+  html+=`
+  <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:12px;font-size:13px;margin-bottom:10px">🚨 Aviso inmediato de grúa. Se notificará al admin.</div>
+  <div class="grid2"><div><label>Patente varada</label><input id="f_pat3" class="input"></div><div><label>Motivo</label><select id="f_mot" class="select"><option>No arranca</option><option>Choque</option><option>Pinchadura / Rueda</option><option>Se quedó sin batería</option><option>Otro</option></select></div></div>
+  <label>Ubicación actual (calle, altura, referencia)</label><input id="f_ubi" class="input" placeholder="Ej: Panamericana km 32, mano a Capital">
+  <div class="grid2"><div><label>Tel contacto grúa</label><input id="f_telg" class="input" value="${MIS[0]?.[3]||''}"></div><div><label>¿Está en lugar seguro?</label><select id="f_seg" class="select"><option>Si</option><option>No, sobre calzada</option></select></div></div>
+  <label>Detalle adicional</label><textarea id="f_det3" class="textarea"></textarea>
+  `;
+ }
+ html+=`<div style="display:flex;gap:10px;margin-top:14px"><button class="btn" style="flex:1" onclick="document.getElementById('formCard').classList.add('hidden')">Cancelar</button><button class="btn btn-primary" style="flex:2" onclick="enviarGestion()">📨 ENVIAR AVISO PROFESIONAL</button></div><div id="fMsg" style="text-align:center;margin-top:12px;font-weight:800"></div>`;
+ document.getElementById('formContent').innerHTML=html;
+ window.scrollTo(0,600);
+}
+function loadFotos(input){
+ FOTOS=[]; const prev=document.getElementById('previewFotos'); prev.innerHTML="";
+ const files=Array.from(input.files).slice(0,6);
+ files.forEach(file=>{
+  const reader=new FileReader();
+  reader.onload=e=>{
+   FOTOS.push({base64:e.target.result.split(',')[1],type:file.type});
+   const img=document.createElement('img'); img.src=e.target.result; img.style.width="70px"; img.style.height="70px"; img.style.objectFit="cover"; img.style.borderRadius="8px"; img.style.border="1px solid #e5e7eb"; prev.appendChild(img);
+  };
+  reader.readAsDataURL(file);
+ });
+}
+function showTramites(){document.getElementById('formCard').classList.add('hidden');document.getElementById('tramitesCard').classList.remove('hidden');render();}
 function render(){
  document.getElementById('lista').innerHTML=MIS.slice().reverse().map(r=>{
-  const pdf=r[15]||r[14]||"";
-  const tienePdf=String(pdf).includes('http');
-  return `<div class="item"><div style="display:flex;justify-content:space-between"><b>${r[5]||'Gestión'}</b><small style="background:#f1f5f9;padding:4px 8px;border-radius:999px">${r[11]||'Pendiente'}</small></div><small style="color:#64748b">📄 ${r[8]||''} ${r[9]||''} • ${r[0]?new Date(r[0]).toLocaleDateString():''}</small><div style="margin-top:6px">${r[10]||r[9]||''}</div><div style="margin-top:10px">${tienePdf?`<a href="${pdf}" target="_blank" style="background:#0f172a;color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:800;display:inline-block">📄 VER PDF DEL ADMIN</a>`:`<span style="background:#fef9c3;padding:8px 12px;border-radius:8px;font-size:12px">⏳ El admin aún no cargó el PDF</span>`}</div></div>`;
- }).join('')||"<div style='text-align:center;padding:20px;color:#94a3b8'>Sin trámites</div>";
+  const pdf=r[15]||r[14]||""; const tienePdf=String(pdf).includes('http');
+  const estado=r[11]||"Pendiente";
+  const badge=String(estado).toLowerCase().includes('resuelto')||String(estado).toLowerCase().includes('cargado')?`<span class="badge badge-ok">${estado}</span>`:`<span class="badge badge-pend">${estado}</span>`;
+  return `<div class="item"><div style="display:flex;justify-content:space-between"><b>${r[5]||'Gestión'}</b>${badge}</div><small style="color:#6b7280">${r[8]||''} • ${r[0]?new Date(r[0]).toLocaleDateString('es-AR'):''}</small><div style="margin-top:6px;font-size:13px">${r[9]||r[10]||''}</div><div style="margin-top:10px">${tienePdf?`<a href="${pdf}" target="_blank" class="btn btn-primary" style="text-decoration:none;display:inline-block">📄 VER PDF CARGADO POR ADMIN</a>`:`<small style="background:#fef9c3;padding:6px 10px;border-radius:8px">⏳ Pendiente de carga por admin</small>`}</div></div>`;
+ }).join('')||"Sin trámites";
 }
-function openForm(g){GEST=g;document.getElementById('formBox').classList.remove('hidden');document.getElementById('tramitesBox').classList.add('hidden');document.getElementById('formTitle').innerText=g+" - Nuevo trámite";window.scrollTo(0,400);}
-function showTramites(){document.getElementById('formBox').classList.add('hidden');document.getElementById('tramitesBox').classList.remove('hidden');render();window.scrollTo(0,500);}
-async function enviar(){
- if(!document.getElementById('fDetalle').value){document.getElementById('fMsg').innerText="Escribí un detalle";return;}
- const p={token:TOKEN,nombre:MIS[0]?.[1]||"Cliente",dni:DNI,telefono:MIS[0]?.[3]||"",email:MIS[0]?.[4]||"",gestion:GEST,poliza:document.getElementById('fPoliza').value,detalle:document.getElementById('fDetalle').value,obs:"App Clientes - Hoja 1"};
- document.getElementById('fMsg').innerText="Enviando a ADMIN...";
- const r=await fetch(API_URL,{method:'POST',body:JSON.stringify(p)});
- const j=await r.json();
- document.getElementById('fMsg').innerText=j.ok?"✅ Enviado! El ADMIN lo ve en Hoja 1":"Error";
- if(j.ok){MIS.push([new Date(),p.nombre,p.dni,p.telefono,"",p.gestion,"","",p.poliza,p.detalle,"", "Pendiente"]); setTimeout(()=>{showTramites();},800);}
+async function enviarGestion(){
+ const btnMsg=document.getElementById('fMsg'); btnMsg.innerText="Enviando con fotos a Drive...";
+ let poliza="", detalleFull="", obs="";
+ if(GEST==='Siniestro'){
+  const fecha=document.getElementById('f_fecha').value, hora=document.getElementById('f_hora').value, pat=document.getElementById('f_pat').value, calle=document.getElementById('f_calle').value, entre=document.getElementById('f_entre').value, cruce=document.getElementById('f_cruce').value, loc=document.getElementById('f_loc').value, relato=document.getElementById('f_relato').value;
+  if(!relato||!pat||!fecha){btnMsg.innerText="Completá patente, fecha y relato";return;}
+  poliza=pat;
+  detalleFull=`SINIESTRO PROFESIONAL\nFecha: ${fecha} Hora: ${hora}\nPatente: ${pat}\nLugar: ${calle} - Entre: ${entre} - Cruce: ${cruce} - Localidad: ${loc}\nRelato: ${relato}`;
+ }else if(GEST==='Cotizar'){
+  const marca=document.getElementById('f_marca').value, modelo=document.getElementById('f_modelo').value, anio=document.getElementById('f_anio').value, ver=document.getElementById('f_version').value, pat2=document.getElementById('f_pat2').value, gnc=document.getElementById('f_gnc').value, uso=document.getElementById('f_uso').value, cp=document.getElementById('f_cp').value, suma=document.getElementById('f_suma').value, cob=document.getElementById('f_cob').value, det=document.getElementById('f_det').value;
+  poliza=pat2; detalleFull=`COTIZACION CRITERIO COMPAÑIA\nMarca: ${marca} Modelo: ${modelo} Año: ${anio} Versión: ${ver}\nPatente: ${pat2} GNC: ${gnc} Uso: ${uso} CP: ${cp}\nSuma: ${suma} Cobertura: ${cob}\nDetalle: ${det}`;
+ }else if(GEST==='Recibo'){
+  const mes=document.getElementById('f_mes').value, pol=document.getElementById('f_pol').value, det=document.getElementById('f_det2').value;
+  poliza=pol; detalleFull=`SOLICITUD RECIBO / CUPON\nMes: ${mes} Póliza: ${pol}\nDetalle: ${det}\nAVISO UNICO - Luego se actualiza mensual con PDF`;
+ }else if(GEST==='Póliza'){
+  const tipo=document.getElementById('f_tipo').value, pol=document.getElementById('f_pol2').value, cia=document.getElementById('f_cia').value, obs2=document.getElementById('f_obs').value;
+  poliza=pol; detalleFull=`SOLICITUD ${tipo}\nPóliza: ${pol} Compañía: ${cia}\nObs: ${obs2}`;
+ }else if(GEST==='Grúa'){
+  const pat=document.getElementById('f_pat3').value, mot=document.getElementById('f_mot').value, ubi=document.getElementById('f_ubi').value, tel=document.getElementById('f_telg').value, seg=document.getElementById('f_seg').value, det=document.getElementById('f_det3').value;
+  poliza=pat; detalleFull=`AVISO GRUA URGENTE\nPatente: ${pat} Motivo: ${mot}\nUbicación: ${ubi} Seguro: ${seg} Tel: ${tel}\nDetalle: ${det}`;
+ }
+
+ const payload={token:TOKEN,nombre:MIS[0]?.[1]||"Cliente",dni:DNI,telefono:MIS[0]?.[3]||"",email:MIS[0]?.[4]||"",gestion:GEST,poliza:poliza,detalle:detalleFull,detalleFull:detalleFull,estado:"Pendiente",obs:"Portal Clientes Profesional",fotos:FOTOS};
+
+ try{
+  const r=await fetch(API_URL,{method:'POST',body:JSON.stringify(payload)});
+  const j=await r.json();
+  if(j.ok){
+   btnMsg.innerText="✅ Aviso enviado! Queda registrado en Hoja 1";
+   MIS.push([new Date(),payload.nombre,payload.dni,payload.telefono,"",GEST,"","",poliza,detalleFull,"","Pendiente","","","",""]);
+   updateCounts();
+   if(GEST==='Cotizar'){
+    // Derivar a WSP comercial
+    const texto=`Hola INGEX! Quiero COTIZAR:\n${detalleFull}\nDNI:${DNI} Tel:${payload.telefono}`;
+    window.open(`https://wa.me/${WSP_COMERCIAL}?text=${encodeURIComponent(texto)}`,'_blank');
+   }
+   setTimeout(()=>showTramites(),1200);
+  }else btnMsg.innerText="Error";
+ }catch(e){btnMsg.innerText="Error: "+e.message;}
 }
 </script>
 </body>
