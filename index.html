@@ -3,8 +3,6 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INGEX - Portal Clientes</title>
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#1e3a8a">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -62,24 +60,30 @@ label{font-size:11px;font-weight:800;letter-spacing:.6px;color:var(--muted);marg
 </div>
 
 <div class="card hidden" id="formCard"><div id="formContent"></div></div>
-<div class="card hidden" id="tramitesCard"><h3 style="margin:0 0 12px">📋 Mis Trámites - Drive Hoja 1 + Mensual</h3><div id="lista"></div></div>
+<div class="card hidden" id="tramitesCard"><h3 style="margin:0 0 12px">📋 Mis Trámites</h3><div id="lista"></div></div>
 </div>
 
 <div class="card hidden" id="nuevoCard">
-<h2 style="margin:0">Alta Nuevo Asegurado</h2><small style="color:#6b7280">Queda pendiente de aprobación ADMIN, luego pasa a base 20 mil</small>
+<h2 style="margin:0">Alta Nuevo Asegurado</h2><small style="color:#6b7280">Queda pendiente de aprobación ADMIN</small>
 <div style="margin-top:14px">
-<div class="grid2"><div><label>Nombre y Apellido</label><input id="n_nombre" class="input"></div><div><label>DNI</label><input id="n_dni" class="input"></div></div>
+<div class="grid2"><div><label>Nombre</label><input id="n_nombre" class="input"></div><div><label>DNI</label><input id="n_dni" class="input"></div></div>
 <div class="grid2"><div><label>WhatsApp</label><input id="n_tel" class="input"></div><div><label>Email</label><input id="n_email" class="input"></div></div>
 <div class="grid3"><div><label>Marca</label><input id="n_marca" class="input"></div><div><label>Modelo</label><input id="n_modelo" class="input"></div><div><label>Año</label><input id="n_anio" type="number" class="input"></div></div>
-<div class="grid2"><div><label>Versión</label><input id="n_version" class="input"></div><div><label>Patente / 0KM</label><input id="n_pat" class="input"></div></div>
-<div class="grid3"><div><label>GNC</label><select id="n_gnc" class="select"><option>No</option><option>Si</option></select></div><div><label>Uso</label><select id="n_uso" class="select"><option>Particular</option><option>Comercial</option></select></div><div><label>CP</label><input id="n_cp" class="input"></div></div>
+<div class="grid2"><div><label>Versión</label><input id="n_version" class="input"></div><div><label>Patente</label><input id="n_pat" class="input"></div></div>
 <label>Detalle</label><textarea id="n_det" class="textarea"></textarea>
 <div style="display:flex;gap:10px;margin-top:14px"><button class="btn" style="flex:1" onclick="document.getElementById('nuevoCard').classList.add('hidden');document.getElementById('login').classList.remove('hidden')">Volver</button><button class="btn btn-primary" style="flex:2" onclick="enviarNuevo()">📨 ENVIAR ALTA</button></div>
 <div id="nMsg" style="text-align:center;margin-top:12px;font-weight:800"></div>
 </div>
 </div>
 </div>
+
 <script>
+// PWA sin archivos extra - todo embebido
+const manifestData={name:"INGEX Clientes",short_name:"INGEX",start_url:".",display:"standalone",background_color:"#1e3a8a",theme_color:"#1e3a8a",icons:[{src:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",sizes:"192x192",type:"image/png"}]};
+const blob=new Blob([JSON.stringify(manifestData)],{type:"application/json"}); const manifestURL=URL.createObjectURL(blob);
+const link=document.createElement('link'); link.rel='manifest'; link.href=manifestURL; document.head.appendChild(link);
+if('serviceWorker' in navigator){ const swCode="self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>self.clients.claim());self.addEventListener('fetch',e=>e.respondWith(fetch(e.request).catch(()=>caches.match(e.request))))"; const swBlob=new Blob([swCode],{type:"application/javascript"}); const swURL=URL.createObjectURL(swBlob); navigator.serviceWorker.register(swURL); }
+
 const TOKEN="INGEX_2026_SECURE_8xT9_M6vLq2";
 const API_URL="https://script.google.com/macros/s/AKfycbyuUSrSkaQu5BJ0AQrixsEN3EUG4Rxvm0zpanPQ18EdGEgePAJwAK_Tq0l8pLQHKbirPw/exec";
 const WSP_COMERCIAL="5491154555555";
@@ -89,13 +93,13 @@ async function entrar(){
  const dniVal=document.getElementById('dni').value.replace(/\D/g,''); const telVal=document.getElementById('tel').value.replace(/\D/g,'');
  const msg=document.getElementById('msg');
  if(dniVal.length<7||telVal.length<8){msg.style.color="#dc2626";msg.innerText="Completá DNI y WhatsApp";return;}
- msg.style.color="#2563eb";msg.innerText="Verificando en Drive...";
+ msg.style.color="#2563eb";msg.innerText="Verificando...";
  try{
   const r=await fetch(`${API_URL}?token=${TOKEN}&dni=${dniVal}`); const j=await r.json(); const data=Array.isArray(j)?j:(j.data||j||[]);
   if(data.length===0){msg.style.color="#dc2626";msg.innerText="❌ DNI no encontrado";return;}
   const telNorm=normalizeTel(telVal);
   const coincide=data.some(x=> normalizeTel(x[3])===telNorm || String(x[3]).replace(/\D/g,'').includes(telVal));
-  if(!coincide){msg.style.color="#dc2626";msg.innerText=`❌ WhatsApp no coincide. Registrado ...${String(data[0]?.[3]||'').slice(-4)}`;return;}
+  if(!coincide){msg.style.color="#dc2626";msg.innerText=`❌ WhatsApp no coincide. Termina en ...${String(data[0]?.[3]||'').slice(-4)}`;return;}
   DNI=dniVal; MIS=data;
   document.getElementById('login').classList.add('hidden'); document.getElementById('panel').classList.remove('hidden');
   document.getElementById('dniTop').innerText="DNI "+DNI+" ✓"; document.getElementById('hola').innerText="Hola, "+(MIS[0]?.[1]?.split(' ')[0]||'Cliente')+" 👋";
@@ -105,9 +109,9 @@ async function entrar(){
 function openNuevoAsegurado(){ document.getElementById('login').classList.add('hidden'); document.getElementById('nuevoCard').classList.remove('hidden'); }
 async function enviarNuevo(){
  const nombre=document.getElementById('n_nombre').value, dni=document.getElementById('n_dni').value.replace(/\D/g,''), tel=document.getElementById('n_tel').value, email=document.getElementById('n_email').value;
- const marca=document.getElementById('n_marca').value, modelo=document.getElementById('n_modelo').value, anio=document.getElementById('n_anio').value, version=document.getElementById('n_version').value, pat=document.getElementById('n_pat').value, gnc=document.getElementById('n_gnc').value, uso=document.getElementById('n_uso').value, cp=document.getElementById('n_cp').value, det=document.getElementById('n_det').value;
+ const marca=document.getElementById('n_marca').value, modelo=document.getElementById('n_modelo').value, anio=document.getElementById('n_anio').value, version=document.getElementById('n_version').value, pat=document.getElementById('n_pat').value, det=document.getElementById('n_det').value;
  const msg=document.getElementById('nMsg'); if(!nombre||dni.length<7||!tel){msg.innerText="Completá nombre, DNI y tel";return;}
- const detalleFull=`ALTA NUEVO - PENDIENTE APROBACION\nMarca:${marca} Modelo:${modelo} Año:${anio} Ver:${version} Pat:${pat} GNC:${gnc} Uso:${uso} CP:${cp}\n${det}`;
+ const detalleFull=`ALTA NUEVO - PENDIENTE APROBACION Marca:${marca} Modelo:${modelo} Año:${anio} Ver:${version} Pat:${pat} ${det}`;
  const payload={token:TOKEN,nombre:nombre,dni:dni,telefono:tel,email:email,gestion:"Alta Nuevo - Cotizar",poliza:pat,detalle:detalleFull,detalleFull:detalleFull,estado:"Nuevo - Pendiente Aprobación",obs:"Nuevo asegurado"};
  msg.innerText="Enviando..."; const r=await fetch(API_URL,{method:'POST',body:JSON.stringify(payload)}); const j=await r.json();
  if(j.ok){ msg.style.color="#059669"; msg.innerText="✅ Alta enviada! Admin debe aprobar."; window.open(`https://wa.me/${WSP_COMERCIAL}?text=${encodeURIComponent("Hola INGEX! Soy NUEVO ASEGURADO:\n"+detalleFull+"\nDNI:"+dni)}`,'_blank'); }else msg.innerText="Error";
@@ -129,7 +133,6 @@ async function enviarGestion(){
  const r=await fetch(API_URL,{method:'POST',body:JSON.stringify(payload)}); const j=await r.json();
  if(j.ok){ msg.style.color="#059669"; msg.innerText="✅ Enviado!"; MIS.push([new Date(),payload.nombre,payload.dni,payload.telefono,"",GEST,"","",poliza,detalleFull,"","Pendiente","","","",""]); updateCounts(); setTimeout(()=>showTramites(),1000); }else msg.innerText="Error";
 }
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
 </script>
 </body>
 </html>
