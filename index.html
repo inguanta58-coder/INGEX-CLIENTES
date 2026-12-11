@@ -2,52 +2,75 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>INGEX Clientes</title>
+<title>INGEX - Tu seguro cerca</title>
 <link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;800;900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;font-family:system-ui}body{margin:0;background:#f5f7fb}
-.top{background:#0f172a;color:#fff;padding:18px;display:flex;justify-content:space-between;position:sticky;top:0;z-index:10}
-.card{max-width:600px;margin:16px auto;background:#fff;border-radius:24px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
-.input{width:100%;padding:14px;border:2px solid #e2e8f0;border-radius:14px;margin:6px 0;font-size:16px}
-.btn{width:100%;padding:15px;border:0;border-radius:14px;font-weight:800;cursor:pointer}
-.btn-dark{background:#0f172a;color:#fff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.action{border:1px solid #e2e8f0;border-radius:20px;padding:18px;text-align:center;cursor:pointer;background:#fff}
+*{box-sizing:border-box;font-family:'Inter',system-ui}body{margin:0;background:#f6f8ff}
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(700px 500px at 15% 20%,#dbeafe,transparent),radial-gradient(700px 500px at 85% 80%,#dcfce7,transparent),#f6f8ff}
+.card-login{background:#fff;width:420px;border-radius:32px;padding:36px;box-shadow:0 24px 80px rgba(15,23,42,.12),0 0 0 1px rgba(15,23,42,.04);text-align:center}
+.badge{display:inline-flex;background:#0f172a;color:#fff;border-radius:999px;padding:6px 14px;font-size:11px;font-weight:800;letter-spacing:1px}
+.h1{font-size:30px;font-weight:900;letter-spacing:-1px;margin:14px 0 0;color:#0f172a}
+.sub{color:#64748b;font-size:14px;margin-top:8px;display:block;line-height:1.5}
+.inputs{margin-top:22px;text-align:left}
+.label{font-size:11px;font-weight:800;letter-spacing:1px;color:#475569;margin-left:4px}
+.input{width:100%;padding:16px;border:2px solid #e2e8f0;border-radius:16px;margin:6px 0 12px;font-size:18px;font-weight:700;outline:none;transition:.2s}
+.input:focus{border-color:#0f172a;box-shadow:0 0 0 4px rgba(15,23,42,.08)}
+.btn{width:100%;padding:18px;border:0;border-radius:16px;font-weight:900;cursor:pointer;font-size:16px;transition:.2s}
+.btn-dark{background:#0f172a;color:#fff;box-shadow:0 12px 32px rgba(15,23,42,.25)}
+.btn-dark:hover{transform:translateY(-1px)}
+.top{display:none;background:#0f172a;color:#fff;padding:18px 20px;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.card{max-width:640px;margin:18px auto;background:#fff;border-radius:28px;padding:24px;box-shadow:0 12px 40px rgba(0,0,0,.06);display:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.action{border:1.5px solid #e2e8f0;border-radius:22px;padding:20px;text-align:center;cursor:pointer;background:#fff;transition:.2s}
+.action:hover{border-color:#0f172a;transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.06)}
+.item{border:1px solid #eef2f7;border-radius:18px;padding:16px;margin-bottom:12px}
 .hidden{display:none}
-.item{border:1px solid #eef2f7;border-radius:16px;padding:14px;margin-bottom:10px}
 </style>
 </head>
 <body>
-<div class="top"><div><b>INGEX ARGENTINA</b><br><small style="opacity:.7">Portal Clientes - Validado con Drive</small></div><div id="dniTop">-</div></div>
-<div class="card" id="login">
-<h2 style="text-align:center">INGEX Clientes</h2>
-<p style="text-align:center;color:#64748b;font-size:13px">Ingresá DNI + últimos 4 dígitos de tu WhatsApp registrado en Drive</p>
-<input id="dni" class="input" placeholder="DNI sin puntos" inputmode="numeric">
-<input id="code" class="input" placeholder="Últimos 4 de WhatsApp" maxlength="4" inputmode="numeric">
-<button class="btn btn-dark" onclick="entrar()">Ingresar y traer mis datos de Drive</button>
-<div id="msg" style="text-align:center;color:red;margin-top:10px;font-weight:700"></div>
+<div class="login-wrap" id="loginWrap">
+<div class="card-login">
+<span class="badge">🔒 SEGURO • VALIDADO CON DRIVE</span>
+<div style="font-size:44px;margin-top:16px">🛡️</div>
+<div class="h1">INGEX ARGENTINA</div>
+<b style="font-size:12px;letter-spacing:2px">TU SEGURO MÁS CERCA</b>
+<span class="sub">Ingresá con tu DNI y últimos 4 de WhatsApp.<br>Traemos todos tus datos de Drive al instante.</span>
+<div class="inputs">
+<span class="label">DNI SIN PUNTOS</span>
+<input id="dni" class="input" placeholder="Ej: 40123456" inputmode="numeric">
+<span class="label">ÚLTIMOS 4 DE TU WHATSAPP REGISTRADO</span>
+<input id="code" class="input" placeholder="Ej: 4567" maxlength="4" inputmode="numeric">
 </div>
-<div class="card hidden" id="panel">
-<h2 id="hola"></h2><small id="sub" style="color:#64748b"></small>
-<div class="grid" style="margin-top:18px">
-<div class="action" onclick="openForm('Cotizar')"><div style="font-size:22px">🚗</div><b>COTIZAR</b></div>
-<div class="action" onclick="openForm('Siniestro')"><div style="font-size:22px">🚨</div><b>SINIESTRO</b></div>
-<div class="action" onclick="openForm('Recibo')"><div style="font-size:22px">🧾</div><b>RECIBO</b></div>
-<div class="action" onclick="openForm('Póliza')"><div style="font-size:22px">📄</div><b>PÓLIZA</b></div>
-<div class="action" onclick="openForm('Carnet')"><div style="font-size:22px">🪪</div><b>CARNET</b></div>
-<div class="action" onclick="openForm('Grúa')"><div style="font-size:22px">🚛</div><b>GRÚA</b></div>
-<div class="action" onclick="openForm('Reclamo')"><div style="font-size:22px">⚠️</div><b>RECLAMO</b></div>
-<div class="action" onclick="showTramites()"><div style="font-size:22px">📋</div><b>MIS TRÁMITES</b></div>
+<button class="btn btn-dark" onclick="entrar()">INGRESAR Y VER MIS DATOS →</button>
+<div style="margin-top:14px;font-size:11px;color:#94a3b8">Tus datos se traen de Hoja 1 en Drive en tiempo real</div>
+<div id="msg" style="color:#ef4444;margin-top:12px;font-weight:800;font-size:13px"></div>
 </div>
-<div id="formBox" class="hidden" style="margin-top:20px">
-<h3 id="formTitle"></h3>
-<input id="fPoliza" class="input" placeholder="Póliza / Patente">
-<textarea id="fDetalle" class="input" placeholder="Detalle de tu solicitud"></textarea>
-<button class="btn btn-dark" onclick="enviar()">Enviar al ADMIN</button>
-<div id="fMsg" style="text-align:center;margin-top:10px;font-weight:700"></div>
 </div>
-<div id="tramitesBox" class="hidden" style="margin-top:20px"><h3>Mis trámites - Datos traídos de Drive</h3><div id="lista"></div></div>
+
+<div class="top" id="top"><div><b>INGEX</b><br><small style="opacity:.7">Portal Clientes • Drive conectado</small></div><div id="dniTop" style="background:rgba(255,255,255,.15);padding:6px 12px;border-radius:999px;font-weight:800">-</div></div>
+<div class="card" id="panel">
+<h2 id="hola" style="margin:0;font-weight:900;letter-spacing:-.5px"></h2><small id="sub" style="color:#64748b"></small>
+<div class="grid" style="margin-top:22px">
+<div class="action" onclick="openForm('Cotizar')"><div style="font-size:26px">🚗</div><b>COTIZAR</b><br><small style="color:#64748b">Nuevo seguro</small></div>
+<div class="action" onclick="openForm('Siniestro')"><div style="font-size:26px">🚨</div><b>SINIESTRO</b><br><small style="color:#64748b">Reportar</small></div>
+<div class="action" onclick="openForm('Recibo')"><div style="font-size:26px">🧾</div><b>RECIBO</b><br><small style="color:#64748b">Comprobante pago</small></div>
+<div class="action" onclick="openForm('Póliza')"><div style="font-size:26px">📄</div><b>PÓLIZA</b><br><small style="color:#64748b">Documento</small></div>
+<div class="action" onclick="openForm('Carnet')"><div style="font-size:26px">🪪</div><b>CARNET</b><br><small style="color:#64748b">Circulación</small></div>
+<div class="action" onclick="openForm('Grúa')"><div style="font-size:26px">🚛</div><b>GRÚA</b><br><small style="color:#64748b">Asistencia</small></div>
+<div class="action" onclick="openForm('Reclamo')"><div style="font-size:26px">⚠️</div><b>RECLAMO</b><br><small style="color:#64748b">Gestión</small></div>
+<div class="action" onclick="showTramites()" style="background:#0f172a;color:#fff;border-color:#0f172a"><div style="font-size:26px">📋</div><b>MIS TRÁMITES</b><br><small style="opacity:.7">Ver todo</small></div>
 </div>
+<div id="formBox" class="hidden" style="margin-top:24px">
+<h3 id="formTitle" style="font-weight:900"></h3>
+<input id="fPoliza" class="input" style="font-size:14px" placeholder="Póliza / Patente (opcional)">
+<textarea id="fDetalle" class="input" style="font-size:14px" placeholder="Contame qué necesitás..."></textarea>
+<button class="btn btn-dark" onclick="enviar()">ENVIAR AL ADMIN →</button>
+<div id="fMsg" style="text-align:center;margin-top:12px;font-weight:800"></div>
+</div>
+<div id="tramitesBox" class="hidden" style="margin-top:24px"><h3 style="font-weight:900">Mis trámites - Traídos de Drive</h3><div id="lista"></div></div>
+</div>
+
 <script>
 const TOKEN="INGEX_2026_SECURE_8xT9_M6vLq2";
 const API_URL="https://script.google.com/macros/s/AKfycbw5NniBpg09DqLkdpHvov9ZNHyKe-SBHczkQ2IX2EkhPoMOqusax7U4Ak_rVUCp3ealRA/exec";
@@ -55,28 +78,31 @@ let DNI="",MIS=[],GEST="";
 async function entrar(){
  DNI=document.getElementById('dni').value.replace(/\D/g,'');
  let CODE=document.getElementById('code').value.replace(/\D/g,'');
- if(DNI.length<7||CODE.length!=4){document.getElementById('msg').innerText="Completa DNI y 4 digitos";return;}
- document.getElementById('msg').innerText="Conectando a Drive...";
+ if(DNI.length<7||CODE.length!=4){document.getElementById('msg').innerText="Poné DNI + 4 dígitos";return;}
+ document.getElementById('msg').innerText="Conectando a Drive (Hoja 1)...";
+ try{
  const r=await fetch(`${API_URL}?token=${TOKEN}&accion=check_cliente&dni=${DNI}&code=${CODE}`);
  const j=await r.json();
  if(j.ok===false){document.getElementById('msg').innerText="❌ "+j.error;return;}
  MIS=j.data||[];
- document.getElementById('login').classList.add('hidden');
- document.getElementById('panel').classList.remove('hidden');
+ document.getElementById('loginWrap').style.display="none";
+ document.getElementById('top').style.display="flex";
+ document.getElementById('panel').style.display="block";
  document.getElementById('dniTop').innerText=DNI;
  document.getElementById('hola').innerText='Hola, '+(MIS[0]?.[1]?.split(' ')[0]||'Cliente')+' 👋';
- document.getElementById('sub').innerText=DNI+' • '+MIS.length+' registros traídos de Drive • Validado con WhatsApp real';
+ document.getElementById('sub').innerText=DNI+' • '+MIS.length+' registros encontrados en Hoja 1 de Drive • Todo conectado';
  render();
+ }catch(e){document.getElementById('msg').innerText="Error Drive: "+e.message;}
 }
-function render(){document.getElementById('lista').innerHTML=MIS.map(r=>`<div class="item"><b>${r[5]} - ${r[8]||''}</b><br><small>${r[11]||'Pendiente'} - ${r[9]||''}</small><br>${r[14]?`<a href="${r[14]}" target="_blank" style="background:#0f172a;color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none;display:inline-block;margin-top:6px">📄 Ver PDF</a>`:'<small>⏳ En gestión</small>'}</div>`).join('');}
+function render(){document.getElementById('lista').innerHTML=MIS.map(r=>{const pdf=r[15]||r[14];return `<div class="item"><b>${r[5]||'Gestión'} - ${r[8]||''}</b><br><small>📅 ${r[0]?new Date(r[0]).toLocaleDateString():''} • Estado: <b>${r[11]||'Pendiente'}</b> • ${r[6]||''} ${r[7]||''}</small><br><small>${r[9]||''}</small><br>${pdf&&String(pdf).includes('http')?`<a href="${pdf}" target="_blank" style="background:#0f172a;color:#fff;padding:10px 16px;border-radius:999px;text-decoration:none;font-weight:800;display:inline-block;margin-top:10px">📄 Ver PDF Real</a>`:'<small style="color:#f59e0b">⏳ Sin PDF aún, en gestión</small>'}</div>`;}).join('')||"<center style='padding:20px;color:#64748b'>Aún no tenés gestiones</center>";}
 function openForm(g){GEST=g;document.getElementById('formBox').classList.remove('hidden');document.getElementById('tramitesBox').classList.add('hidden');document.getElementById('formTitle').innerText=g;}
 function showTramites(){document.getElementById('formBox').classList.add('hidden');document.getElementById('tramitesBox').classList.remove('hidden');render();}
 async function enviar(){
- const p={token:TOKEN,nombre:MIS[0]?.[1]||"Cliente",dni:DNI,telefono:MIS[0]?.[3]||"",gestion:GEST,poliza:document.getElementById('fPoliza').value,detalle:document.getElementById('fDetalle').value,obs:"App Clientes"};
- document.getElementById('fMsg').innerText="Enviando a ADMIN...";
+ const p={token:TOKEN,nombre:MIS[0]?.[1]||"Cliente",dni:DNI,telefono:MIS[0]?.[3]||"",email:MIS[0]?.[4]||"",gestion:GEST,poliza:document.getElementById('fPoliza').value,detalle:document.getElementById('fDetalle').value,obs:"App Clientes"};
+ document.getElementById('fMsg').innerText="Enviando a Drive...";
  const r=await fetch(API_URL,{method:'POST',body:JSON.stringify(p)});
  const j=await r.json();
- document.getElementById('fMsg').innerText=j.ok?"✅ Enviado al ADMIN, aparece en solapa!":"Error";
+ document.getElementById('fMsg').innerText=j.ok?"✅ ¡Enviado! Ya aparece en ADMIN en su solapa":"Error";
  if(j.ok) setTimeout(()=>location.reload(),1200);
 }
 </script>
