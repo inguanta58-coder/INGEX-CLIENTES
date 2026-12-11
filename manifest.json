@@ -1,17 +1,9 @@
 {
-  "name": "INGEX Clientes - Tu seguro cerca",
+  "name": "INGEX Clientes",
   "short_name": "INGEX",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0f172a",
   "theme_color": "#0f172a",
-  "description": "Tu seguro más cerca y más humano",
-  "icons": [
-    {
-      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA1MTIgNTEyJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJScgeTE9JzAlJyB4Mj0nMTAwJScgeTI9JzEwMCUnPjxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9JyMwZjE3MmEnLz48c3RvcCBvZmZzZXQ9JzEwMCUnIHN0b3AtY29sb3I9JyMwNmI2ZDQnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0nNTEyJyBoZWlnaHQ9JzUxMicgcng9JzEyMCcgZmlsbD0ndXJsKCNnKScvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDk2LDgwKSc+PHBhdGggZD0nTTE2MCAxNkMxNTUgMTYgMTUwIDE4IDE0NiAyMkMxMjAgNDAgODAgNjAgNDAgNjhDMTggNzIgMCA5MCAwIDExMlYyODBDMCAzODAgNzAgNDYwIDE2MCA0OTZDMjUwIDQ2MCAzMjAgMzgwIDMyMCAyODBWMTEyQzMyMCA5MCAzMDIgNzIgMjgwIDY4QzI0MCA2MCAyMDAgNDAgMTc0IDIyQzE3MCAxOCAxNjUgMTYgMTYwIDE2WicgZmlsbD0nbm9uZScgc3Ryb2tlPSd3aGl0ZScgc3Ryb2tlLXdpZHRoPScxOCcgc3Ryb2tlLWxpbmVqb2luPSdyb3VuZCcvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDUwLDExMCknPjxwYXRoIGQ9J00zMCA2MCBRNjAgMjAgMTEwIDIwIFExNjAgMjAgMTkwIDYwIEwyMDAgOTAgUTIxMCAxMDAgMjEwIDEyMCBRMjEwIDE0MCAxOTAgMTQwIEwxODAgMTQwIFExODAgMTY1IDE1NSAxNjUgUTEzMCAxNjUgMTMwIDE0MCBMOTAgMTQwIFE5MCAxNjUgNjUgMTY1IFE0MCAxNjUgNDAgMTQwIEwzMCAxNDAgUTEwIDE0MCAxMCAxMjAgUTEwIDEwNSAxOCA5NSBaJyBmaWxsPSd3aGl0ZScvPjxjaXJjbGUgY3g9JzY1JyBjeT0nMTU1JyByPScxOCcgZmlsbD0nd2hpdGUnLz48Y2lyY2xlIGN4PScxNTUnIGN5PScxNTUnIHI9JzE4JyBmaWxsPSd3aGl0ZScvPjwvZz48cGF0aCBkPSdNMjM1IDM1MCBRMjYwIDMzMCAyODUgMzUwIFEzMTAgMzcwIDI4NSAzOTAgTDI2MCA0MTAgTDIzNSAzOTAgUTIxMCAzNzAgMjM1IDM1MFonIGZpbGw9J3doaXRlJy8+PC9nPjwvc3ZnPg==",
-      "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
+  "icons": [{ "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjEyMCIgZmlsbD0iIzBmMTcyYSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxODAiPkZIPC90ZXh0Pjwvc3ZnPg==", "sizes": "512x512", "type": "image/svg+xml" }]
 }
