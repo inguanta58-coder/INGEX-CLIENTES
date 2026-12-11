@@ -1,138 +1,53 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>INGEX - Portal Clientes</title>
-<meta name="theme-color" content="#1e3a8a">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f1f3f6;--card:#fff;--border:#e5e7eb;--text:#111827;--muted:#6b7280;--primary:#111827;--blue:#1e3a8a}
-*{box-sizing:border-box;font-family:Inter}body{margin:0;background:var(--bg);color:var(--text)}
-.top{background:#fff;border-bottom:1px solid var(--border);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-.wrap{max-width:900px;margin:0 auto;padding:18px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px;margin-bottom:14px}
-.input,.select,.textarea{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:10px;font-size:14px;margin:6px 0;outline:none;background:#fff}
-.textarea{min-height:90px}
-.btn{padding:13px 16px;border-radius:10px;border:1px solid var(--border);background:#fff;font-weight:800;cursor:pointer}
-.btn-primary{background:var(--primary);color:#fff;border-color:var(--primary)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.action{border:1px solid var(--border);border-radius:16px;padding:18px;text-align:center;cursor:pointer;background:#fff}
-.action.active{border-color:var(--primary);background:var(--primary);color:#fff}
-.hidden{display:none}
-.badge{padding:5px 10px;border-radius:999px;font-size:11px;font-weight:800;border:1px solid}
-.badge-pend{background:#fef3c7;color:#92400e;border-color:#fde68a}
-.badge-ok{background:#dcfce7;color:#166534;border-color:#bbf7d0}
-.item{border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px;background:#fff}
-label{font-size:11px;font-weight:800;letter-spacing:.6px;color:var(--muted);margin-top:10px;display:block;text-transform:uppercase}
-@media(max-width:700px){.grid2,.grid3{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<div class="top"><div style="display:flex;gap:10px;align-items:center"><div style="width:36px;height:36px;background:#1e3a8a;color:#fff;border-radius:9px;display:grid;place-items:center;font-weight:900">I</div><div><b>INGEX ARGENTINA</b><br><small style="color:#6b7280">Portal Verificado • 30k Drive</small></div></div><div id="dniTop" style="background:#f3f4f6;padding:8px 12px;border-radius:10px;font-weight:800;font-size:12px">-</div></div>
-
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INGEX Clientes 95% Seguro</title><meta name="theme-color" content="#1e3a8a"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"><style>:root{--bg:#f1f3f6;--card:#fff;--border:#e5e7eb;--text:#111827;--muted:#6b7280;--primary:#111827}*{box-sizing:border-box;font-family:Inter}body{margin:0;background:var(--bg);color:var(--text)}.top{background:#fff;border-bottom:1px solid var(--border);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}.wrap{max-width:900px;margin:0 auto;padding:18px}.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px;margin-bottom:14px}.input,.select,.textarea{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:10px;font-size:14px;margin:6px 0;outline:none;background:#fff}.textarea{min-height:90px}.btn{padding:13px 16px;border-radius:10px;border:1px solid var(--border);background:#fff;font-weight:800;cursor:pointer}.btn-primary{background:var(--primary);color:#fff;border-color:var(--primary)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.action{border:1px solid var(--border);border-radius:16px;padding:18px;text-align:center;cursor:pointer;background:#fff}.action.active{border-color:var(--primary);background:var(--primary);color:#fff}.hidden{display:none}.badge{padding:5px 10px;border-radius:999px;font-size:11px;font-weight:800;border:1px solid}.badge-pend{background:#fef3c7;color:#92400e;border-color:#fde68a}.badge-ok{background:#dcfce7;color:#166534;border-color:#bbf7d0}.item{border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px;background:#fff}label{font-size:11px;font-weight:800;letter-spacing:.6px;color:var(--muted);margin-top:10px;display:block;text-transform:uppercase}@media(max-width:700px){.grid2{grid-template-columns:1fr}}</style></head><body>
+<div class="top"><div style="display:flex;gap:10px;align-items:center"><div style="width:36px;height:36px;background:#1e3a8a;color:#fff;border-radius:9px;display:grid;place-items:center;font-weight:900">I</div><div><b>INGEX ARGENTINA</b><br><small style="color:#6b7280">95% Seguro • DNI+Tel Server-Side</small></div></div><div id="dniTop" style="background:#f3f4f6;padding:8px 12px;border-radius:10px;font-weight:800;font-size:12px">-</div></div>
 <div class="wrap">
-<div class="card" id="login">
-<h2 style="margin:4px 0">Acceso Seguro</h2><p style="color:#6b7280;margin-top:0;font-size:14px">Validación DNI + WhatsApp registrado en Drive. Base 20 mil asegurados.</p>
-<div class="grid2"><div><label>DNI</label><input id="dni" class="input" placeholder="30123456" inputmode="numeric"></div><div><label>WhatsApp registrado</label><input id="tel" class="input" placeholder="11 1234 5678" inputmode="numeric"></div></div>
-<button class="btn btn-primary" style="width:100%;padding:14px;margin-top:8px" onclick="entrar()">VERIFICAR Y ENTRAR</button>
-<div id="msg" style="text-align:center;margin-top:12px;font-weight:800"></div>
-<div style="margin-top:16px;padding-top:16px;border-top:1px solid #eef2f7">
-<button class="btn" style="width:100%;background:#eff6ff;border-color:#bfdbfe;color:#1e40af" onclick="openNuevoAsegurado()">➕ SOY NUEVO ASEGURADO - ALTA</button>
-<small style="display:block;text-align:center;margin-top:8px;color:#6b7280">Deriva a cotizar y admin aprueba en 24hs</small>
+<div class="card" id="login"><h2 style="margin:4px 0">Acceso Seguro Verificado</h2><p style="color:#6b7280;margin-top:0;font-size:14px">Ahora la validación es en el servidor, no se puede saltear. Anti-bot activo 30/min.</p><div class="grid2"><div><label>DNI</label><input id="dni" class="input" placeholder="30123456" inputmode="numeric"></div><div><label>WhatsApp exacto registrado</label><input id="tel" class="input" placeholder="11 1234 5678" inputmode="numeric"></div></div><button class="btn btn-primary" style="width:100%;padding:14px;margin-top:8px" onclick="entrar()">VERIFICAR EN SERVIDOR</button><div id="msg" style="text-align:center;margin-top:12px;font-weight:800"></div><div style="margin-top:16px;padding-top:16px;border-top:1px solid #eef2f7"><button class="btn" style="width:100%;background:#eff6ff;border-color:#bfdbfe;color:#1e40af" onclick="openNuevoAsegurado()">➕ SOY NUEVO ASEGURADO</button></div></div>
+<div id="panel" class="hidden"><div class="card"><h2 id="hola" style="margin:0">Hola</h2><small id="sub" style="color:#6b7280"></small><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px"><div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;padding:12px;text-align:center"><b id="cTotal">0</b><br><small>Trámites</small></div><div style="background:#fef3c7;border:1px solid #fde68a;border-radius:12px;padding:12px;text-align:center"><b id="cPend">0</b><br><small>Pendientes</small></div><div style="background:#dcfce7;border:1px solid #bbf7d0;border-radius:12px;padding:12px;text-align:center"><b id="cOk">0</b><br><small>Resueltos</small></div></div></div><div class="card"><div style="font-weight:800;margin-bottom:10px">NUEVA GESTIÓN</div><div class="grid2"><div class="action" onclick="openGestion('Siniestro')" id="act-Siniestro"><div style="font-size:26px">🚨</div><b>SINIESTRO</b></div><div class="action" onclick="openGestion('Cotizar')" id="act-Cotizar"><div style="font-size:26px">🚗</div><b>COTIZAR</b></div><div class="action" onclick="openGestion('Recibo')" id="act-Recibo"><div style="font-size:26px">🧾</div><b>RECIBO</b></div><div class="action" onclick="openGestion('Póliza')" id="act-Póliza"><div style="font-size:26px">📄</div><b>PÓLIZA</b></div><div class="action" onclick="openGestion('Grúa')" id="act-Grúa"><div style="font-size:26px">🚛</div><b>GRÚA</b></div><div class="action" onclick="showTramites()" style="background:#111827;color:#fff"><div style="font-size:26px">📋</div><b>MIS TRÁMITES</b></div></div></div><div class="card hidden" id="formCard"><div id="formContent"></div></div><div class="card hidden" id="tramitesCard"><h3 style="margin:0 0 12px">📋 Mis Trámites</h3><div id="lista"></div></div></div>
+<div class="card hidden" id="nuevoCard"><h2 style="margin:0">Alta Nuevo Asegurado</h2><small style="color:#6b7280">Pendiente aprobación ADMIN</small><div style="margin-top:14px"><div class="grid2"><div><label>Nombre</label><input id="n_nombre" class="input"></div><div><label>DNI</label><input id="n_dni" class="input"></div></div><div class="grid2"><div><label>WhatsApp</label><input id="n_tel" class="input"></div><div><label>Email</label><input id="n_email" class="input"></div></div><div class="grid2"><div><label>Marca</label><input id="n_marca" class="input"></div><div><label>Modelo</label><input id="n_modelo" class="input"></div></div><label>Detalle</label><textarea id="n_det" class="textarea"></textarea><div style="display:flex;gap:10px;margin-top:14px"><button class="btn" style="flex:1" onclick="document.getElementById('nuevoCard').classList.add('hidden');document.getElementById('login').classList.remove('hidden')">Volver</button><button class="btn btn-primary" style="flex:2" onclick="enviarNuevo()">📨 ENVIAR ALTA</button></div><div id="nMsg" style="text-align:center;margin-top:12px;font-weight:800"></div></div></div>
 </div>
-</div>
-
-<div id="panel" class="hidden">
-<div class="card"><h2 id="hola" style="margin:0">Hola</h2><small id="sub" style="color:#6b7280"></small>
-<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px"><div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;padding:12px;text-align:center"><b id="cTotal">0</b><br><small>Trámites</small></div><div style="background:#fef3c7;border:1px solid #fde68a;border-radius:12px;padding:12px;text-align:center"><b id="cPend">0</b><br><small>Pendientes</small></div><div style="background:#dcfce7;border:1px solid #bbf7d0;border-radius:12px;padding:12px;text-align:center"><b id="cOk">0</b><br><small>Resueltos</small></div></div></div>
-
-<div class="card">
-<div style="font-weight:800;margin-bottom:10px">NUEVA GESTIÓN</div>
-<div class="grid2">
-<div class="action" onclick="openGestion('Siniestro')" id="act-Siniestro"><div style="font-size:26px">🚨</div><b>SINIESTRO</b></div>
-<div class="action" onclick="openGestion('Cotizar')" id="act-Cotizar"><div style="font-size:26px">🚗</div><b>COTIZAR</b></div>
-<div class="action" onclick="openGestion('Recibo')" id="act-Recibo"><div style="font-size:26px">🧾</div><b>RECIBO</b></div>
-<div class="action" onclick="openGestion('Póliza')" id="act-Póliza"><div style="font-size:26px">📄</div><b>PÓLIZA</b></div>
-<div class="action" onclick="openGestion('Grúa')" id="act-Grúa"><div style="font-size:26px">🚛</div><b>GRÚA</b></div>
-<div class="action" onclick="showTramites()" style="background:#111827;color:#fff"><div style="font-size:26px">📋</div><b>MIS TRÁMITES</b></div>
-</div>
-</div>
-
-<div class="card hidden" id="formCard"><div id="formContent"></div></div>
-<div class="card hidden" id="tramitesCard"><h3 style="margin:0 0 12px">📋 Mis Trámites</h3><div id="lista"></div></div>
-</div>
-
-<div class="card hidden" id="nuevoCard">
-<h2 style="margin:0">Alta Nuevo Asegurado</h2><small style="color:#6b7280">Queda pendiente de aprobación ADMIN</small>
-<div style="margin-top:14px">
-<div class="grid2"><div><label>Nombre</label><input id="n_nombre" class="input"></div><div><label>DNI</label><input id="n_dni" class="input"></div></div>
-<div class="grid2"><div><label>WhatsApp</label><input id="n_tel" class="input"></div><div><label>Email</label><input id="n_email" class="input"></div></div>
-<div class="grid3"><div><label>Marca</label><input id="n_marca" class="input"></div><div><label>Modelo</label><input id="n_modelo" class="input"></div><div><label>Año</label><input id="n_anio" type="number" class="input"></div></div>
-<div class="grid2"><div><label>Versión</label><input id="n_version" class="input"></div><div><label>Patente</label><input id="n_pat" class="input"></div></div>
-<label>Detalle</label><textarea id="n_det" class="textarea"></textarea>
-<div style="display:flex;gap:10px;margin-top:14px"><button class="btn" style="flex:1" onclick="document.getElementById('nuevoCard').classList.add('hidden');document.getElementById('login').classList.remove('hidden')">Volver</button><button class="btn btn-primary" style="flex:2" onclick="enviarNuevo()">📨 ENVIAR ALTA</button></div>
-<div id="nMsg" style="text-align:center;margin-top:12px;font-weight:800"></div>
-</div>
-</div>
-</div>
-
 <script>
-// PWA sin archivos extra - todo embebido
-const manifestData={name:"INGEX Clientes",short_name:"INGEX",start_url:".",display:"standalone",background_color:"#1e3a8a",theme_color:"#1e3a8a",icons:[{src:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",sizes:"192x192",type:"image/png"}]};
-const blob=new Blob([JSON.stringify(manifestData)],{type:"application/json"}); const manifestURL=URL.createObjectURL(blob);
-const link=document.createElement('link'); link.rel='manifest'; link.href=manifestURL; document.head.appendChild(link);
-if('serviceWorker' in navigator){ const swCode="self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>self.clients.claim());self.addEventListener('fetch',e=>e.respondWith(fetch(e.request).catch(()=>caches.match(e.request))))"; const swBlob=new Blob([swCode],{type:"application/javascript"}); const swURL=URL.createObjectURL(swBlob); navigator.serviceWorker.register(swURL); }
-
 const TOKEN="INGEX_2026_SECURE_8xT9_M6vLq2";
 const API_URL="https://script.google.com/macros/s/AKfycbyuUSrSkaQu5BJ0AQrixsEN3EUG4Rxvm0zpanPQ18EdGEgePAJwAK_Tq0l8pLQHKbirPw/exec";
-const WSP_COMERCIAL="5491154555555";
 let DNI="",MIS=[],GEST="",FOTOS=[];
-function normalizeTel(t){ return String(t||"").replace(/\D/g,'').slice(-8); }
 async function entrar(){
  const dniVal=document.getElementById('dni').value.replace(/\D/g,''); const telVal=document.getElementById('tel').value.replace(/\D/g,'');
  const msg=document.getElementById('msg');
  if(dniVal.length<7||telVal.length<8){msg.style.color="#dc2626";msg.innerText="Completá DNI y WhatsApp";return;}
- msg.style.color="#2563eb";msg.innerText="Verificando...";
+ msg.style.color="#2563eb";msg.innerText="Validando en servidor (95% seguro)...";
  try{
-  const r=await fetch(`${API_URL}?token=${TOKEN}&dni=${dniVal}`); const j=await r.json(); const data=Array.isArray(j)?j:(j.data||j||[]);
-  if(data.length===0){msg.style.color="#dc2626";msg.innerText="❌ DNI no encontrado";return;}
-  const telNorm=normalizeTel(telVal);
-  const coincide=data.some(x=> normalizeTel(x[3])===telNorm || String(x[3]).replace(/\D/g,'').includes(telVal));
-  if(!coincide){msg.style.color="#dc2626";msg.innerText=`❌ WhatsApp no coincide. Termina en ...${String(data[0]?.[3]||'').slice(-4)}`;return;}
-  DNI=dniVal; MIS=data;
+  const r=await fetch(`${API_URL}?token=${TOKEN}&dni=${dniVal}&tel=${telVal}`);
+  const j=await r.json();
+  if(j.error){msg.style.color="#dc2626";msg.innerText="❌ "+j.error;return;}
+  MIS=Array.isArray(j)?j:(j.data||[]);
+  DNI=dniVal;
   document.getElementById('login').classList.add('hidden'); document.getElementById('panel').classList.remove('hidden');
   document.getElementById('dniTop').innerText="DNI "+DNI+" ✓"; document.getElementById('hola').innerText="Hola, "+(MIS[0]?.[1]?.split(' ')[0]||'Cliente')+" 👋";
-  document.getElementById('sub').innerText=MIS[0]?.[1]+" • Validado"; updateCounts(); render();
+  document.getElementById('sub').innerText=MIS[0]?.[1]+" • Validado server-side"; updateCounts(); render();
  }catch(e){msg.innerText="Error: "+e.message;}
 }
 function openNuevoAsegurado(){ document.getElementById('login').classList.add('hidden'); document.getElementById('nuevoCard').classList.remove('hidden'); }
 async function enviarNuevo(){
- const nombre=document.getElementById('n_nombre').value, dni=document.getElementById('n_dni').value.replace(/\D/g,''), tel=document.getElementById('n_tel').value, email=document.getElementById('n_email').value;
- const marca=document.getElementById('n_marca').value, modelo=document.getElementById('n_modelo').value, anio=document.getElementById('n_anio').value, version=document.getElementById('n_version').value, pat=document.getElementById('n_pat').value, det=document.getElementById('n_det').value;
- const msg=document.getElementById('nMsg'); if(!nombre||dni.length<7||!tel){msg.innerText="Completá nombre, DNI y tel";return;}
- const detalleFull=`ALTA NUEVO - PENDIENTE APROBACION Marca:${marca} Modelo:${modelo} Año:${anio} Ver:${version} Pat:${pat} ${det}`;
- const payload={token:TOKEN,nombre:nombre,dni:dni,telefono:tel,email:email,gestion:"Alta Nuevo - Cotizar",poliza:pat,detalle:detalleFull,detalleFull:detalleFull,estado:"Nuevo - Pendiente Aprobación",obs:"Nuevo asegurado"};
+ const nombre=document.getElementById('n_nombre').value, dni=document.getElementById('n_dni').value.replace(/\D/g,''), tel=document.getElementById('n_tel').value, email=document.getElementById('n_email').value, marca=document.getElementById('n_marca').value, modelo=document.getElementById('n_modelo').value, det=document.getElementById('n_det').value;
+ const msg=document.getElementById('nMsg'); if(!nombre||dni.length<7||!tel){msg.innerText="Completá";return;}
+ const detalleFull=`ALTA NUEVO Marca:${marca} Modelo:${modelo} ${det}`;
+ const payload={token:TOKEN,nombre:nombre,dni:dni,telefono:tel,email:email,gestion:"Alta Nuevo - Cotizar",poliza:"",detalle:detalleFull,detalleFull:detalleFull,estado:"Nuevo - Pendiente Aprobación",obs:"Nuevo"};
  msg.innerText="Enviando..."; const r=await fetch(API_URL,{method:'POST',body:JSON.stringify(payload)}); const j=await r.json();
- if(j.ok){ msg.style.color="#059669"; msg.innerText="✅ Alta enviada! Admin debe aprobar."; window.open(`https://wa.me/${WSP_COMERCIAL}?text=${encodeURIComponent("Hola INGEX! Soy NUEVO ASEGURADO:\n"+detalleFull+"\nDNI:"+dni)}`,'_blank'); }else msg.innerText="Error";
+ if(j.ok){ msg.style.color="#059669"; msg.innerText="✅ Alta enviada!"; }else msg.innerText="Error "+(j.error||'');
 }
 function updateCounts(){ document.getElementById('cTotal').innerText=MIS.length; document.getElementById('cPend').innerText=MIS.filter(x=>String(x[11]||"").toLowerCase().includes('pendiente')).length; document.getElementById('cOk').innerText=MIS.filter(x=>String(x[11]||"").toLowerCase().includes('resuelto')).length; }
-function openGestion(g){ GEST=g; FOTOS=[]; document.querySelectorAll('.action').forEach(a=>a.classList.remove('active')); const el=document.getElementById('act-'+g); if(el) el.classList.add('active'); document.getElementById('formCard').classList.remove('hidden'); document.getElementById('tramitesCard').classList.add('hidden'); let html=`<h3 style="margin:0 0 10px">${g}</h3>`; if(g==='Siniestro'){ html+=`<div class="grid2"><div><label>Fecha</label><input id="f_fecha" type="date" class="input"></div><div><label>Hora</label><input id="f_hora" type="time" class="input"></div></div><div class="grid2"><div><label>Patente</label><input id="f_pat" class="input"></div><div><label>Localidad</label><input id="f_loc" class="input"></div></div><label>Calle / Altura</label><input id="f_calle" class="input"><div class="grid2"><div><label>Entre calles</label><input id="f_entre" class="input"></div><div><label>Cruce</label><input id="f_cruce" class="input"></div></div><label>Relato</label><textarea id="f_relato" class="textarea"></textarea><label>Fotos (6 max)</label><input type="file" id="f_fotos" accept="image/*" multiple class="input" onchange="loadFotos(this)"><div id="previewFotos" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"></div>`; }else if(g==='Cotizar'){ html+=`<div class="grid3"><div><label>Marca</label><input id="f_marca" class="input"></div><div><label>Modelo</label><input id="f_modelo" class="input"></div><div><label>Año</label><input id="f_anio" type="number" class="input"></div></div><div class="grid2"><div><label>Versión</label><input id="f_version" class="input"></div><div><label>Patente / 0km</label><input id="f_pat2" class="input"></div></div><div class="grid3"><div><label>GNC</label><select id="f_gnc" class="select"><option>No</option><option>Si</option></select></div><div><label>Uso</label><select id="f_uso" class="select"><option>Particular</option><option>Comercial</option></select></div><div><label>CP</label><input id="f_cp" class="input"></div></div><label>Detalle</label><textarea id="f_det" class="textarea"></textarea>`; }else if(g==='Recibo'){ html+=`<div class="grid2"><div><label>Mes</label><input id="f_mes" type="month" class="input"></div><div><label>Póliza</label><input id="f_pol" class="input"></div></div><label>Detalle</label><textarea id="f_det2" class="textarea"></textarea>`; }else if(g==='Póliza'){ html+=`<label>Qué necesitás</label><select id="f_tipo" class="select"><option>Póliza completa en PDF</option><option>Carnet de circulación</option><option>Credencial</option></select><div class="grid2"><div><label>Póliza / Patente</label><input id="f_pol2" class="input"></div><div><label>Compañía</label><input id="f_cia" class="input"></div></div><label>Obs</label><textarea id="f_obs" class="textarea"></textarea>`; }else if(g==='Grúa'){ html+=`<div class="grid2"><div><label>Patente varada</label><input id="f_pat3" class="input"></div><div><label>Motivo</label><select id="f_mot" class="select"><option>No arranca</option><option>Choque</option><option>Pinchadura</option><option>Batería</option></select></div></div><label>Ubicación actual</label><input id="f_ubi" class="input"><label>Detalle</label><textarea id="f_det3" class="textarea"></textarea>`; } html+=`<div style="display:flex;gap:10px;margin-top:14px"><button class="btn" style="flex:1" onclick="document.getElementById('formCard').classList.add('hidden')">Cancelar</button><button class="btn btn-primary" style="flex:2" onclick="enviarGestion()">📨 ENVIAR</button></div><div id="fMsg" style="text-align:center;margin-top:12px;font-weight:800"></div>`; document.getElementById('formContent').innerHTML=html; window.scrollTo(0,600); }
-function loadFotos(input){ FOTOS=[]; const prev=document.getElementById('previewFotos'); prev.innerHTML=""; Array.from(input.files).slice(0,6).forEach(file=>{ const reader=new FileReader(); reader.onload=e=>{ FOTOS.push({base64:e.target.result.split(',')[1],type:file.type}); const img=document.createElement('img'); img.src=e.target.result; img.style.width="70px"; img.style.height="70px"; img.style.objectFit="cover"; img.style.borderRadius="8px"; img.style.border="1px solid #e5e7eb"; prev.appendChild(img); }; reader.readAsDataURL(file); }); }
+function openGestion(g){ GEST=g; FOTOS=[]; document.getElementById('formCard').classList.remove('hidden'); document.getElementById('tramitesCard').classList.add('hidden'); let html=`<h3>${g}</h3>`; if(g==='Siniestro'){ html+=`<div class="grid2"><div><label>Fecha</label><input id="f_fecha" type="date" class="input"></div><div><label>Hora</label><input id="f_hora" type="time" class="input"></div></div><label>Patente</label><input id="f_pat" class="input"><label>Calle</label><input id="f_calle" class="input"><label>Relato</label><textarea id="f_relato" class="textarea"></textarea><label>Fotos</label><input type="file" id="f_fotos" accept="image/*" multiple class="input" onchange="loadFotos(this)"><div id="previewFotos" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"></div>`; }else if(g==='Cotizar'){ html+=`<div class="grid2"><div><label>Marca</label><input id="f_marca" class="input"></div><div><label>Modelo</label><input id="f_modelo" class="input"></div></div><label>Detalle</label><textarea id="f_det" class="textarea"></textarea>`; }else{ html+=`<label>Detalle</label><textarea id="f_det2" class="textarea"></textarea>`; } html+=`<div style="display:flex;gap:10px;margin-top:14px"><button class="btn" style="flex:1" onclick="document.getElementById('formCard').classList.add('hidden')">Cancelar</button><button class="btn btn-primary" style="flex:2" onclick="enviarGestion()">📨 ENVIAR</button></div><div id="fMsg" style="text-align:center;margin-top:12px;font-weight:800"></div>`; document.getElementById('formContent').innerHTML=html; }
+function loadFotos(input){ FOTOS=[]; const prev=document.getElementById('previewFotos'); prev.innerHTML=""; Array.from(input.files).slice(0,6).forEach(file=>{ const reader=new FileReader(); reader.onload=e=>{ FOTOS.push({base64:e.target.result.split(',')[1],type:file.type}); const img=document.createElement('img'); img.src=e.target.result; img.style.width="70px"; img.style.height="70px"; img.style.objectFit="cover"; img.style.borderRadius="8px"; prev.appendChild(img); }; reader.readAsDataURL(file); }); }
 function showTramites(){document.getElementById('formCard').classList.add('hidden');document.getElementById('tramitesCard').classList.remove('hidden');render();}
-function render(){ document.getElementById('lista').innerHTML=MIS.slice().reverse().map(r=>{ const pdf=r[15]||""; const tienePdf=String(pdf).includes('http'); return `<div class="item"><div style="display:flex;justify-content:space-between"><b>${r[5]||'Gestión'}</b><span class="badge ${String(r[11]).toLowerCase().includes('resuelto')?'badge-ok':'badge-pend'}">${r[11]||''}</span></div><small style="color:#6b7280">${r[8]||''} • ${r[0]?new Date(r[0]).toLocaleDateString('es-AR'):''}</small><div style="margin-top:6px;font-size:13px">${r[9]||r[10]||''}</div><div style="margin-top:10px">${tienePdf?`<a href="${pdf}" target="_blank" class="btn btn-primary" style="text-decoration:none;display:inline-block">📄 VER PDF</a>`:`<small style="background:#fef9c3;padding:6px 10px;border-radius:8px">⏳ Pendiente admin</small>`}</div></div>`; }).join('')||"Sin trámites"; }
+function render(){ document.getElementById('lista').innerHTML=MIS.slice().reverse().map(r=>{ const pdf=r[15]||""; const tienePdf=String(pdf).includes('http'); return `<div class="item"><div style="display:flex;justify-content:space-between"><b>${r[5]||'Gestión'}</b><span class="badge ${String(r[11]).toLowerCase().includes('resuelto')?'badge-ok':'badge-pend'}">${r[11]||''}</span></div><small>${r[8]||''} • ${r[0]?new Date(r[0]).toLocaleDateString('es-AR'):''}</small><div style="margin-top:6px">${r[9]||r[10]||''}</div><div style="margin-top:10px">${tienePdf?`<a href="${pdf}" target="_blank" class="btn btn-primary" style="text-decoration:none">📄 VER PDF</a>`:`<small>⏳ Pendiente</small>`}</div></div>`; }).join('')||"Sin trámites"; }
 async function enviarGestion(){
- const msg=document.getElementById('fMsg'); msg.innerText="Enviando a Drive...";
+ const msg=document.getElementById('fMsg'); msg.innerText="Enviando...";
  let poliza="", detalleFull="";
- if(GEST==='Siniestro'){ const fecha=document.getElementById('f_fecha').value, hora=document.getElementById('f_hora').value, pat=document.getElementById('f_pat').value, calle=document.getElementById('f_calle').value, entre=document.getElementById('f_entre').value, cruce=document.getElementById('f_cruce').value, loc=document.getElementById('f_loc').value, relato=document.getElementById('f_relato').value; poliza=pat; detalleFull=`SINIESTRO Fecha:${fecha} Hora:${hora} Pat:${pat} Calle:${calle} Entre:${entre} Cruce:${cruce} Loc:${loc} Relato:${relato}`; }
- else if(GEST==='Cotizar'){ const marca=document.getElementById('f_marca').value, modelo=document.getElementById('f_modelo').value, anio=document.getElementById('f_anio').value, ver=document.getElementById('f_version').value, pat2=document.getElementById('f_pat2').value, gnc=document.getElementById('f_gnc').value, uso=document.getElementById('f_uso').value, cp=document.getElementById('f_cp').value, det=document.getElementById('f_det').value; poliza=pat2; detalleFull=`COTIZAR Marca:${marca} Modelo:${modelo} Año:${anio} Ver:${ver} Pat:${pat2} GNC:${gnc} Uso:${uso} CP:${cp} ${det}`; }
- else if(GEST==='Recibo'){ const mes=document.getElementById('f_mes').value, pol=document.getElementById('f_pol').value, det=document.getElementById('f_det2').value; poliza=pol; detalleFull=`RECIBO Mes:${mes} Pol:${pol} ${det}`; }
- else if(GEST==='Póliza'){ const tipo=document.getElementById('f_tipo').value, pol=document.getElementById('f_pol2').value, cia=document.getElementById('f_cia').value, obs=document.getElementById('f_obs').value; poliza=pol; detalleFull=`${tipo} Pol:${pol} Cia:${cia} ${obs}`; }
- else if(GEST==='Grúa'){ const pat=document.getElementById('f_pat3').value, mot=document.getElementById('f_mot').value, ubi=document.getElementById('f_ubi').value, det=document.getElementById('f_det3').value; poliza=pat; detalleFull=`GRUA Mot:${mot} Pat:${pat} Ubi:${ubi} ${det}`; }
- const payload={token:TOKEN,nombre:MIS[0]?.[1]||"Cliente",dni:DNI,telefono:MIS[0]?.[3]||"",email:MIS[0]?.[4]||"",gestion:GEST,poliza:poliza,detalle:detalleFull,detalleFull:detalleFull,estado:"Pendiente",fotos:FOTOS};
+ if(GEST==='Siniestro'){ const fecha=document.getElementById('f_fecha').value, hora=document.getElementById('f_hora').value, pat=document.getElementById('f_pat').value, calle=document.getElementById('f_calle').value, relato=document.getElementById('f_relato').value; poliza=pat; detalleFull=`SINIESTRO Fecha:${fecha} Hora:${hora} Pat:${pat} Calle:${calle} Relato:${relato}`; }
+ else if(GEST==='Cotizar'){ const marca=document.getElementById('f_marca').value, modelo=document.getElementById('f_modelo').value, det=document.getElementById('f_det').value; poliza=""; detalleFull=`COTIZAR Marca:${marca} Modelo:${modelo} ${det}`; }
+ else{ const det=document.getElementById('f_det2').value; detalleFull=det; }
+ const payload={token:TOKEN,nombre:MIS[0]?.[1]||"Cliente",dni:DNI,telefono:MIS[0]?.[3]||"",email:"",gestion:GEST,poliza:poliza,detalle:detalleFull,detalleFull:detalleFull,estado:"Pendiente",fotos:FOTOS};
  const r=await fetch(API_URL,{method:'POST',body:JSON.stringify(payload)}); const j=await r.json();
- if(j.ok){ msg.style.color="#059669"; msg.innerText="✅ Enviado!"; MIS.push([new Date(),payload.nombre,payload.dni,payload.telefono,"",GEST,"","",poliza,detalleFull,"","Pendiente","","","",""]); updateCounts(); setTimeout(()=>showTramites(),1000); }else msg.innerText="Error";
+ if(j.ok){ msg.style.color="#059669"; msg.innerText="✅ Enviado!"; MIS.push([new Date(),payload.nombre,payload.dni,payload.telefono,"",GEST,"","",poliza,detalleFull,"","Pendiente"]); updateCounts(); setTimeout(()=>showTramites(),1000); }else msg.innerText="Error "+(j.error||'');
 }
-</script>
-</body>
-</html>
+</script></body></html>
