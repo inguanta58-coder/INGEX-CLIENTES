@@ -2,65 +2,68 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>INGEX CLIENTES - Oficial</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>INGEX CLIENTES - APP Oficial</title>
 <meta name="theme-color" content="#0f172a">
-<link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <style>
-:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--accent:#0f172a;--text:#0f172a;--muted:#64748b}
-*{box-sizing:border-box;font-family:Inter,system-ui}body{margin:0;background:var(--bg);color:var(--text)}
+:root{--bg:#f1f5f9;--card:#fff;--border:#e2e8f0;--accent:#0f172a;--text:#0f172a;--muted:#64748b}
+*{box-sizing:border-box;font-family:Inter,system-ui;-webkit-tap-highlight-color:transparent}body{margin:0;background:var(--bg);color:var(--text);font-size:16px}
 .top{background:#fff;border-bottom:1px solid var(--border);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-.logo{width:44px;height:44px;background:var(--accent);color:#fff;border-radius:12px;display:grid;place-items:center;font-weight:900}
-.wrap{max-width:760px;margin:0 auto;padding:18px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.05)}
-.input{width:100%;padding:14px;border:1px solid var(--border);border-radius:12px;background:#fff;font-size:15px;margin:6px 0;outline:none}
-.btn{padding:13px 16px;border-radius:12px;border:1px solid var(--border);background:#fff;font-weight:800;cursor:pointer}
+.logo{width:48px;height:48px;background:var(--accent);color:#fff;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:22px}
+.wrap{max-width:780px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:22px;box-shadow:0 12px 32px rgba(0,0,0,.06)}
+.input{width:100%;padding:18px 16px;border:2px solid var(--border);border-radius:14px;background:#fff;font-size:17px;margin:8px 0;outline:none}
+.input:focus{border-color:#0f172a}
+.btn{padding:18px 16px;border-radius:14px;border:2px solid var(--border);background:#fff;font-weight:800;font-size:16px;cursor:pointer;min-height:52px}
 .btn-accent{background:var(--accent);color:#fff;border-color:var(--accent)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.action{border:1px solid var(--border);border-radius:16px;padding:18px;text-align:center;cursor:pointer;background:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.action{border:2px solid var(--border);border-radius:18px;padding:20px;text-align:center;cursor:pointer;background:#fff;min-height:90px;display:grid;place-items:center}
+.action b{font-size:16px}
 .hidden{display:none!important}
-.item{border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px;background:#fff}
-label{font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase;margin:8px 0 4px;display:block}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;place-items:center;z-index:30;padding:14px}
+.item{border:2px solid var(--border);border-radius:16px;padding:16px;margin-bottom:12px;background:#fff;font-size:15px}
+label{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;margin:10px 0 4px;display:block;letter-spacing:.5px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;place-items:center;z-index:30;padding:12px}
 .modal.open{display:grid}
-.modal-card{background:#fff;width:720px;max-width:100%;border-radius:22px;max-height:96vh;overflow:auto}
-.modal-head{padding:16px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.modal-card{background:#fff;width:740px;max-width:100%;border-radius:24px;max-height:96vh;overflow:auto}
+.modal-head{padding:18px 20px;border-bottom:2px solid var(--border);display:flex;justify-content:space-between;align-items:center}
 .modal-body{padding:18px}
-.profile-big{width:88px;height:88px;border-radius:20px;object-fit:cover;border:3px solid var(--border);background:#eef;display:grid;place-items:center;font-weight:900;font-size:28px;overflow:hidden}
-.color-opt{height:44px;border-radius:12px;cursor:pointer;border:2px solid transparent;display:grid;place-items:center;color:#fff;font-weight:800}
+.profile-big{width:96px;height:96px;border-radius:24px;object-fit:cover;border:3px solid var(--border);background:#eef;display:grid;place-items:center;font-weight:900;font-size:32px;overflow:hidden}
+.color-opt{height:52px;border-radius:14px;cursor:pointer;border:3px solid transparent;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}
 .color-opt.active{border-color:#000}
-.install{background:#0f172a;color:#fff;padding:12px 16px;display:none;justify-content:space-between;align-items:center;position:sticky;top:57px;z-index:11}
+.install{background:#0f172a;color:#fff;padding:14px 16px;display:none;justify-content:space-between;align-items:center;position:sticky;top:60px;z-index:11}
 .install.show{display:flex}
+@media(max-width:600px){.grid2{grid-template-columns:1fr 1fr}}
 </style>
 <link id="manifestLink" rel="manifest" href="">
 </head>
 <body>
-<div class="top"><div style="display:flex;gap:12px;align-items:center"><div class="logo" id="logoMain">I</div><div><b>INGEX ARGENTINA</b><br><small style="color:var(--muted);font-size:11px">Clientes Oficial • Logo INGEX</small></div></div><button class="btn" id="btnPerfilTop" style="font-size:11px;display:none" onclick="openProfile()">👤 Mi Perfil</button></div>
-<div class="install" id="installBanner"><div style="display:flex;gap:10px;align-items:center"><div style="width:36px;height:36px;background:#fff;color:#0f172a;border-radius:8px;display:grid;place-items:center;font-weight:900">I</div><div><b>Instalar INGEX CLIENTES</b><br><small style="color:#cbd5e1">Con logo INGEX en tu celular - Fix instalable</small></div></div><div style="display:flex;gap:6px"><button class="btn" style="background:#fff;color:#000" onclick="document.getElementById('installBanner').classList.remove('show')">Después</button><button class="btn" style="background:#fff;color:#000" id="installBtn">📲 Instalar APP</button></div></div>
+<div class="top"><div style="display:flex;gap:12px;align-items:center"><div class="logo" id="logoMain">I</div><div><b style="font-size:17px">INGEX ARGENTINA</b><br><small style="color:var(--muted);font-size:12px">APP Oficial Clientes • Logo INGEX</small></div></div><button class="btn" id="btnPerfilTop" style="font-size:13px;display:none;padding:10px 14px;min-height:40px" onclick="openProfile()">👤 Perfil</button></div>
+<div class="install" id="installBanner"><div style="display:flex;gap:10px;align-items:center"><div style="width:40px;height:40px;background:#fff;color:#0f172a;border-radius:10px;display:grid;place-items:center;font-weight:900;font-size:18px">I</div><div><b style="font-size:15px">Instalar INGEX CLIENTES</b><br><small style="color:#cbd5e1;font-size:12px">Con logo INGEX en tu celular</small></div></div><div style="display:flex;gap:6px"><button class="btn" style="background:#fff;color:#000;padding:10px 14px;min-height:40px" onclick="document.getElementById('installBanner').classList.remove('show')">Después</button><button class="btn" style="background:#fff;color:#000;padding:10px 14px;min-height:40px" id="installBtn">📲 Instalar</button></div></div>
 
 <div class="wrap">
 <div id="landing">
-<div class="card" style="text-align:center;padding:28px 22px">
-<div style="width:64px;height:64px;background:#0f172a;color:#fff;border-radius:18px;display:grid;place-items:center;font-weight:900;font-size:28px;margin:0 auto 14px">I</div>
-<h1 style="margin:0;font-size:26px;letter-spacing:-.8px">INGEX ARGENTINA</h1>
-<p style="color:var(--muted);font-size:13px;margin:6px 0 18px">Ingresá con DNI + Tel exacto. Si sos nuevo, cotizá.</p>
-<div id="loginBox">
-<label style="text-align:left">DNI EXACTO *</label><input id="dni" class="input" placeholder="30123456" inputmode="numeric" maxlength="10">
-<label style="text-align:left">N° TELÉFONO EXACTO *</label><input id="tel" class="input" placeholder="1112345678" inputmode="numeric" maxlength="15">
-<button class="btn btn-accent" id="btnEntrar" style="width:100%;margin-top:10px;padding:15px" onclick="entrar()">INGRESAR</button>
-<div id="msg" style="text-align:center;margin-top:12px;font-weight:800;min-height:22px;white-space:pre-wrap;font-size:13px"></div>
+<div class="card" style="text-align:center;padding:28px 20px">
+<div style="width:72px;height:72px;background:#0f172a;color:#fff;border-radius:20px;display:grid;place-items:center;font-weight:900;font-size:32px;margin:0 auto 14px">I</div>
+<h1 style="margin:0;font-size:28px;letter-spacing:-.8px">INGEX ARGENTINA</h1>
+<p style="color:var(--muted);font-size:15px;margin:8px 0 20px">Portal oficial. Ingresá con DNI + Tel exacto.</p>
+<div id="loginBox" style="text-align:left">
+<label>DNI EXACTO *</label><input id="dni" class="input" placeholder="30123456" inputmode="numeric" maxlength="10">
+<label>N° TELÉFONO EXACTO *</label><input id="tel" class="input" placeholder="1112345678" inputmode="numeric" maxlength="15">
+<button class="btn btn-accent" id="btnEntrar" style="width:100%;margin-top:12px;font-size:18px" onclick="entrar()">INGRESAR</button>
+<div id="msg" style="text-align:center;margin-top:14px;font-weight:800;min-height:24px;white-space:pre-wrap;font-size:14px"></div>
 </div>
-<div style="margin:18px 0;border-top:1px dashed var(--border)"></div>
-<button class="btn" style="width:100%;padding:15px;background:#f1f5f9" onclick="openNuevo()">➕ COTIZAR - SOY NUEVO</button>
-<small style="display:block;margin-top:8px;color:var(--muted);font-size:11px">Si cotizás quedás bloqueado en PRE_ALTA hasta que ADMIN apruebe. Recién ahí entrás con tu DNI + Tel nuevo, no con el de otro titular.</small>
+<div style="margin:20px 0;border-top:2px dashed var(--border)"></div>
+<button class="btn" style="width:100%;background:#f1f5f9;font-size:16px" onclick="openNuevo()">➕ COTIZAR - SOY NUEVO</button>
+<small style="display:block;margin-top:10px;color:var(--muted);font-size:12px;text-align:center">Si cotizás quedás bloqueado en PRE_ALTA hasta aprobación admin. No entrás hasta ser aprobado.</small>
 </div>
 </div>
 
 <div id="panel" class="hidden">
-<div class="card"><div style="display:flex;gap:12px;align-items:center"><div id="avatarPanel" style="width:54px;height:54px;background:var(--accent);color:#fff;border-radius:14px;display:grid;place-items:center;font-weight:900">I</div><div><h3 id="hola" style="margin:0">Hola</h3><small id="sub" style="color:var(--muted)"></small><br><button class="btn" style="font-size:11px;margin-top:6px" onclick="openProfile()">Mi perfil - Foto, color, estilo individual</button></div><div style="margin-left:auto;text-align:right"><b id="dniShow">-</b><br><small style="color:var(--muted)">Perfil real por DNI</small></div></div></div>
+<div class="card"><div style="display:flex;gap:12px;align-items:center"><div id="avatarPanel" style="width:60px;height:60px;background:var(--accent);color:#fff;border-radius:16px;display:grid;place-items:center;font-weight:900;font-size:22px">I</div><div><h3 id="hola" style="margin:0;font-size:20px">Hola</h3><small id="sub" style="color:var(--muted);font-size:13px"></small><br><button class="btn" style="font-size:13px;margin-top:8px;padding:10px 14px;min-height:40px" onclick="openProfile()">Mi perfil - Foto, color</button></div><div style="margin-left:auto;text-align:right"><b id="dniShow" style="font-size:15px">-</b><br><small style="color:var(--muted)">Perfil real</small></div></div></div>
 
-<div class="card"><b style="font-size:13px">GESTIONES - TODO FUNCIONANDO</b>
-<div class="grid2" style="margin-top:12px">
+<div class="card"><b style="font-size:16px">GESTIONES</b>
+<div class="grid2" style="margin-top:14px">
 <div class="action" onclick="openGestion('Siniestro')">🚨<br><b>SINIESTRO</b></div>
 <div class="action" onclick="openGestion('Cotizar')">🚗<br><b>COTIZAR</b></div>
 <div class="action" onclick="openGestion('Recibo')">🧾<br><b>RECIBO</b></div>
@@ -71,26 +74,25 @@ label{font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase
 </div>
 
 <div class="card hidden" id="formCard"><div id="formContent"></div></div>
-<div class="card hidden" id="tramitesCard"><div style="display:flex;justify-content:space-between"><h4 style="margin:0">📋 Mis Trámites Reales</h4><button class="btn" onclick="document.getElementById('tramitesCard').classList.add('hidden')">Cerrar</button></div><div id="lista" style="margin-top:12px"></div></div>
+<div class="card hidden" id="tramitesCard"><div style="display:flex;justify-content:space-between;align-items:center"><h4 style="margin:0;font-size:18px">📋 Mis Trámites Reales</h4><button class="btn" style="padding:10px 14px;min-height:40px" onclick="document.getElementById('tramitesCard').classList.add('hidden')">Cerrar</button></div><div id="lista" style="margin-top:14px"></div></div>
 </div>
 
 <div class="card hidden" id="nuevoCard" style="border:2px solid #0f172a">
-<h3 style="margin:0">Cotizar - Nuevo cliente</h3><small style="color:#dc2626;font-weight:800">⛔ Bloqueado hasta aprobación admin - Perfil individual nuevo</small>
-<div style="margin-top:10px"><div class="grid2"><div><label>Nombre completo *</label><input id="n_nombre" class="input"></div><div><label>DNI *</label><input id="n_dni" class="input" inputmode="numeric"></div></div><div class="grid2"><div><label>WhatsApp *</label><input id="n_tel" class="input" inputmode="numeric"></div><div><label>Email</label><input id="n_email" class="input"></div></div><div class="grid2"><div><label>Marca *</label><input id="n_marca" class="input"></div><div><label>Modelo *</label><input id="n_modelo" class="input"></div></div><div class="grid2"><div><label>Año *</label><input id="n_anio" class="input"></div><div><label>Patente / 0KM *</label><input id="n_pat" class="input"></div></div><div class="grid2"><div><label>CP *</label><input id="n_cp" class="input"></div><div><label>Detalle</label><input id="n_det" class="input"></div></div></div>
-<div style="display:flex;gap:8px;margin-top:12px"><button class="btn" style="flex:1" onclick="document.getElementById('nuevoCard').classList.add('hidden');document.getElementById('landing').classList.remove('hidden')">Volver</button><button class="btn btn-accent" id="btnNuevo" style="flex:2" onclick="enviarNuevo()">📨 ENVIAR BLOQUEADO</button></div>
-<div id="nMsg" style="text-align:center;margin-top:10px;font-weight:800;white-space:pre-wrap"></div>
+<h3 style="margin:0;font-size:20px">Cotizar - Nuevo</h3><small style="color:#dc2626;font-weight:800;font-size:13px">⛔ Bloqueado hasta aprobación admin</small>
+<div style="margin-top:12px"><div class="grid2"><div><label>Nombre *</label><input id="n_nombre" class="input"></div><div><label>DNI *</label><input id="n_dni" class="input" inputmode="numeric"></div></div><div class="grid2"><div><label>WhatsApp *</label><input id="n_tel" class="input" inputmode="numeric"></div><div><label>Marca *</label><input id="n_marca" class="input"></div></div><div class="grid2"><div><label>Modelo *</label><input id="n_modelo" class="input"></div><div><label>Año *</label><input id="n_anio" class="input"></div></div><div class="grid2"><div><label>Patente *</label><input id="n_pat" class="input"></div><div><label>CP *</label><input id="n_cp" class="input"></div></div></div>
+<div style="display:flex;gap:10px;margin-top:14px"><button class="btn" style="flex:1" onclick="document.getElementById('nuevoCard').classList.add('hidden');document.getElementById('landing').classList.remove('hidden')">Volver</button><button class="btn btn-accent" id="btnNuevo" style="flex:2" onclick="enviarNuevo()">📨 ENVIAR BLOQUEADO</button></div>
+<div id="nMsg" style="text-align:center;margin-top:12px;font-weight:800;white-space:pre-wrap"></div>
 </div>
 </div>
 
-<div class="modal" id="profileModal"><div class="modal-card"><div class="modal-head"><div><b>👤 Mi Perfil Individual Real</b><br><small style="color:var(--muted)">Foto, color, estilo por DNI <span id="profileDni2">-</span> - No se mezcla</small></div><button class="btn" onclick="closeProfile()">✕</button></div><div class="modal-body">
-<div style="border:2px solid var(--border);border-radius:18px;padding:16px">
-<div style="display:flex;gap:14px;align-items:center"><div id="profileBigLetter" class="profile-big" style="background:var(--accent);color:#fff">I</div><img id="profileBigImg" class="profile-big" style="display:none"><div><b id="profileName" style="font-size:18px">Cliente</b><br><small id="profileDni" style="color:var(--muted)">DNI -</small><br><small id="profileEmail" style="color:var(--muted)"></small></div></div>
-<label>📸 Foto de perfil de este DNI - Solo este cliente</label><input type="file" id="profileInput" accept="image/*" class="input" onchange="uploadProfile(this)">
-<div style="display:flex;gap:8px;margin-top:8px"><button class="btn" style="flex:1" onclick="removeProfile()">Quitar foto de este DNI</button><button class="btn btn-accent" style="flex:1" onclick="closeProfile()">Guardar</button></div>
+<div class="modal" id="profileModal"><div class="modal-card"><div class="modal-head"><div><b style="font-size:18px">👤 Mi Perfil Real</b><br><small style="color:var(--muted)">Foto, color por DNI <span id="profileDni2">-</span></small></div><button class="btn" style="min-height:40px" onclick="closeProfile()">✕</button></div><div class="modal-body">
+<div style="border:2px solid var(--border);border-radius:20px;padding:16px">
+<div style="display:flex;gap:14px;align-items:center"><div id="profileBigLetter" class="profile-big" style="background:var(--accent);color:#fff">I</div><img id="profileBigImg" class="profile-big" style="display:none"><div><b id="profileName" style="font-size:20px">Cliente</b><br><small id="profileDni" style="color:var(--muted)">DNI -</small></div></div>
+<label>📸 Foto de este DNI - Solo este cliente</label><input type="file" id="profileInput" accept="image/*" class="input" onchange="uploadProfile(this)">
+<div style="display:flex;gap:10px;margin-top:8px"><button class="btn" style="flex:1" onclick="removeProfile()">Quitar foto</button><button class="btn btn-accent" style="flex:1" onclick="closeProfile()">Guardar</button></div>
 </div>
-<div style="border:1px solid var(--border);border-radius:14px;padding:14px;margin-top:12px"><h4 style="margin:0 0 10px">🎨 Color de mi perfil individual</h4><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px" id="colorPalette"></div></div>
-<div style="border:1px solid var(--border);border-radius:14px;padding:14px;margin-top:12px"><h4 style="margin:0 0 8px">🔤 Tipografía</h4><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"><button class="btn" onclick="selectFont('Inter,system-ui')">Inter</button><button class="btn" onclick="selectFont('Manrope,system-ui')">Manrope</button><button class="btn" onclick="selectFont('Space Grotesk,system-ui')">Tango</button></div></div>
-<div style="text-align:center;margin-top:14px"><button class="btn btn-accent" style="padding:14px 28px" onclick="closeProfile()">✓ APLICAR MI PERFIL REAL</button></div>
+<div style="border:2px solid var(--border);border-radius:16px;padding:14px;margin-top:12px"><h4 style="margin:0 0 10px">🎨 Color de mi perfil</h4><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px" id="colorPalette"></div></div>
+<div style="text-align:center;margin-top:14px"><button class="btn btn-accent" style="padding:16px 28px;font-size:17px" onclick="closeProfile()">✓ APLICAR MI PERFIL</button></div>
 </div></div></div>
 
 <script>
@@ -99,95 +101,85 @@ var API_URL="https://script.google.com/macros/s/AKfycbyuUSrSkaQu5BJ0AQrixsEN3EUG
 var DNI="",TEL="",MIS=[],GEST="",deferredPrompt=null,intentos=0,ultimo=0;
 
 function createPngIcon(size, bg){
-var c=document.createElement('canvas');c.width=size;c.height=size;var ctx=c.getContext('2d');ctx.fillStyle=bg;ctx.fillRect(0,0,size,size);ctx.fillStyle='#ffffff';ctx.font='bold '+(size*0.55)+'px Inter, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('I',size/2,size/2+size*0.05);return c.toDataURL('image/png');
+var c=document.createElement('canvas');c.width=size;c.height=size;var ctx=c.getContext('2d');ctx.fillStyle=bg;ctx.fillRect(0,0,size,size);ctx.fillStyle='#fff';ctx.font='bold '+(size*0.55)+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('I',size/2,size/2+size*0.05);return c.toDataURL('image/png');
 }
-
 (function(){
-var icon192=createPngIcon(192,'#0f172a');
-var icon512=createPngIcon(512,'#0f172a');
-var manifest={name:"INGEX ARGENTINA CLIENTES",short_name:"INGEX",start_url:"./",scope:"./",display:"standalone",background_color:"#0f172a",theme_color:"#0f172a",icons:[{src:icon192,sizes:"192x192",type:"image/png"},{src:icon512,sizes:"512x512",type:"image/png",purpose:"any maskable"}]};
-var blob=new Blob([JSON.stringify(manifest)],{type:'application/json'});
-document.getElementById('manifestLink').href=URL.createObjectURL(blob);
-var swCode="self.addEventListener('install',e=>{self.skipWaiting();});self.addEventListener('activate',e=>{self.clients.claim();});self.addEventListener('fetch',e=>{e.respondWith(fetch(e.request).catch(()=>new Response('offline')))});";
+var icon192=createPngIcon(192,'#0f172a');var icon512=createPngIcon(512,'#0f172a');
+var manifest={name:"INGEX CLIENTES",short_name:"INGEX",start_url:"./",scope:"./",display:"standalone",background_color:"#0f172a",theme_color:"#0f172a",icons:[{src:icon192,sizes:"192x192",type:"image/png"},{src:icon512,sizes:"512x512",type:"image/png",purpose:"any maskable"}]};
+document.getElementById('manifestLink').href=URL.createObjectURL(new Blob([JSON.stringify(manifest)],{type:'application/json'}));
+var swCode="self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>self.clients.claim());self.addEventListener('fetch',e=>{e.respondWith(fetch(e.request).catch(()=>new Response('offline')))});";
 var swUrl=URL.createObjectURL(new Blob([swCode],{type:'application/javascript'}));
-if('serviceWorker' in navigator){navigator.serviceWorker.register(swUrl).then(()=>console.log('SW ok')).catch(()=>{});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register(swUrl);}
 })();
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;document.getElementById('installBanner').classList.add('show');});
-document.getElementById('installBtn').addEventListener('click',async function(){if(deferredPrompt){deferredPrompt.prompt();var r=await deferredPrompt.userChoice;document.getElementById('installBanner').classList.remove('show');deferredPrompt=null;}else{alert('En Chrome: 3 puntos ⋮ > Instalar app o Agregar a pantalla principal. Ya tenés logo INGEX.');}});
+document.getElementById('installBtn').addEventListener('click',async function(){if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;document.getElementById('installBanner').classList.remove('show');deferredPrompt=null;}});
 
 var COLORS=[{n:'Tango',v:'#0f172a'},{n:'Azul',v:'#1e3a8a'},{n:'Verde',v:'#065f46'},{n:'Bordo',v:'#7f1d1d'},{n:'Violeta',v:'#4c1d95'},{n:'Negro',v:'#000'}];
 function initPalette(){var p=document.getElementById('colorPalette');p.innerHTML="";COLORS.forEach(function(c){var d=document.createElement('div');d.className='color-opt';d.style.background=c.v;d.textContent=c.n;var saved=localStorage.getItem('ingex_color_'+DNI)||'#0f172a';if(saved===c.v)d.classList.add('active');d.onclick=function(){selectColor(c.v);};p.appendChild(d);});}
 function selectColor(v){localStorage.setItem('ingex_color_'+DNI,v);document.documentElement.style.setProperty('--accent',v);document.getElementById('logoMain').style.background=v;document.getElementById('profileBigLetter').style.background=v;document.getElementById('avatarPanel').style.background=v;initPalette();}
-function selectFont(f){localStorage.setItem('ingex_font_'+DNI,f);document.body.style.fontFamily=f;}
-function openProfile(){if(!DNI){alert('Ingresá primero');return;}var clienteReal=MIS.find(function(r){return String(r[2]).replace(/\D/g,'')===DNI;})||MIS[0];document.getElementById('profileName').innerText=clienteReal?clienteReal[1]:'Cliente '+DNI;document.getElementById('profileDni').innerText='DNI '+DNI+' • Perfil real individual';document.getElementById('profileDni2').innerText=DNI;document.getElementById('profileEmail').innerText=clienteReal?('Tel: '+clienteReal[3]):'';var photo=localStorage.getItem('ingex_photo_'+DNI);if(photo){document.getElementById('profileBigImg').src=photo;document.getElementById('profileBigImg').style.display='block';document.getElementById('profileBigLetter').style.display='none';}else{document.getElementById('profileBigImg').style.display='none';document.getElementById('profileBigLetter').style.display='grid';}initPalette();document.getElementById('profileModal').classList.add('open');}
+function openProfile(){if(!DNI)return;var clienteReal=MIS.find(function(r){return String(r[2]).replace(/\D/g,'')===DNI;})||MIS[0];document.getElementById('profileName').innerText=clienteReal?clienteReal[1]:'Cliente '+DNI;document.getElementById('profileDni').innerText='DNI '+DNI;document.getElementById('profileDni2').innerText=DNI;var photo=localStorage.getItem('ingex_photo_'+DNI);if(photo){document.getElementById('profileBigImg').src=photo;document.getElementById('profileBigImg').style.display='block';document.getElementById('profileBigLetter').style.display='none';}else{document.getElementById('profileBigImg').style.display='none';document.getElementById('profileBigLetter').style.display='grid';}initPalette();document.getElementById('profileModal').classList.add('open');}
 function closeProfile(){document.getElementById('profileModal').classList.remove('open');}
-function uploadProfile(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){var d=e.target.result;localStorage.setItem('ingex_photo_'+DNI,d);document.getElementById('profileBigImg').src=d;document.getElementById('profileBigImg').style.display='block';document.getElementById('profileBigLetter').style.display='none';document.getElementById('avatarPanel').innerHTML='<img src="'+d+'" style="width:100%;height:100%;object-fit:cover;border-radius:14px">';};r.readAsDataURL(f);}
-function removeProfile(){localStorage.removeItem('ingex_photo_'+DNI);document.getElementById('profileBigImg').style.display='none';document.getElementById('profileBigLetter').style.display='grid';document.getElementById('avatarPanel').innerText='I';document.getElementById('avatarPanel').innerHTML='I';}
+function uploadProfile(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){var d=e.target.result;localStorage.setItem('ingex_photo_'+DNI,d);document.getElementById('profileBigImg').src=d;document.getElementById('profileBigImg').style.display='block';document.getElementById('profileBigLetter').style.display='none';document.getElementById('avatarPanel').innerHTML='<img src="'+d+'" style="width:100%;height:100%;object-fit:cover;border-radius:16px">';};r.readAsDataURL(f);}
+function removeProfile(){localStorage.removeItem('ingex_photo_'+DNI);document.getElementById('profileBigImg').style.display='none';document.getElementById('profileBigLetter').style.display='grid';document.getElementById('avatarPanel').innerHTML='I';}
 
 function entrar(){
-var ahora=Date.now();if(ahora-ultimo<120000 && intentos>=5){document.getElementById('msg').style.color='#dc2626';document.getElementById('msg').innerText='⛔ Demasiados intentos. Esperá 2 min.';return;}
+var ahora=Date.now();if(ahora-ultimo<120000 && intentos>=5){document.getElementById('msg').innerText='⛔ Demasiados intentos. Esperá 2 min.';return;}
 var d=document.getElementById('dni').value.replace(/\D/g,'');var t=document.getElementById('tel').value.replace(/\D/g,'');var m=document.getElementById('msg');
 if(d.length<7||t.length<8){m.style.color='#dc2626';m.innerText='❌ Completá DNI y Tel exacto';return;}
 m.style.color='#2563eb';m.innerText='Validando perfil real...';document.getElementById('btnEntrar').disabled=true;
-fetch(API_URL+"?token="+TOKEN+"&dni="+d+"&tel="+t+"&_="+ahora,{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+fetch(API_URL+"?token="+TOKEN+"&dni="+d+"&tel="+t+"&_="+ahora,{cache:'no-store'}).then(r=>r.json()).then(j=>{
 document.getElementById('btnEntrar').disabled=false;
-if(j.error){intentos++;ultimo=ahora;m.style.color='#dc2626';m.innerText='❌ '+j.error;return;}
 var data=Array.isArray(j)?j:(j.data||[]);
-if(data.length===0){intentos++;ultimo=ahora;m.style.color='#dc2626';m.innerText='❌ DNI y Tel no coinciden exacto.\nSi sos nuevo tocá COTIZAR.\nSi cotizaste estás BLOQUEADO en PRE_ALTA hasta aprobación admin.';return;}
-// FIX PERFIL REAL: filtrar solo el que coincide exacto con DNI ingresado, no la primera celda
-var perfilReal=data.filter(function(r){return String(r[2]).replace(/\D/g,'')===d;});
-if(perfilReal.length===0){perfilReal=data;} // fallback si backend ya filtra
-// Si es solo PRE_ALTA, bloquear
-var soloPreAlta=perfilReal.every(function(r){return String(r[11]||'').toLowerCase().indexOf('nuevo')>-1;}) && perfilReal.length>0;
-var hoja=perfilReal[0]?perfilReal[0][perfilReal[0].length-1]:'';
-if(soloPreAlta && String(hoja).toUpperCase().indexOf('PRE')>-1){intentos++;ultimo=ahora;m.style.color='#dc2626';m.innerText='⛔ Estás BLOQUEADO en PRE_ALTA\nDNI '+d+' aún no aprobado.\nEsperá que ADMIN te apruebe en Nuevos por Aprobar.';return;}
-intentos=0;MIS=perfilReal;DNI=d;TEL=t;
+if(data.length===0){intentos++;ultimo=ahora;m.style.color='#dc2626';m.innerText='❌ DNI y Tel no coinciden.';return;}
+// VALIDACIÓN REAL: DNI Y TEL EN LA MISMA FILA
+var coincidenciaExacta=data.filter(r=>String(r[2]).replace(/\D/g,'')===d && String(r[3]).replace(/\D/g,'')===t);
+if(coincidenciaExacta.length===0){
+  // buscar si es PRE_ALTA bloqueado
+  var esPreAlta=data.some(r=>String(r[11]||'').toLowerCase().includes('nuevo'));
+  if(esPreAlta){m.style.color='#dc2626';m.innerText='⛔ Estás BLOQUEADO en PRE_ALTA. Esperá aprobación admin.';}else{m.style.color='#dc2626';m.innerText='❌ DNI y Tel no coinciden en la misma fila.\nEl Tel tiene que ser el exacto guardado en Drive.';}
+  intentos++;ultimo=ahora;return;
+}
+var soloPreAlta=coincidenciaExacta.every(r=>String(r[11]||'').toLowerCase().includes('nuevo'));
+var hoja=coincidenciaExacta[0][coincidenciaExacta[0].length-1]||'';
+if(soloPreAlta && String(hoja).toUpperCase().includes('PRE')){m.style.color='#dc2626';m.innerText='⛔ BLOQUEADO EN PRE_ALTA. Esperá aprobación.';return;}
+intentos=0;MIS=coincidenciaExacta;DNI=d;TEL=t;
 document.getElementById('landing').classList.add('hidden');document.getElementById('panel').classList.remove('hidden');
 document.getElementById('btnPerfilTop').style.display='block';document.getElementById('dniShow').innerText='DNI '+DNI;
-// PERFIL REAL POR DNI, no primera celda
-var clienteReal=MIS.find(function(r){return String(r[2]).replace(/\D/g,'')===DNI;})||MIS[0];
-document.getElementById('hola').innerText='Hola '+(clienteReal[1].split(' ')[0]||'Cliente')+' 👋';
-document.getElementById('sub').innerText=clienteReal[1]+' • Tel: '+clienteReal[3]+' • Perfil real validado';
-var photo=localStorage.getItem('ingex_photo_'+DNI);if(photo){document.getElementById('avatarPanel').innerHTML='<img src="'+photo+'" style="width:100%;height:100%;object-fit:cover;border-radius:14px">';}
-var col=localStorage.getItem('ingex_color_'+DNI);if(col){document.documentElement.style.setProperty('--accent',col);document.getElementById('logoMain').style.background=col;}
+var clienteReal=MIS.find(r=>String(r[2]).replace(/\D/g,'')===DNI)||MIS[0];
+document.getElementById('hola').innerText='Hola '+(clienteReal[1].split(' ')[0]||'Cliente');
+document.getElementById('sub').innerText=clienteReal[1]+' • Tel real: '+clienteReal[3];
+var photo=localStorage.getItem('ingex_photo_'+DNI);if(photo)document.getElementById('avatarPanel').innerHTML='<img src="'+photo+'" style="width:100%;height:100%;object-fit:cover;border-radius:16px">';
 render();m.innerText='';
-}).catch(function(){document.getElementById('btnEntrar').disabled=false;intentos++;ultimo=ahora;m.style.color='#dc2626';m.innerText='❌ Error conexión';});
+});
 }
 
 function openNuevo(){document.getElementById('landing').classList.add('hidden');document.getElementById('nuevoCard').classList.remove('hidden');}
 function enviarNuevo(){
-var nombre=document.getElementById('n_nombre').value.trim();var dni=document.getElementById('n_dni').value.replace(/\D/g,'');var tel=document.getElementById('n_tel').value.trim();var marca=document.getElementById('n_marca').value.trim();var modelo=document.getElementById('n_modelo').value.trim();var anio=document.getElementById('n_anio').value.trim();var pat=document.getElementById('n_pat').value.trim();var cp=document.getElementById('n_cp').value.trim();var det=document.getElementById('n_det').value.trim();
+var nombre=document.getElementById('n_nombre').value.trim();var dni=document.getElementById('n_dni').value.replace(/\D/g,'');var tel=document.getElementById('n_tel').value.trim();
 var msg=document.getElementById('nMsg');
-if(!nombre||dni.length<7||!tel||!marca||!modelo||!anio||!pat){msg.style.color='#dc2626';msg.innerText='❌ Completá Nombre, DNI, Tel, Marca, Modelo, Año, Patente';return;}
-var full="ALTA NUEVO - COTIZACION BLOQUEADA PRE_ALTA | Nombre REAL:"+nombre+" | DNI REAL:"+dni+" | Tel REAL:"+tel+" | Marca:"+marca+" Modelo:"+modelo+" Año:"+anio+" Pat:"+pat+" CP:"+cp+" Det:"+det;
-var payload={token:TOKEN,nombre:nombre,dni:dni,telefono:tel,email:document.getElementById('n_email').value,gestion:"Alta Nuevo - Cotizar",poliza:pat,detalleFull:full,estado:"Nuevo - Pendiente Aprobación",obs:"PRE_ALTA BLOQUEADO - PERFIL INDIVIDUAL NUEVO - NO MEZCLAR CON OTRO TITULAR"};
-msg.style.color='#2563eb';msg.innerText='Enviando a PRE_ALTA bloqueado...';document.getElementById('btnNuevo').disabled=true;
-fetch(API_URL,{method:'POST',body:JSON.stringify(payload)}).then(function(r){return r.json();}).then(function(j){
-document.getElementById('btnNuevo').disabled=false;
-if(j.ok){msg.style.color='#dc2626';msg.innerText='⛔ BLOQUEADO EN PRE_ALTA\n\nTu cotización quedó con:\nNombre: '+nombre+'\nDNI: '+dni+'\nTel: '+tel+'\n\nNO PODÉS ENTRAR hasta que ADMIN apruebe.\nCuando te apruebe entrás con DNI '+dni+' y Tel '+tel+'\nEs perfil individual nuevo, no se mezcla con otro titular.';setTimeout(function(){document.getElementById('nuevoCard').classList.add('hidden');document.getElementById('landing').classList.remove('hidden');},6000);}else{msg.style.color='#dc2626';msg.innerText='❌ '+(j.error||'Error');}
-});
+if(!nombre||dni.length<7||!tel){msg.innerText='❌ Completá Nombre, DNI, Tel';return;}
+var full="ALTA NUEVO BLOQUEADO Nombre:"+nombre+" DNI:"+dni+" Tel:"+tel;
+var payload={token:TOKEN,nombre:nombre,dni:dni,telefono:tel,gestion:"Alta Nuevo - Cotizar",poliza:document.getElementById('n_pat').value,detalleFull:full,estado:"Nuevo - Pendiente Aprobación"};
+msg.innerText='Enviando bloqueado...';fetch(API_URL,{method:'POST',body:JSON.stringify(payload)}).then(r=>r.json()).then(j=>{if(j.ok){msg.innerText='⛔ BLOQUEADO EN PRE_ALTA DNI '+dni+' Tel '+tel;setTimeout(()=>{document.getElementById('nuevoCard').classList.add('hidden');document.getElementById('landing').classList.remove('hidden');},4000);}});
 }
 
 function openGestion(g){
 GEST=g;document.getElementById('formCard').classList.remove('hidden');document.getElementById('tramitesCard').classList.add('hidden');
-var html="<h4 style='margin:0 0 12px'>"+g+" - Proceso</h4>";
-if(g==='Siniestro'){html+="<div class='grid2'><div><label>Fecha *</label><input id='f_fecha' type='date' class='input'></div><div><label>Patente *</label><input id='f_pat' class='input'></div></div><label>Calle *</label><input id='f_calle' class='input'><label>Relato *</label><textarea id='f_det' style='width:100%;padding:12px;border:1px solid var(--border);border-radius:12px;min-height:70px'></textarea>";}
-else if(g==='Cotizar'){html+="<div class='grid2'><div><label>Marca *</label><input id='f_marca' class='input'></div><div><label>Modelo *</label><input id='f_modelo' class='input'></div></div><div class='grid2'><div><label>Año *</label><input id='f_anio' class='input'></div><div><label>Patente</label><input id='f_pat2' class='input'></div></div><label>Detalle</label><textarea id='f_det' style='width:100%;padding:12px;border:1px solid var(--border);border-radius:12px;min-height:70px'></textarea>";}
-else{html+="<label>Detalle</label><textarea id='f_det2' style='width:100%;padding:12px;border:1px solid var(--border);border-radius:12px;min-height:70px'></textarea>";}
-html+="<div style='display:flex;gap:8px;margin-top:12px'><button class='btn' style='flex:1' onclick=\"document.getElementById('formCard').classList.add('hidden')\">Cerrar</button><button class='btn btn-accent' style='flex:2' onclick='enviarGestion()'>📨 ENVIAR</button></div><div id='fMsg' style='text-align:center;margin-top:8px;font-weight:800'></div>";
+var html="<h4 style='margin:0 0 12px;font-size:18px'>"+g+"</h4>";
+if(g==='Siniestro'){html+="<label>Patente *</label><input id='f_pat' class='input'><label>Calle *</label><input id='f_calle' class='input'><label>Relato *</label><textarea id='f_det' class='input' style='min-height:80px'></textarea>";}
+else if(g==='Cotizar'){html+="<label>Marca *</label><input id='f_marca' class='input'><label>Modelo *</label><input id='f_modelo' class='input'><label>Detalle</label><textarea id='f_det' class='input' style='min-height:80px'></textarea>";}
+else{html+="<label>Detalle</label><textarea id='f_det2' class='input' style='min-height:80px'></textarea>";}
+html+="<div style='display:flex;gap:10px;margin-top:14px'><button class='btn' style='flex:1' onclick=\"document.getElementById('formCard').classList.add('hidden')\">Cerrar</button><button class='btn btn-accent' style='flex:2' onclick='enviarGestion()'>📨 ENVIAR</button></div><div id='fMsg' style='text-align:center;margin-top:10px;font-weight:800'></div>";
 document.getElementById('formContent').innerHTML=html;
 }
 function showTramites(){document.getElementById('formCard').classList.add('hidden');document.getElementById('tramitesCard').classList.remove('hidden');render();}
-function render(){var h="";for(var i=MIS.length-1;i>=0;i--){var r=MIS[i];var pdf=r[15]||"";var tiene=String(pdf).indexOf('http')>-1;h+="<div class='item'><div style='display:flex;justify-content:space-between'><b>"+(r[5]||'')+"</b><small>"+(r[11]||'')+"</small></div><div style='margin-top:4px;font-size:13px'><b>"+r[1]+"</b> - DNI "+r[2]+"<br>"+(r[9]||'')+"</div><div style='margin-top:6px'>"+(tiene?"<a href='"+pdf+"' target='_blank' class='btn btn-accent' style='font-size:11px'>VER PDF</a>":"<small style='color:var(--muted)'>⏳ Pendiente admin</small>")+"</div></div>";}document.getElementById('lista').innerHTML=h||"Sin trámites";}
+function render(){var h="";for(var i=MIS.length-1;i>=0;i--){var r=MIS[i];var pdf=r[15]||"";var tiene=String(pdf).indexOf('http')>-1;h+="<div class='item'><b>"+(r[5]||'')+"</b> - "+(r[11]||'')+"<br><b style='font-size:16px'>"+r[1]+"</b> DNI "+r[2]+" Tel "+r[3]+"<br><small>"+(r[9]||'')+"</small><br>"+(tiene?"<a href='"+pdf+"' target='_blank' class='btn btn-accent' style='font-size:13px;padding:10px 14px;min-height:40px'>VER PDF</a>":"<small>⏳ Pendiente admin</small>")+"</div>";}document.getElementById('lista').innerHTML=h||"Sin trámites";}
 function enviarGestion(){
-var msg=document.getElementById('fMsg');msg.style.color='#2563eb';msg.innerText='Enviando...';
-var poliza="",full="";
-if(GEST==='Siniestro'){poliza=document.getElementById('f_pat').value.trim();full="SINIESTRO Pat:"+poliza+" Calle:"+document.getElementById('f_calle').value+" Relato:"+document.getElementById('f_det').value;}
-else if(GEST==='Cotizar'){poliza=document.getElementById('f_pat2').value.trim();full="COTIZAR Marca:"+document.getElementById('f_marca').value+" Modelo:"+document.getElementById('f_modelo').value+" "+document.getElementById('f_det').value;}
-else{full=document.getElementById('f_det2').value;}
-var clienteReal=MIS.find(function(r){return String(r[2]).replace(/\D/g,'')===DNI;})||MIS[0];
+var msg=document.getElementById('fMsg');msg.innerText='Enviando...';
+var poliza=document.getElementById('f_pat')?document.getElementById('f_pat').value:'';var full=document.getElementById('f_det')?document.getElementById('f_det').value:document.getElementById('f_det2').value;
+var clienteReal=MIS.find(r=>String(r[2]).replace(/\D/g,'')===DNI)||MIS[0];
 var payload={token:TOKEN,nombre:clienteReal[1],dni:DNI,telefono:TEL,gestion:GEST,poliza:poliza,detalleFull:full,estado:"Pendiente"};
-fetch(API_URL,{method:'POST',body:JSON.stringify(payload)}).then(function(r){return r.json();}).then(function(j){if(j.ok){msg.style.color='#065f46';msg.innerText='✅ Enviado';MIS.push([new Date(),payload.nombre,payload.dni,payload.telefono,"",GEST,"","",poliza,full,"","Pendiente"]);setTimeout(showTramites,600);}else{msg.innerText='Error';}});
+fetch(API_URL,{method:'POST',body:JSON.stringify(payload)}).then(r=>r.json()).then(j=>{if(j.ok){msg.innerText='✅ Enviado';MIS.push([new Date(),payload.nombre,payload.dni,payload.telefono,"",GEST,"","",poliza,full,"","Pendiente"]);setTimeout(showTramites,600);}});
 }
 </script>
 </body>
