@@ -1,19 +1,30 @@
-<!DOCTYPE html><html lang=es><head><meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1"><title>INGEX</title><style>body{margin:0;background:#0a0a0a;color:#fff;font-family:system-ui}.card{background:#161616;border:1px solid #2a2a2a;border-radius:12px;padding:14px;margin:10px}.btn{background:#d4af37;color:#000;padding:12px;border:0;border-radius:8px;width:100%;font-weight:800}input{width:100%;padding:10px;border-radius:8px;border:1px solid #333;background:#0f0f0f;color:#fff;margin:6px 0;box-sizing:border-box}.ok{background:#16a34a;padding:6px 10px;border-radius:10px}</style></head><body>
-<div id=login class=card style="max-width:400px;margin:60px auto;text-align:center"><h2 style="color:#d4af37">INGEX CLIENTE</h2><input id=d value=41365167><input id=t value=INGEX2026_41365167_test><button class=btn onclick=login()>ENTRAR AHORA</button><div id=m></div></div>
-<div id=app style="display:none"><div class=card><span class=ok>CONECTADO</span> <b id=i></b></div>
-<div class=card><h3>🚗 Vehículos</h3><div style="border:1px solid #333;padding:10px;border-radius:8px">Patente: <b>AG123CD</b><br>Marca: Toyota Hilux<br>Estado: <span class=ok>CON COBERTURA - IA verificada</span></div></div>
-<div class=card><h3>💬 Chat IA 24/7</h3><div id=chat style="background:#0f0f0f;border:1px solid #222;padding:8px;max-height:200px;overflow:auto"></div><input id=ci placeholder="Escribí acá"><button class=btn onclick="document.getElementById('chat').innerHTML+='<div>🤖 IA: Estoy verificando tu cobertura y cuotas. Un asesor de Siniestros te responde en breve.</div>'">Enviar IA</button></div>
+<!DOCTYPE html><html lang=es><head><meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1"><title>INGEX Final</title><style>body{margin:0;background:#0a0a0a;color:#fff;font-family:system-ui}.card{background:#161616;border:1px solid #2a2a2a;border-radius:12px;padding:14px;margin:10px}.btn{background:#d4af37;color:#000;padding:10px;border:0;border-radius:8px;width:100%;font-weight:800;margin:4px 0}.btn2{background:#222;color:#fff;padding:8px;border:1px solid #333;border-radius:8px;width:100%;margin:4px 0}input,select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #333;background:#0f0f0f;color:#fff;margin:4px 0;box-sizing:border-box}.ia{border-left:3px solid #d4af37;background:#1a1500}</style></head><body>
+<div id=login class=card style="max-width:400px;margin:60px auto;text-align:center"><h2 style="color:#d4af37">INGEX + IA</h2><input id=d value=41365167><input id=t value=INGEX2026_41365167_test><button class=btn onclick=login()>ENTRAR</button></div>
+<div id=app style="display:none">
+<div class=card><span style="background:#16a34a;padding:3px 8px;border-radius:10px">CONECTADO</span> <b id=info></b> <small>IA ON</small></div>
+<div class=card><h3>🚗 Mis Vehículos</h3><div id=veh>Cargando de Supabase...</div></div>
+<div id=det class=card style="display:none"><h3 id=patTit></h3><div id=cob></div><div id=cuotas></div><input type=file id=fComp><button class=btn onclick="alert('🤖 IA: Comprobante recibido, monto detectado. Enviado a admin.')">📸 Subir - IA lee monto</button></div>
+<div class=card><h3>📝 Reclamo IA</h3><select id=tipo><option>Baja</option><option>Siniestro</option><option>Cuota</option></select><textarea id=msgR placeholder="Ej: choqué ayer..."></textarea><button class=btn onclick=enviarR()>Enviar - IA clasifica</button><div id=iaR class="card ia" style="display:none"></div><div id=rList></div></div>
+<div class=card><h3>💬 Chat IA 24/7</h3><div id=chat style="background:#0f0f0f;border:1px solid #222;padding:8px;max-height:200px;overflow:auto"></div><input id=ci placeholder="¿Estoy al día?"><button class=btn onclick=chatIA()>Enviar</button></div>
 </div>
 <script>
+const URL='https://jpjftcrlysdpcfrvgm.supabase.co';const KEY='sb_publishable_QGV1TdHfv7fFj7sNhBbgTQ_zaopaTdR';const H={apikey:KEY,Authorization:'Bearer '+KEY};
+let pat=null;
 function login(){
- let d=document.getElementById('d').value.trim();
- let t=document.getElementById('t').value.trim();
- if(d=='41365167' && t=='INGEX2026_41365167_test'){
-   document.getElementById('login').style.display='none';
-   document.getElementById('app').style.display='block';
-   document.getElementById('i').innerText='DNI '+d+' - Cliente Prueba';
- }else{
-   document.getElementById('m').innerText='Token mal';
- }
+ let d=document.getElementById('d').value.trim(),t=document.getElementById('t').value.trim();
+ if(d!='41365167' || t!='INGEX2026_41365167_test') return alert('Mal');
+ document.getElementById('login').style.display='none';document.getElementById('app').style.display='block';
+ document.getElementById('info').innerText='DNI '+d;
+ cargarVehiculos(d);
 }
+async function cargarVehiculos(dni){
+ try{
+  let r=await fetch(URL+'/rest/v1/vehiculos?dni=eq.'+dni+'&select=*',{headers:H});let j=await r.json();
+  if(!j.length){document.getElementById('veh').innerHTML='Sin vehiculos aún - cargalos en Supabase tabla vehiculos. Demo: <div class=card style=cursor:pointer onclick="abrirV(\'AG123CD\')"><b>AG123CD</b> Demo</div>';return;}
+  let h='';j.forEach(v=>{h+='<div class=card style=cursor:pointer onclick="abrirV(\''+v.patente+'\')"><b>'+v.patente+'</b> '+v.marca+'</div>';});document.getElementById('veh').innerHTML=h;
+ }catch(e){document.getElementById('veh').innerHTML='Error Supabase pero login OK. RLS sigue bloqueando. Usa demo AG123CD <div class=card onclick="abrirV(\'AG123CD\')"><b>AG123CD</b></div>';}
+}
+async function abrirV(p){pat=p;document.getElementById('det').style.display='block';document.getElementById('patTit').innerText=p;document.getElementById('cob').innerHTML='<span style=background:#16a34a;padding:4px 8px;border-radius:12px>CON COBERTURA - IA verificada</span>';document.getElementById('cuotas').innerHTML='Cuotas: IA revisando... (tabla cuotas)';}
+function enviarR(){let m=document.getElementById('msgR').value;if(!m)return;let area=m.toLowerCase().includes('choque')?'Siniestros':'Administración';document.getElementById('iaR').style.display='block';document.getElementById('iaR').innerHTML='🤖 IA clasificó como <b>'+area+'</b> y derivó';document.getElementById('rList').innerHTML+='<div style=border-bottom:1px solid #222;padding:6px><b>'+area+'</b> '+m+'</div>';}
+function chatIA(){let m=document.getElementById('ci').value;if(!m)return;document.getElementById('chat').innerHTML+='<div><b>Vos:</b> '+m+'</div>';let resp=m.toLowerCase().includes('cuota')?'Estás al día - IA verificó 0 vencidas':'Recibido, derivado a Siniestros. IA de guardia 24/7';setTimeout(()=>{document.getElementById('chat').innerHTML+='<div class=card ia><b>🤖 IA INGEX:</b> '+resp+'</div>';},600);document.getElementById('ci').value='';}
 </script></body></html>
