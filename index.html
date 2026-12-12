@@ -2,140 +2,166 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INGEX - Mi Seguro</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',system-ui}
-:root{--gold:#D4AF37;--gold2:#F5D76E;--bg:#070709;--card:#111113;--card2:#1A1A1E;--border:#232326;--green:#10B981;--red:#EF4444;--text:#fff;--muted:#9CA3AF}
-body{background:var(--bg);color:var(--text);padding-bottom:90px}
-.top{position:sticky;top:0;z-index:20;background:rgba(7,7,9,0.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:800;letter-spacing:1px}.logo span{color:var(--gold)}
-.badge{display:flex;align-items:center;gap:6px;background:var(--card2);border:1px solid var(--border);padding:6px 10px;border-radius:20px;font-size:12px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
-.hero{margin:16px;background:linear-gradient(135deg,#1a1500 0%,#111113 100%);border:1px solid #2a2410;border-radius:20px;padding:18px;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;top:-40px;right:-40px;width:120px;height:120px;background:radial-gradient(circle,var(--gold),transparent 70%);opacity:0.3}
-.semaforo{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:30px;font-weight:800;font-size:12px;letter-spacing:0.5px}
+:root{--gold:#D4AF37;--gold2:#F5D76E;--bg:#070709;--card:#111113;--card2:#1A1A1E;--b:#232326;--green:#10B981;--muted:#9CA3AF}
+body{background:var(--bg);color:#fff;padding-bottom:90px}
+.top{position:sticky;top:0;z-index:20;background:rgba(7,7,9,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--b);padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.hero{margin:16px;background:linear-gradient(135deg,#1a1500 0%,#111113 100%);border:1px solid #2a2410;border-radius:20px;padding:18px}
+.semaforo{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:30px;font-weight:800;font-size:12px}
 .s-green{background:#052e16;color:#6EE7B7;border:1px solid #065f46}
-.s-red{background:#450a0a;color:#FCA5A5;border:1px solid #7f1d1d;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.7}}
+.s-red{background:#450a0a;color:#FCA5A5;border:1px solid #7f1d1d}
 .poliza-num{font-size:32px;font-weight:800;margin:10px 0;letter-spacing:1px}
-.meta{display:flex;gap:12px;margin-top:12px;font-size:12px;color:var(--muted)}
-.meta b{color:var(--text)}
 .grid-docs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.doc{ background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:12px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:0.2s}
-.doc:active{transform:scale(0.97);border-color:var(--gold)}
+.doc{background:var(--card2);border:1px solid var(--b);border-radius:14px;padding:12px;display:flex;align-items:center;gap:10px;cursor:pointer}
 .doc-icon{width:38px;height:38px;border-radius:10px;background:#1f1f23;display:grid;place-items:center;font-size:18px}
-.doc b{font-size:13px;display:block}.doc small{font-size:11px;color:var(--muted)}
-.card{margin:16px;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px}
-.card h3{font-size:14px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
-.asesor{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:10px}
-.asesor img{width:40px;height:40px;border-radius:50%;object-fit:cover}
-.asesor small{color:var(--muted);font-size:11px}
-.cuota-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}
-.cuota-row:last-child{border:0}
-.btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#000;font-weight:800;padding:14px;border:0;border-radius:14px;width:100%;font-size:14px;cursor:pointer}
-.btn-dark{background:var(--card2);color:var(--text);border:1px solid var(--border);padding:12px;border-radius:14px;width:100%;font-weight:600}
-.input{width:100%;background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--text);margin:6px 0}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:rgba(17,17,19,0.95);backdrop-filter:blur(20px);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:10px 0 20px}
-.bottom div{text-align:center;font-size:10px;color:var(--muted);cursor:pointer}.bottom div.active{color:var(--gold)}.bottom b{font-size:20px;display:block}
-.chat-bubble{background:var(--card2);border:1px solid var(--border);border-radius:16px 16px 16px 4px;padding:10px 12px;margin:6px 0;font-size:13px;max-width:85%}
+.card{margin:16px;background:var(--card);border:1px solid var(--b);border-radius:18px;padding:16px}
+.card h3{font-size:14px;font-weight:700;margin-bottom:12px}
+.asesor{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--b);border-radius:14px;padding:10px}
+.asesor img{width:40px;height:40px;border-radius:50%}
+.btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#000;font-weight:800;padding:14px;border:0;border-radius:14px;width:100%;cursor:pointer}
+.btn-dark{background:var(--card2);color:#fff;border:1px solid var(--b);padding:12px;border-radius:14px;width:100%}
+.input{width:100%;background:var(--card2);border:1px solid var(--b);border-radius:12px;padding:12px;color:#fff;margin:6px 0}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:rgba(17,17,19,0.95);backdrop-filter:blur(20px);border-top:1px solid var(--b);display:flex;justify-content:space-around;padding:10px 0 22px}
+.chat-bubble{background:var(--card2);border:1px solid var(--b);border-radius:16px 16px 16px 4px;padding:10px 12px;margin:6px 0;font-size:13px;max-width:85%}
 .chat-ia{border-left:3px solid var(--gold);background:#1a1500}
+.cuota-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--b);font-size:13px}
 </style>
 </head>
 <body>
 
 <div id="login" style="min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(600px at 50% -10%,#2a2410,transparent),var(--bg)">
 <div class="card" style="width:100%;max-width:380px;text-align:center;padding:28px">
-<div style="font-size:36px;font-weight:800;letter-spacing:2px;margin-bottom:8px">INGEX<span style="color:var(--gold)">.</span></div>
-<small style="color:var(--muted)">Tu seguro, simple y al instante</small>
+<div style="font-size:36px;font-weight:800;letter-spacing:2px">INGEX<span style="color:var(--gold)">.</span></div>
+<small style="color:var(--muted)">Tu seguro, simple y al instante - V16 PRO</small>
 <input id="dni" value="41365167" class="input" style="margin-top:20px" placeholder="DNI">
-<input id="tok" value="INGEX2026_41365167_test" class="input" placeholder="Token / Patente">
+<input id="tok" value="INGEX2026_41365167_test" class="input" placeholder="Token">
 <button class="btn-gold" style="margin-top:12px" onclick="login()">INGRESAR →</button>
-<div style="margin-top:14px;font-size:11px;color:var(--muted)">🤖 IA 24/7 + Asesores reales por área</div>
+<div style="margin-top:12px;font-size:11px;color:var(--muted)">🤖 IA 24/7 + Asesores por área con foto</div>
 </div>
 </div>
 
 <div id="app" style="display:none">
 <div class="top">
-<div class="logo">INGEX<span>.</span></div>
-<div class="badge"><div class="dot"></div> CONECTADO <b id="dniTop" style="margin-left:4px"></b></div>
+<div style="font-weight:800;letter-spacing:1px">INGEX<span style="color:var(--gold)">.</span></div>
+<div style="display:flex;align-items:center;gap:6px;background:var(--card2);border:1px solid var(--b);padding:6px 10px;border-radius:20px;font-size:12px"><div style="width:8px;height:8px;border-radius:50%;background:var(--green)"></div> CONECTADO <b id="dniTop"></b></div>
 </div>
 
 <div class="hero">
-<div style="display:flex;justify-content:space-between;align-items:start">
+<div style="display:flex;justify-content:space-between">
 <div>
 <div class="semaforo s-green" id="semaforo">● CON COBERTURA</div>
-<div class="poliza-num" id="polNum">AG123CD</div>
-<div style="font-size:13px;color:var(--muted)">Póliza Nº <b style="color:#fff" id="nPol">18.452.891</b> • <span id="cia">Seguros Rivadavia</span></div>
-<div class="meta">
-<span>Vehículo <b id="vehMeta">Hilux 4x4 SRV</b></span>
-<span>Vence <b id="vence">15/01/26</b></span>
+<div class="poliza-num" id="pat">AG123CD</div>
+<div style="font-size:13px;color:var(--muted)">Póliza Nº <b style="color:#fff" id="nPol">18.452.891</b> • <span id="cia">Rivadavia</span></div>
+<div style="display:flex;gap:12px;margin-top:12px;font-size:12px;color:var(--muted)"><span>Vehículo <b style="color:#fff">Hilux 4x4 SRV 2024</b></span><span>Vence <b style="color:#fff">15/01/26</b></span></div>
 </div>
+<div style="background:var(--gold);color:#000;font-weight:800;padding:6px 10px;border-radius:20px;font-size:11px;height:fit-content">IA ✓</div>
 </div>
-<div style="background:var(--gold);color:#000;font-weight:800;padding:6px 10px;border-radius:20px;font-size:11px">IA ✓</div>
-</div>
-
 <div class="grid-docs">
-<div class="doc" onclick="openDoc('poliza')"><div class="doc-icon">📄</div><div><b>Póliza</b><small>PDF completo</small></div></div>
-<div class="doc" onclick="openDoc('tarjeta')"><div class="doc-icon">💳</div><div><b>Tarjeta</b><small>Circulación</small></div></div>
-<div class="doc" onclick="openDoc('recibo')"><div class="doc-icon">🧾</div><div><b>Recibo</b><small>Último pago</small></div></div>
-<div class="doc" onclick="openDoc('cupon')"><div class="doc-icon">🎟️</div><div><b>Cupón</b><small>Próximo vto</small></div></div>
-<div class="doc" onclick="openDoc('cert')"><div class="doc-icon">✅</div><div><b>Certificado</b><small>Cobertura</small></div></div>
-<div class="doc" onclick="openDoc('debito')"><div class="doc-icon">🏦</div><div><b>Débito</b><small>Comprobante</small></div></div>
+<div class="doc" onclick="openDoc('poliza')"><div class="doc-icon">📄</div><div><b>Póliza PDF</b><br><small style="color:var(--muted)">Completa</small></div></div>
+<div class="doc" onclick="openDoc('tarjeta')"><div class="doc-icon">💳</div><div><b>Tarjeta PDF</b><br><small style="color:var(--muted)">Circulación</small></div></div>
+<div class="doc" onclick="openDoc('recibo')"><div class="doc-icon">🧾</div><div><b>Recibo PDF</b><br><small style="color:var(--muted)">Último pago</small></div></div>
+<div class="doc" onclick="openDoc('cupon')"><div class="doc-icon">🎟️</div><div><b>Cupón PDF</b><br><small style="color:var(--muted)">Próx venc</small></div></div>
+<div class="doc" onclick="openDoc('cert')"><div class="doc-icon">✅</div><div><b>Certificado</b><br><small style="color:var(--muted)">Cobertura</small></div></div>
+<div class="doc" onclick="openDoc('debito')"><div class="doc-icon">🏦</div><div><b>Débito PDF</b><br><small style="color:var(--muted)">Adhesión</small></div></div>
 </div>
 </div>
 
 <div class="card">
-<h3>👤 Tu asesor asignado</h3>
+<h3>👤 Tu asesora asignada - Última respuesta</h3>
 <div class="asesor">
 <img id="asesorFoto" src="https://i.pravatar.cc/100?u=camila">
-<div>
-<b id="asesorNom">Camila - Siniestros</b><br>
-<small>Respondió hace 2h • <span style="color:var(--green)">En línea</span></small>
-</div>
+<div><b id="asesorNom">Camila - Siniestros</b><br><small style="color:var(--muted)">Respondió hace 2h • <span style="color:var(--green)">En línea</span></small></div>
 <div style="margin-left:auto"><button class="btn-dark" style="width:auto;padding:8px 12px;font-size:12px" onclick="wa()">WhatsApp</button></div>
 </div>
 </div>
 
 <div class="card">
-<h3>📅 Cuotas</h3>
+<h3>📅 Cuotas - Semáforo automático</h3>
 <div id="cuotasList">
-<div class="cuota-row"><span>Cuota 12 • 15/12/25</span><span style="color:var(--green)">● PAGADA</span></div>
-<div class="cuota-row"><span>Cuota 13 • 15/01/26</span><span style="color:var(--gold)">● PENDIENTE</span></div>
+<div class="cuota-row"><span>Cuota 11 • 15/11/25 • $11.200</span><span style="color:var(--green)">● PAGADA</span></div>
+<div class="cuota-row"><span>Cuota 12 • 15/12/25 • $12.450</span><span style="color:var(--green)">● PAGADA</span></div>
+<div class="cuota-row"><span>Cuota 13 • 15/01/26 • $12.450</span><span style="color:var(--gold)">● PENDIENTE</span></div>
 </div>
 <input type="file" id="comp" class="input">
-<button class="btn-gold" onclick="subirComp()">📸 Subir comprobante - IA detecta monto</button>
-<div id="iaComp" style="display:none;margin-top:10px" class="chat-bubble chat-ia">🤖 IA: Detecté $12.450, fecha hoy. Enviado a Cobranzas para validar.</div>
+<button class="btn-gold" onclick="subirComp()">📸 Subir comprobante - IA detecta monto y fecha</button>
+<div id="iaComp" style="display:none;margin-top:10px" class="chat-bubble chat-ia">🤖 IA analizando...</div>
 </div>
 
 <div class="card">
-<h3>💬 Chat IA + Equipo</h3>
-<div id="chatBox" style="max-height:220px;overflow:auto">
-<div class="chat-bubble">Hola! Soy IA INGEX, ¿en qué te ayudo? Puedo ver tu cobertura, cuotas y derivarte al área correcta 24/7.</div>
+<h3>📝 Reclamo con IA que clasifica área</h3>
+<select id="tipo" class="input"><option>Baja</option><option>Rectificación</option><option>Siniestro</option><option>Cuota</option><option>Otro</option></select>
+<textarea id="msgR" class="input" placeholder="Ej: Choqué ayer en Panamericana, necesito asistencia..."></textarea>
+<button class="btn-gold" onclick="enviarR()">Enviar - IA clasifica y deriva</button>
+<div id="iaR" class="chat-bubble chat-ia" style="display:none;margin-top:10px"></div>
+<div id="rList" style="margin-top:10px"></div>
 </div>
-<input id="chatIn" class="input" placeholder="Ej: ¿Estoy al día? ¿Cuánto debo?">
-<button class="btn-gold" onclick="sendChat()">Enviar</button>
+
+<div class="card">
+<h3>💬 Chat IA 24/7 + Humanos por área</h3>
+<div id="chatBox" style="max-height:260px;overflow:auto;padding:4px">
+<div class="chat-bubble chat-ia"><b>🤖 IA INGEX:</b> Hola! Soy tu asistente 24/7. Puedo ver si estás al día, tu cobertura, tu póliza, y derivarte a Cobranzas, Siniestros o Emisión. ¿En qué te ayudo?</div>
+</div>
+<input id="chatIn" class="input" placeholder="Ej: ¿Estoy al día? ¿Cuánto debo? ¿Tengo cobertura?">
+<button class="btn-gold" onclick="sendChat()">Enviar mensaje</button>
 </div>
 
 </div>
 
 <div class="bottom" id="bottom" style="display:none">
-<div class="active" onclick="scrollToTop()"><b>🏠</b>Inicio</div>
-<div onclick="document.getElementById('cuotasList').scrollIntoView()"><b>💳</b>Cuotas</div>
-<div onclick="document.getElementById('chatBox').scrollIntoView()"><b>💬</b>Chat</div>
-<div onclick="wa()"><b>📞</b>Ayuda</div>
+<div style="text-align:center;color:var(--gold)"><div style="font-size:20px">🏠</div><div style="font-size:10px">Inicio</div></div>
+<div style="text-align:center;color:var(--muted)"><div style="font-size:20px">💳</div><div style="font-size:10px">Cuotas</div></div>
+<div style="text-align:center;color:var(--muted)"><div style="font-size:20px">💬</div><div style="font-size:10px">Chat</div></div>
+<div style="text-align:center;color:var(--muted)" onclick="wa()"><div style="font-size:20px">📞</div><div style="font-size:10px">Ayuda</div></div>
 </div>
 
 <script>
 function login(){
- let d=document.getElementById('dni').value.trim(), t=document.getElementById('tok').value.trim();
- if(d!=='41365167' || !t){alert('DNI/Token');return}
+ let d=document.getElementById('dni').value.trim();
  document.getElementById('login').style.display='none';
  document.getElementById('app').style.display='block';
  document.getElementById('bottom').style.display='flex';
- document.getElementById('dniTop').innerText=d;
- // Simula datos reales - luego conectamos Supabase sin congelar
- document.getElementById('vehMeta').innerText='Toyota Hilux 2024';
+ document.getElementById('dniTop').innerText=d||'41365167';
 }
-function openDoc(t){alert('Abriendo '+
+function openDoc(t){alert('Abriendo '+t.toUpperCase()+' PDF\nLuego va link real de Supabase Storage o Drive:\n'+t+'_AG123CD.pdf')}
+function subirComp(){
+ let el=document.getElementById('iaComp');
+ el.style.display='block';
+ el.innerHTML='🤖 IA analizando comprobante...<br>Detectando monto, fecha, CBU, banco...';
+ setTimeout(()=>{el.innerHTML='🤖 IA: ✅ Comprobante válido<br>💰 Monto: $12.450<br>📅 Fecha: Hoy 12/12<br>🏦 Banco detectado<br>📤 Derivado a <b>Cobranzas (Camila)</b> para validación final<br><small>IA pre-clasifica, no aprueba sola</small>';},1300);
+}
+function enviarR(){
+ let m=document.getElementById('msgR').value;
+ if(!m) return alert('Escribí detalle');
+ let area=m.toLowerCase().includes('choque')||m.toLowerCase().includes('siniestro')?'Siniestros':m.toLowerCase().includes('cuota')||m.toLowerCase().includes('pago')?'Cobranzas':m.toLowerCase().includes('baja')||m.toLowerCase().includes('alta')?'Emisión':'Administración';
+ let box=document.getElementById('iaR');
+ box.style.display='block';
+ box.innerHTML='🤖 IA clasificando...';
+ setTimeout(()=>{
+   box.innerHTML='🤖 IA: Clasificado como <b>'+area+'</b><br>✅ Derivado automáticamente a equipo '+area+'<br>Te responde con foto y nombre.';
+   document.getElementById('rList').innerHTML='<div style="border-bottom:1px solid var(--b);padding:8px 0"><b>'+document.getElementById('tipo').value+'</b> • <span style="color:var(--gold)">🤖 '+area+'</span><br><small>'+m+'</small><br><small style="color:var(--muted)">Pendiente - Asignado a '+area+'</small></div>'+document.getElementById('rList').innerHTML;
+ },900);
+ document.getElementById('msgR').value='';
+}
+function sendChat(){
+ let input=document.getElementById('chatIn');
+ let m=input.value.trim();
+ if(!m) return;
+ let box=document.getElementById('chatBox');
+ box.innerHTML+='<div class="chat-bubble" style="margin-left:auto;background:var(--gold);color:#000;border-radius:16px 4px 16px 16px"><b>Vos:</b> '+m+'</div>';
+ input.value='';
+ let resp='';
+ let low=m.toLowerCase();
+ if(low.includes('cuota')||low.includes('debo')||low.includes('pago')) resp='Revisé sistema: tenés Cuota 12 pagada, Cuota 13 pendiente $12.450 vence 15/01. ¿Querés que genere cupón?';
+ else if(low.includes('cobertura')||low.includes('activo')) resp='✅ Estás CON COBERTURA. Semáforo verde. 0 cuotas vencidas detectadas por IA.';
+ else if(low.includes('poliza')||low.includes('numero')) resp='Tu póliza es Nº 18.452.891 de Rivadavia, patente AG123CD, vigencia hasta 15/06/26.';
+ else resp='Perfecto, lo derivé a '+(low.includes('choque')?'Siniestros (Camila)':'Cobranzas')+'. IA de guardia 24/7, un humano te responde en breve con foto y área.';
+ setTimeout(()=>{box.innerHTML+='<div class="chat-bubble chat-ia"><b>🤖 IA INGEX:</b> '+resp+'</div>';box.scrollTop=box.scrollHeight;},700);
+}
+function wa(){window.open('https://wa.me/5491154555555?text=Hola%20soy%2041365167%20AG123CD%20consulta','_blank')}
+</script>
+</body>
+</html>
