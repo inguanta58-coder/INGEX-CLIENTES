@@ -61,3 +61,71 @@ async function loginCliente(){
  await supabaseClient.from('auditoria_trazabilidad').insert({dni:dni,accion:'LOGIN_CLIENTE',detalle:{token:token},actor:dni});
  cargarVehiculos();cargarReclamosCli();cargarSiniestrosCli();cargarChatsCli();cargarAuditoriaCli();
 }
+async function cargarVehiculos(){
+ const {data}=await supabaseClient.from('vehiculos').select('*').eq('dni',clienteActual.dni);
+ let h=''; (data||[]).forEach(v=>{h+='<div class=card style="cursor:pointer" onclick="abrirVehiculo(\''+v.patente+'\')"><b>'+v.patente+'</b> '+v.marca+' '+v.modelo+'<br><small>Poliza '+v.poliza+'</small></div>';});
+ document.getElementById('misVehiculos').innerHTML=h||'Sin vehiculos - pedí a admin que cargue';
+}
+async function abrirVehiculo(pat){
+ patenteActual=pat; document.getElementById('detalleVehiculo').style.display='block'; document.getElementById('patenteTit').innerText=pat;
+ const {data:cuotas}=await supabaseClient.from('cuotas').select('*').eq('patente',pat).order('nro_cuota',{ascending:true});
+ const vencidas=(cuotas||[]).filter(c=>c.estado=='VENCIDA').length;
+ document.getElementById('semaforoCobertura').innerHTML=vencidas>0?'<span class=semaforo style="background:#dc2626">SIN COBERTURA '+vencidas+' vencidas</span>':'<span class=semaforo style="background:#16a34a">CON COBERTURA</span>';
+ let h=''; (cuotas||[]).forEach(c=>{h+='<div style="display:flex;justify-content:space-between;border-bottom:1px solid #222;padding:6px"><span>Cuota '+c.nro_cuota+' $'+c.monto+'</span><span style="color:'+(c.estado=='PAGADA'?'#16a34a':c.estado=='VENCIDA'?'#dc2626':'#f59e0b')+'">'+c.estado+'</span></div>';});
+ document.getElementById('cuotasList').innerHTML=h;
+}
+async function subirComprobante(){
+ const file=document.getElementById('fileComp').files[0]; if(!file||!patenteActual)return alert('Elegí archivo y vehículo');
+ const fileName=clienteActual.dni+'/'+patenteActual+'/'+Date.now()+'_'+file.name;
+ const {error}=await supabaseClient.storage.from('comprobantes').upload(fileName,file);
+ if(error){alert('Error subida');return;}
+ const {data:urlData}=supabaseClient.storage.from('comprobantes').getPublicUrl(fileName);
+ const cuota=prompt('Número de cuota que pagaste (ej 3)'); if(!cuota)return;
+ await supabaseClient.from('cuotas').update({comprobante_url:urlData.publicUrl,estado:'VALIDANDO'}).eq('patente',patenteActual).eq('nro_cuota',cuota);
+ await supabaseClient.from('auditoria_trazabilidad').insert({dni:clienteActual.dni,patente:patenteActual,accion:'SUBIO_COMPROBANTE',detalle:{cuota:cuota,url:urlData.publicUrl},actor:clienteActual.dni});
+ alert('Comprobante enviado para validar'); cargarVehiculos(); abrirVehiculo(patenteActual);
+}
+async function enviarReclamo(){
+ const tipo=document.getElementById('tipoReclamo').value, msg=document.getElementById('msgReclamo').value; if(!msg)return alert('Escribí detalle');
+ let fileUrl=null; const file=document.getElementById('fileReclamo').files[0];
+ if(file){ const name=clienteActual.dni+'/reclamos/'+Date.now()+'_'+file.name; await supabaseClient.storage.from('reclamos_pdfs').upload(name,file); const {data}=supabaseClient.storage.from('reclamos_pdfs').getPublicUrl(name); fileUrl=data.publicUrl; }
+ await supabaseClient.from('reclamos').insert({dni:clienteActual.dni,patente:patenteActual||'GENERAL',tipo:tipo,mensaje:msg,archivo_url:fileUrl});
+ await supabaseClient.from('auditoria_trazabilidad').insert({dni:clienteActual.dni,patente:patenteActual,accion:'CREO_RECLAMO',detalle:{tipo:tipo,msg:msg},actor:clienteActual.dni});
+ alert('Reclamo enviado'); document.getElementById('msgReclamo').value=''; cargarReclamosCli();
+}
+async function cargarReclamosCli(){
+ const {data}=await supabaseClient.from('reclamos').select('*').eq('dni',clienteActual.dni).order('created_at',{ascending:false});
+ let h=''; (data||[]).forEach(r=>{h+='<div style="border-bottom:1px solid #222;padding:8px"><b>'+r.tipo+'</b> - '+r.estado+'<br>'+r.mensaje+'<br>'+(r.respuesta?'<div style="background:#1a1a1a;padding:6px;margin-top:4px"><b>Respuesta de '+(r.respondido_por||'')+' '+(r.respondido_area||'')+':</b><br>'+r.respuesta+' '+(r.respondido_foto?'<img src="'+r.respondido_foto+'" style="width:20px;height:20px;border-radius:50%">':'')+'</div>':'Pendiente')+'</div>';});
+ document.getElementById('misReclamos').innerHTML=h||'Sin reclamos';
+}
+async function nuevoSiniestro(){
+ const desc=prompt('Describí siniestro'); if(!desc)return;
+ const patente=patenteActual||prompt('Patente'); if(!patente)return;
+ await supabaseClient.from('siniestros').insert({dni:clienteActual.dni,patente:patente,descripcion:desc,estado:'Pendiente'});
+ await supabaseClient.from('auditoria_trazabilidad').insert({dni:clienteActual.dni,patente:patente,accion:'CREO_SINIESTRO',detalle:{desc:desc},actor:clienteActual.dni});
+ cargarSiniestrosCli();
+}
+async function cargarSiniestrosCli(){
+ const {data}=await supabaseClient.from('siniestros').select('*').eq('dni',clienteActual.dni).order('created_at',{ascending:false});
+ let h=''; (data||[]).forEach(s=>{h+='<div style="border-bottom:1px solid #222;padding:8px"><b>'+s.patente+'</b> '+s.estado+'<br>'+s.descripcion+'<br>'+(s.asignado_a?'<small>Asignado: '+s.asignado_a+' '+(s.asignado_area||'')+' <img src="'+(s.asignado_foto||'')+'" style="width:16px;height:16px;border-radius:50%"></small>':'')+'</div>';});
+ document.getElementById('misSiniestros').innerHTML=h||'Sin siniestros';
+}
+async function cargarChatsCli(){
+ const {data}=await supabaseClient.from('chats_vivo').select('*').eq('dni',clienteActual.dni).order('created_at',{ascending:true});
+ let h=''; (data||[]).forEach(c=>{h+='<div><b>'+(c.es_admin?c.admin_nombre+':':clienteActual.dni+':')+'</b> '+c.mensaje+' '+(c.es_admin&&c.admin_foto?'<img src="'+c.admin_foto+'" style="width:14px;height:14px;border-radius:50%">':'')+'</div>';});
+ document.getElementById('chatHist').innerHTML=h;
+}
+async function enviarChat(){
+ const msg=document.getElementById('chatInput').value; if(!msg)return;
+ await supabaseClient.from('chats_vivo').insert({dni:clienteActual.dni,patente:patenteActual,mensaje:msg,es_admin:false});
+ await supabaseClient.from('auditoria_trazabilidad').insert({dni:clienteActual.dni,patente:patenteActual,accion:'CHAT_CLIENTE',detalle:{msg:msg},actor:clienteActual.dni});
+ document.getElementById('chatInput').value=''; cargarChatsCli();
+}
+async function cargarAuditoriaCli(){
+ const {data}=await supabaseClient.from('auditoria_trazabilidad').select('*').eq('dni',clienteActual.dni).order('created_at',{ascending:false}).limit(30);
+ let h=''; (data||[]).forEach(a=>{h+='<div>'+new Date(a.created_at).toLocaleString()+' - '+a.accion+'</div>';});
+ document.getElementById('miAuditoria').innerHTML=h;
+}
+</script>
+</body>
+</html>
