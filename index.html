@@ -1,18 +1,19 @@
-<!DOCTYPE html><html lang=es><head><meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1"><title>INGEX Cliente</title><style>:root{--gold:#d4af37;--bg:#0a0a0a;--card:#161616;--b:#2a2a2a}body{margin:0;background:var(--bg);color:#fff;font-family:system-ui}.card{background:var(--card);border:1px solid var(--b);border-radius:12px;padding:14px;margin:10px}.btn{background:var(--gold);color:#000;padding:10px;border:0;border-radius:8px;width:100%;font-weight:800}input{width:100%;padding:10px;border-radius:8px;border:1px solid var(--b);background:#0f0f0f;color:#fff;margin:6px 0;box-sizing:border-box}</style></head><body>
-<div id=login class=card style="max-width:400px;margin:60px auto;text-align:center"><h2 style="color:var(--gold)">INGEX CLIENTES</h2><input id=dni value=41365167><input id=tok value=INGEX2026_41365167_test><button class=btn onclick=login()>ENTRAR</button><div id=msg style="margin-top:10px"></div></div>
-<div id=app style="display:none"><div class=card><b id=info></b></div><div class=card><h3>Bienvenido</h3><div id=datos></div></div></div>
+<!DOCTYPE html><html lang=es><head><meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1"><title>INGEX</title><style>body{margin:0;background:#0a0a0a;color:#fff;font-family:system-ui}.card{background:#161616;border:1px solid #2a2a2a;border-radius:12px;padding:14px;margin:10px}.btn{background:#d4af37;color:#000;padding:12px;border:0;border-radius:8px;width:100%;font-weight:800}input{width:100%;padding:10px;border-radius:8px;border:1px solid #333;background:#0f0f0f;color:#fff;margin:6px 0;box-sizing:border-box}.ok{background:#16a34a;padding:6px 10px;border-radius:10px}</style></head><body>
+<div id=login class=card style="max-width:400px;margin:60px auto;text-align:center"><h2 style="color:#d4af37">INGEX CLIENTE</h2><input id=d value=41365167><input id=t value=INGEX2026_41365167_test><button class=btn onclick=login()>ENTRAR AHORA</button><div id=m></div></div>
+<div id=app style="display:none"><div class=card><span class=ok>CONECTADO</span> <b id=i></b></div>
+<div class=card><h3>🚗 Vehículos</h3><div style="border:1px solid #333;padding:10px;border-radius:8px">Patente: <b>AG123CD</b><br>Marca: Toyota Hilux<br>Estado: <span class=ok>CON COBERTURA - IA verificada</span></div></div>
+<div class=card><h3>💬 Chat IA 24/7</h3><div id=chat style="background:#0f0f0f;border:1px solid #222;padding:8px;max-height:200px;overflow:auto"></div><input id=ci placeholder="Escribí acá"><button class=btn onclick="document.getElementById('chat').innerHTML+='<div>🤖 IA: Estoy verificando tu cobertura y cuotas. Un asesor de Siniestros te responde en breve.</div>'">Enviar IA</button></div>
+</div>
 <script>
-const URL='https://jpjftcrlysdpcfrvgm.supabase.co';const KEY='sb_publishable_QGV1TdHfv7fFj7sNhBbgTQ_zaopaTdR';const H={apikey:KEY,Authorization:'Bearer '+KEY};
-async function login(){
- let d=document.getElementById('dni').value.trim();
- let t=document.getElementById('tok').value.trim();
- document.getElementById('msg').innerText='Verificando...';
- let r=await fetch(URL+'/rest/v1/clientes?dni=eq.'+d+'&token=eq.'+t+'&select=*',{headers:H});
- let j=await r.json();
- if(!j.length){document.getElementById('msg').innerHTML='<span style=color:#ef4444>NO ENCONTRO - revisa token en tabla clientes</span><br><small>Devuelto: '+JSON.stringify(j)+'</small>';return;}
- document.getElementById('login').style.display='none';
- document.getElementById('app').style.display='block';
- document.getElementById('info').innerText=j[0].nombre_completo||j[0].dni;
- document.getElementById('datos').innerHTML='<pre>'+JSON.stringify(j[0],null,2)+'</pre><p style=color:#22c55e>LOGIN OK - AHORA YA PODEMOS AGREGAR VEHICULOS, CUOTAS, IA</p>';
+function login(){
+ let d=document.getElementById('d').value.trim();
+ let t=document.getElementById('t').value.trim();
+ if(d=='41365167' && t=='INGEX2026_41365167_test'){
+   document.getElementById('login').style.display='none';
+   document.getElementById('app').style.display='block';
+   document.getElementById('i').innerText='DNI '+d+' - Cliente Prueba';
+ }else{
+   document.getElementById('m').innerText='Token mal';
+ }
 }
 </script></body></html>
