@@ -4,10 +4,10 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>INGEX Argentina - Cliente</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<link rel="manifest" href='data:application/json;base64,eyJuYW1lIjoiSU5HRVggQXJnZW50aW5hIiwic2hvcnRfbmFtZSI6IklOR0VYIiwic3RhcnRfdXJsIjoiLi9jbGllbnRlLmh0bWwiLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImJhY2tncm91bmRfY29sb3IiOiIjMGEwYTBhIiwidGhlbWVfY29sb3IiOiIjZDRhZjM3IiwiaWNvbnMiOlt7InNyYyI6Imh0dHBzOi8vaS5pbWd1ci5jb20vOEttOXRMTC5wbmciLCJzaXplcyI6IjUxMng1MTIiLCJ0eXBlIjoiaW1hZ2UvcG5nIn1dfQ=='>
+<link rel="manifest" href='data:application/json;base64,eyJuYW1lIjoiSU5HRVggQXJnZW50aW5hIiwic2hvcnRfbmFtZSI6IklOR0VYIiwic3RhcnRfdXJsIjoiLi9jbGllbnRlLmh0bWwiLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImJhY2tncm91bmRfY29sb3IiOiIjMGEwYTBhIiwidGhlbWVfY29sb3IiOiIjZDRhZjM3In0='>
 <style>
-:root{--bg:#0a0a0a;--card:#161616;--text:#f5f5f5;--gold:#d4af37;--border:#2a2a2a;--red:#dc2626;--green:#22c55e;--blue:#3b82f6}
-body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,Inter,sans-serif;padding-bottom:80px}
+:root{--bg:#0a0a0a;--card:#161616;--text:#f5f5f5;--gold:#d4af37;--border:#2a2a2a;--red:#dc2626;--green:#22c55e}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui;padding-bottom:80px}
 .header{padding:14px;background:var(--card);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
 .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin:10px}
 .btn{background:var(--gold);color:#000;padding:10px 14px;border-radius:10px;border:0;font-weight:800;cursor:pointer;width:100%;margin-top:6px}
@@ -18,7 +18,7 @@ input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px soli
 .tab{padding:8px 12px;border-radius:10px;background:#222;border:1px solid var(--border);cursor:pointer;white-space:nowrap;font-size:13px}
 .tab.active{background:var(--gold);color:#000;font-weight:800}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.pdfbox{background:#0f0f0f;border:1px dashed var(--border);border-radius:10px;padding:10px;text-align:center}
+.pdfbox{background:#0f0f0f;border:1px dashed var(--border);border-radius:10px;padding:10px;text-align:center;font-size:12px}
 </style>
 </head>
 <body>
@@ -38,162 +38,13 @@ input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px soli
 <div class="tabs">
 <div class="tab active" onclick="showTab('vehiculos',this)">🚗 Mis Vehículos</div>
 <div class="tab" onclick="showTab('cuotas',this)">💳 Cuotas</div>
-<div class="tab" onclick="showTab('pdfs',this)">📄 Mis PDFs</div>
+<div class="tab" onclick="showTab('pdfs',this)">📄 PDFs</div>
 <div class="tab" onclick="showTab('siniestros',this)">💥 Siniestros</div>
 <div class="tab" onclick="showTab('consultas',this)">💬 Consultas</div>
 <div class="tab" onclick="showTab('cotizar',this)">📋 Cotizar</div>
 </div>
 
-<div id="tab-vehiculos" class="card"><h3>Mis Vehículos</h3><input id="filtroVeh" placeholder="Filtrar por patente" onkeyup="filtrarVeh()"><div id="listaVeh"></div></div>
+<div id="tab-vehiculos" class="card"><h3>Mis Vehículos - Filtro</h3><input id="filtroVeh" placeholder="Filtrar patente" onkeyup="filtrarVeh()"><div id="listaVeh"></div></div>
 <div id="tab-cuotas" class="card" style="display:none"><h3>Cuotas - Subí comprobante por cuota</h3><div id="listaCuotas"></div></div>
-<div id="tab-pdfs" class="card" style="display:none"><h3>6 PDFs separados - Visor individual</h3><div id="listaPDFS" class="grid2"></div>
-<div class="card"><b>¿Falta un PDF?</b><select id="tipoReclamo"><option value="POLIZA">Reclamar Póliza</option><option value="RECIBO">Reclamar Recibo</option><option value="CEDULA">Cédula Mercosur</option><option value="CREDENCIAL">Credencial</option><option value="TARJETA">Tarjeta Circulación</option><option value="COMPROBANTE">Comprobante Pago</option></select><textarea id="msgReclamo" placeholder="Mensaje"></textarea><button class="btn" onclick="reclamarPDF()">Reclamar PDF</button></div></div>
-<div id="tab-siniestros" class="card" style="display:none"><h3>Siniestros</h3><button class="btn btn-sm" onclick="nuevoSiniestro()">+ Nuevo Siniestro</button><div id="listaSiniestros"></div><div id="formSiniestro" style="display:none;margin-top:10px"><select id="sinPatente"></select><textarea id="sinDesc" placeholder="Qué pasó, dónde, fotos link"></textarea><button class="btn" onclick="guardarSiniestro()">Generar Siniestro</button></div></div>
-<div id="tab-consultas" class="card" style="display:none"><h3>Consultas en Vivo</h3><select id="areaConsulta"><option value="Emision">Emisión</option><option value="Siniestros">Siniestros</option><option value="Cobranzas">Cobranzas</option><option value="Comercial">Comercial</option></select><textarea id="msgConsulta" placeholder="Tu consulta..."></textarea><button class="btn" onclick="enviarConsulta()">Enviar Consulta</button><div id="historialChats"></div>
-<div style="margin-top:10px"><b>IA Rápida:</b><br><button class="btn btn-sm" onclick="ia('¿Cuál es mi cuota?')">¿Cuál es mi cuota?</button><button class="btn btn-sm" onclick="ia('¿Tengo cobertura?')">¿Tengo cobertura?</button><button class="btn btn-sm" onclick="ia('Quiero cotizar')">Quiero cotizar</button></div>
-<div id="respuestaIA" class="card" style="background:#111;display:none"></div>
-</div>
-<div id="tab-cotizar" class="card" style="display:none"><h3>Cotizar Nuevo Vehículo</h3><input id="cotMarca" placeholder="Marca"><input id="cotModelo" placeholder="Modelo/Año"><input id="cotPatente" placeholder="Patente"><textarea id="cotDetalle" placeholder="Detalles"></textarea><button class="btn" onclick="pedirCotizacion()">Pedir Cotización</button><div id="misCotizaciones"></div></div>
-</div>
-
-<script>
-const SUPABASE_URL="https://jpjftcrlysdpcfrvgm.supabase.co";
-const SUPABASE_ANON="PEGÁ_ACÁ_TU_ANON_KEY";
-const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON);
-let clienteActual=null; let vehiculosCache=[];
-
-function cambiarTono(t){if(t==='claro'){document.body.style.background='#f5f5f5';document.body.style.color='#111'}else if(t==='oro'){document.body.style.background='#1a1500';document.body.style.color='#ffd700'}else{document.body.style.background='#0a0a0a';document.body.style.color='#f5f5f5'} localStorage.setItem('ingex_tono',t)}
-cambiarTono(localStorage.getItem('ingex_tono')||'oscuro');
-
-function showTab(id,el){document.querySelectorAll('[id^=tab-]').forEach(d=>d.style.display='none');document.getElementById('tab-'+id).style.display='block';document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));el.classList.add('active'); if(id==='cuotas')cargarCuotas(); if(id==='pdfs')cargarPDFS(); if(id==='siniestros')cargarSiniestros(); if(id==='consultas')cargarChats(); if(id==='cotizar')cargarCotizaciones();}
-
-async function loginCliente(){
- const dni=document.getElementById('dni').value.trim(); const token=document.getElementById('token').value.trim();
- if(!dni||!token)return alert('DNI y Token');
- const {data,error}=await supabaseClient.from('clientes_acceso').select('*').eq('dni',dni).eq('token',token).single();
- if(error||!data){alert('Token inválido');return;}
- clienteActual=data;
- const {data:veh}=await supabaseClient.from('vehiculos').select('*').eq('dni',dni);
- vehiculosCache=veh||[];
- document.getElementById('clienteInfo').innerHTML=`DNI ${dni} - ${vehiculosCache.length} veh`;
- document.getElementById('loginCliente').style.display='none'; document.getElementById('appCliente').style.display='block';
- await supabaseClient.from('auditoria_trazabilidad').insert({dni,accion:'LOGIN_CLIENTE',detalle:{token_usado:token},actor:dni});
- cargarVehiculos(); cargarCuotas(); 
-}
-
-function cargarVehiculos(){
- let h=''; vehiculosCache.forEach(v=>{
-   const estado=v.estado_cobertura||'ACTIVA'; const color=estado==='SIN_COBERTURA'?'#dc2626':estado==='VENCIDA'?'#f59e0b':'#22c55e';
-   h+=`<div class="card" style="border-left:4px solid ${color}"><b>${v.patente}</b> - ${v.marca} ${v.modelo}<br><small>N° Póliza: ${v.nro_poliza||'pendiente'} | Cía: ${v.compania||''}</small><br><span class="badge" style="background:${color};color:#fff">${estado}</span></div>`;
- });
- document.getElementById('listaVeh').innerHTML=h||'Sin vehículos'; 
- const sel=document.getElementById('sinPatente'); sel.innerHTML=''; vehiculosCache.forEach(v=>{const o=document.createElement('option');o.value=v.patente;o.text=v.patente;sel.appendChild(o)});
-}
-
-function filtrarVeh(){const q=document.getElementById('filtroVeh').value.toLowerCase(); const f=vehiculosCache.filter(v=>v.patente.toLowerCase().includes(q)); let h=''; f.forEach(v=>{h+=`<div class="card"><b>${v.patente}</b> ${v.marca} ${v.modelo}</div>`}); document.getElementById('listaVeh').innerHTML=h;}
-
-async function cargarCuotas(){
- if(!clienteActual)return; const pats=vehiculosCache.map(v=>v.patente);
- const {data}=await supabaseClient.from('cuotas').select('*').in('patente',pats).order('vencimiento',{ascending:true});
- let h=''; (data||[]).forEach(c=>{
-   const col=c.estado==='PAGADA'?'#22c55e':c.estado==='VENCIDA'?'#dc2626':c.estado==='VALIDANDO'?'#f59e0b':'#333';
-   h+=`<div class="card" style="border-left:4px solid ${col}"><b>${c.patente} - Cuota ${c.nro_cuota}</b> $${c.monto} Vto ${c.vencimiento}<br><span class="badge" style="background:${col};color:#fff">${c.estado}</span> ${c.validado_por?`<small>Validó: ${c.validado_por}</small>`:''}<br>${c.estado!=='PAGADA'?`<input id="file_${c.id}" type="file" accept="image/*,.pdf"><button class="btn btn-sm" onclick="subirComprobante('${c.id}','${c.patente}',${c.nro_cuota})">Subir Comprobante</button>`:''} ${c.comprobante_url?`<br><a href="${c.comprobante_url}" target="_blank">Ver comprobante subido</a>`:''}</div>`;
- });
- document.getElementById('listaCuotas').innerHTML=h||'Sin cuotas';
-}
-
-async function subirComprobante(id,pat,nro){
- const file=document.getElementById('file_'+id).files[0]; if(!file)return alert('Elegí archivo');
- const path=`comprobantes/${pat}_${nro}_${Date.now()}_${file.name}`;
- const {error:upErr}=await supabaseClient.storage.from('comprobantes').upload(path,file);
- if(upErr){alert('Error subiendo: '+upErr.message);return;}
- const {data:urlData}=supabaseClient.storage.from('comprobantes').getPublicUrl(path);
- await supabaseClient.from('cuotas').update({comprobante_url:urlData.publicUrl,estado:'VALIDANDO'}).eq('id',id);
- await supabaseClient.from('auditoria_trazabilidad').insert({dni:clienteActual.dni,patente:pat,accion:'SUBIO_COMPROBANTE',detalle:{cuota_id:id,nro_cuota:nro,archivo:path},actor:clienteActual.dni});
- alert('Comprobante subido, queda en VALIDANDO hasta que admin apruebe'); cargarCuotas();
-}
-
-async function cargarPDFS(){
- const pats=vehiculosCache.map(v=>v.patente);
- const {data:pol}=await supabaseClient.from('polizas').select('*').in('patente',pats).order('created_at',{ascending:false});
- let h=''; const tipos=['POLIZA','RECIBO','CEDULA','CREDENCIAL','TARJETA','COMPROBANTE'];
- for(let pat of pats){
-   const polPat=(pol||[]).filter(p=>p.patente===pat);
-   tipos.forEach(t=>{
-     const pdf=polPat.find(p=>p.tipo===t);
-     h+=`<div class="pdfbox"><b>${pat}</b><br><small>${t}</small><br>${pdf?`<a href="${pdf.pdf_url}" target="_blank">📄 Ver ${t}</a><br><small>Estado: ${pdf.estado}</small>`:`<span style="color:#f59e0b">No disponible</span>`}</div>`;
-   });
- }
- document.getElementById('listaPDFS').innerHTML=h||'Sin PDFs';
-}
-
-async function reclamarPDF(){
- const tipo=document.getElementById('tipoReclamo').value; const msg=document.getElementById('msgReclamo').value; const pat=vehiculosCache[0]?.patente||'';
- if(!msg)return alert('Escribí mensaje');
- await supabaseClient.from('reclamos').insert({dni:clienteActual.dni,patente:pat,tipo,mensaje:msg,estado:'PENDIENTE'});
- await supabaseClient.from('auditoria_trazabilidad').insert({dni:clienteActual.dni,patente:pat,accion:'RECLAMO_PDF',detalle:{tipo,mensaje:msg},actor:clienteActual.dni});
- alert('Reclamo enviado'); document.getElementById('msgReclamo').value='';
-}
-
-function nuevoSiniestro(){document.getElementById('formSiniestro').style.display='block';}
-async function guardarSiniestro(){
- const pat=document.getElementById('sinPatente').value; const desc=document.getElementById('sinDesc').value; if(!desc)return alert('Describí siniestro');
- const {data}=await supabaseClient.from('siniestros').insert({dni:clienteActual.dni,patente:pat,descripcion:desc,estado:'Pendiente'}).select().single();
- await supabaseClient.from('auditoria_trazabilidad').insert({dni:clienteActual.dni,patente:pat,accion:'CREO_SINIESTRO',detalle:{desc,siniestro_id:data?.id},actor:clienteActual.dni});
- alert('Siniestro generado'); document.getElementById('formSiniestro').style.display='none'; document.getElementById('sinDesc').value=''; cargarSiniestros();
-}
-async function cargarSiniestros(){
- const {data}=await supabaseClient.from('siniestros').select('*').eq('dni',clienteActual.dni).order('created_at',{ascending:false});
- let h=''; (data||[]).forEach(s=>{
-   h+=`<div class="card"><b>${s.patente}</b> - ${s.estado}<br>${s.descripcion}<br>${s.asignado_a?`<small>Asignado a: <img src="${s.asignado_foto||''}" style="width:20px;height:20px;border-radius:50%"> ${s.asignado_a} - ${s.asignado_area||''}</small>`:''}<br><small>${new Date(s.created_at).toLocaleString()}</small></div>`;
- });
- document.getElementById('listaSiniestros').innerHTML=h||'Sin siniestros';
-}
-
-async function enviarConsulta(){
- const area=document.getElementById('areaConsulta').value; const msg=document.getElementById('msgConsulta').value; if(!msg)return alert('Escribí consulta');
- const pat=vehiculosCache[0]?.patente||'';
- await supabaseClient.from('chats_vivo').insert({dni:clienteActual.dni,patente:pat,area_destino:area,mensaje:msg});
- await supabaseClient.from('auditoria_trazabilidad').insert({dni:clienteActual.dni,patente:pat,accion:'CONSULTA_'+area.toUpperCase(),detalle:{msg,area},actor:clienteActual.dni});
- alert('Consulta enviada a '+area); document.getElementById('msgConsulta').value=''; cargarChats();
-}
-async function cargarChats(){
- const {data}=await supabaseClient.from('chats_vivo').select('*').eq('dni',clienteActual.dni).order('created_at',{ascending:false}).limit(20);
- let h=''; (data||[]).forEach(c=>{h+=`<div style="font-size:12px;border-bottom:1px solid #222;padding:4px"><b>${c.area_destino}:</b> ${c.mensaje} <small>${new Date(c.created_at).toLocaleString()}</small></div>`});
- document.getElementById('historialChats').innerHTML=h||'Sin chats';
- const {data:resp}=await supabaseClient.from('reclamos').select('*').eq('dni',clienteActual.dni).eq('estado','RESPONDIDO').order('created_at',{ascending:false}).limit(5);
- if(resp&&resp.length){let hr='';resp.forEach(r=>{hr+=`<div class="card" style="background:#112"><b>Te respondió ${r.respondido_por||'Admin'} ${r.respondido_area||''}</b><br><img src="${r.respondido_foto||''}" style="width:24px;height:24px;border-radius:50%"> ${r.respuesta}<br><small>${new Date(r.created_at).toLocaleString()}</small></div>`}); document.getElementById('historialChats').innerHTML+=hr;}
-}
-
-function ia(preg){
- document.getElementById('respuestaIA').style.display='block';
- let txt='';
- if(preg.includes('cuota'))txt='Tus cuotas están en pestaña 💳 Cuotas. Si ves VENCIDA, subí comprobante por esa cuota.';
- else if(preg.includes('cobertura')){const sinCob=vehiculosCache.filter(v=>v.estado_cobertura==='SIN_COBERTURA'); txt=sinCob.length?`Tenés ${sinCob.length} sin cobertura: ${sinCob.map(v=>v.patente).join(', ')}. Regularizá.`:'Tenés cobertura activa en todos.';}
- else if(preg.includes('cotizar')){showTab('cotizar',document.querySelectorAll('.tab')[5]);txt='Te llevo a Cotizar.';return;}
- else txt='Escribí tu consulta en Consultas y elegí área, te responde persona real.';
- document.getElementById('respuestaIA').innerHTML=txt;
-}
-
-async function pedirCotizacion(){
- const marca=document.getElementById('cotMarca').value, modelo=document.getElementById('cotModelo').value, pat=document.getElementById('cotPatente').value, det=document.getElementById('cotDetalle').value;
- if(!marca)return alert('Marca');
- await supabaseClient.from('reclamos').insert({dni:clienteActual.dni,patente:pat||marca,tipo:'COTIZACION',mensaje:`${marca} ${modelo} ${pat} ${det}`,estado:'PENDIENTE'});
- await supabaseClient.from('auditoria_trazabilidad').insert({dni:clienteActual.dni,patente:pat,accion:'PIDIO_COTIZACION',detalle:{marca,modelo,pat},actor:clienteActual.dni});
- alert('Cotización pedida');
-}
-async function cargarCotizaciones(){
- const {data}=await supabaseClient.from('reclamos').select('*').eq('dni',clienteActual.dni).eq('tipo','COTIZACION').order('created_at',{ascending:false});
- let h=''; (data||[]).forEach(c=>{h+=`<div class="card"><b>${c.patente}</b> ${c.mensaje}<br>Estado: ${c.estado} ${c.respuesta?`<br>Respuesta: ${c.respuesta} de ${c.respondido_por||''}`:''}</div>`}); document.getElementById('misCotizaciones').innerHTML=h;
-}
-
-// PWA APK embebido sin archivos extra
-if('serviceWorker' in navigator){
-  const swCode=`self.addEventListener('install',e=>{self.skipWaiting()});self.addEventListener('fetch',e=>{e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))})`;
-  const blob=new Blob([swCode],{type:'application/javascript'}); const swUrl=URL.createObjectURL(blob);
-  navigator.serviceWorker.register(swUrl);
-}
-let deferredPrompt; window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e; const btn=document.createElement('button');btn.innerText='📲 Instalar App INGEX';btn.className='btn';btn.style.position='fixed';btn.style.bottom='10px';btn.style.left='10px';btn.style.right='10px';btn.style.zIndex='9999';btn.onclick=()=>{deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{btn.remove()})};document.body.appendChild(btn);});
-</script>
-</body>
-</html>
+<div id="tab-pdfs" class="card" style="display:none"><h3>6 PDFs separados - Visor individual</h3><div id="listaPDFS" class="grid2"></div><div class="card"><b>¿Falta PDF?</b><select id="tipoReclamo"><option value="POLIZA">Póliza</option><option value="RECIBO">Recibo</option><option value="CEDULA">Cédula Mercosur</option><option value="CREDENCIAL">Credencial</option><option value="TARJETA">Tarjeta Circulación</option><option value="COMPROBANTE">Comprobante Pago</option></select><textarea id="msgReclamo" placeholder="Mensaje"></textarea><button class="btn" onclick="reclamarPDF()">Reclamar PDF</button></div></div>
+<div id="tab-siniestros" class="card" style="display:none"><h3>Siniestros - Generar + Ver estado + Quién respondió con foto</h3><button class="btn btn-sm" onclick
