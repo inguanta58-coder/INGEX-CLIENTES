@@ -2,49 +2,62 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>INGEX Argentina - Cliente</title>
+<title>INGEX Cliente</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<link rel="manifest" href='data:application/json;base64,eyJuYW1lIjoiSU5HRVggQXJnZW50aW5hIiwic2hvcnRfbmFtZSI6IklOR0VYIiwic3RhcnRfdXJsIjoiLi9jbGllbnRlLmh0bWwiLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImJhY2tncm91bmRfY29sb3IiOiIjMGEwYTBhIiwidGhlbWVfY29sb3IiOiIjZDRhZjM3In0='>
 <style>
-:root{--bg:#0a0a0a;--card:#161616;--text:#f5f5f5;--gold:#d4af37;--border:#2a2a2a;--red:#dc2626;--green:#22c55e}
-body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui;padding-bottom:80px}
-.header{padding:14px;background:var(--card);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin:10px}
-.btn{background:var(--gold);color:#000;padding:10px 14px;border-radius:10px;border:0;font-weight:800;cursor:pointer;width:100%;margin-top:6px}
-.btn-sm{width:auto;padding:6px 10px;font-size:12px}
-input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid var(--border);background:#0f0f0f;color:#fff;margin:5px 0;box-sizing:border-box}
-.badge{padding:3px 8px;border-radius:8px;font-size:11px;font-weight:800}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px}
-.tab{padding:8px 12px;border-radius:10px;background:#222;border:1px solid var(--border);cursor:pointer;white-space:nowrap;font-size:13px}
-.tab.active{background:var(--gold);color:#000;font-weight:800}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.pdfbox{background:#0f0f0f;border:1px dashed var(--border);border-radius:10px;padding:10px;text-align:center;font-size:12px}
+:root{--bg:#0a0a0a;--card:#161616;--text:#f5f5f5;--gold:#d4af37;--border:#2a2a2a}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui}
+.header{padding:14px;background:var(--card);border-bottom:1px solid var(--border);display:flex;justify-content:space-between}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;margin:10px}
+.btn{background:var(--gold);color:#000;padding:10px 14px;border-radius:8px;border:0;font-weight:800;cursor:pointer;width:100%;margin:4px 0}
+input,select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid var(--border);background:#0f0f0f;color:#fff;margin:4px 0;box-sizing:border-box}
+.semaforo{padding:6px 12px;border-radius:20px;font-size:12px;font-weight:800;display:inline-block}
 </style>
 </head>
 <body>
-<div class="header">
-<div><b style="color:var(--gold);letter-spacing:2px">INGEX ARG</b><br><small id="clienteInfo">No logueado</small></div>
-<div><select id="tono" onchange="cambiarTono(this.value)" style="width:auto"><option value="oscuro">🌙 Oscuro</option><option value="claro">☀️ Claro</option><option value="oro">✨ Oro</option></select></div>
-</div>
-
-<div id="loginCliente" class="card" style="max-width:400px;margin:30px auto;text-align:center">
+<div class="header"><b style="color:var(--gold)">INGEX</b><small id="clienteInfo">No logueado</small></div>
+<div id="loginCliente" class="card" style="max-width:380px;margin:80px auto;text-align:center">
 <h2>Ingreso Cliente</h2>
-<input id="dni" placeholder="DNI ej: 41365167"><input id="token" placeholder="Token INGEX2026_...">
+<input id="dniInput" placeholder="DNI" value="41365167">
+<input id="tokenInput" placeholder="Token INGEX2026_..." value="INGEX2026_41365167_test">
 <button class="btn" onclick="loginCliente()">Entrar</button>
-<p style="font-size:11px;opacity:0.5">Prueba: DNI 41365167 Token INGEX2026_41365167_test</p>
 </div>
-
-<div id="appCliente" style="display:none">
-<div class="tabs">
-<div class="tab active" onclick="showTab('vehiculos',this)">🚗 Mis Vehículos</div>
-<div class="tab" onclick="showTab('cuotas',this)">💳 Cuotas</div>
-<div class="tab" onclick="showTab('pdfs',this)">📄 PDFs</div>
-<div class="tab" onclick="showTab('siniestros',this)">💥 Siniestros</div>
-<div class="tab" onclick="showTab('consultas',this)">💬 Consultas</div>
-<div class="tab" onclick="showTab('cotizar',this)">📋 Cotizar</div>
+<div id="clienteApp" style="display:none">
+<div class="card"><h3>Mis Vehículos</h3><div id="misVehiculos"></div></div>
+<div id="detalleVehiculo" class="card" style="display:none">
+<h3 id="patenteTit">Patente</h3>
+<div id="semaforoCobertura"></div>
+<div id="cuotasList" style="margin-top:10px"></div>
+<div style="margin-top:12px">
+<input type="file" id="fileComp" accept="image/*,.pdf">
+<button class="btn" onclick="subirComprobante()">Subir Comprobante Pago</button>
 </div>
-
-<div id="tab-vehiculos" class="card"><h3>Mis Vehículos - Filtro</h3><input id="filtroVeh" placeholder="Filtrar patente" onkeyup="filtrarVeh()"><div id="listaVeh"></div></div>
-<div id="tab-cuotas" class="card" style="display:none"><h3>Cuotas - Subí comprobante por cuota</h3><div id="listaCuotas"></div></div>
-<div id="tab-pdfs" class="card" style="display:none"><h3>6 PDFs separados - Visor individual</h3><div id="listaPDFS" class="grid2"></div><div class="card"><b>¿Falta PDF?</b><select id="tipoReclamo"><option value="POLIZA">Póliza</option><option value="RECIBO">Recibo</option><option value="CEDULA">Cédula Mercosur</option><option value="CREDENCIAL">Credencial</option><option value="TARJETA">Tarjeta Circulación</option><option value="COMPROBANTE">Comprobante Pago</option></select><textarea id="msgReclamo" placeholder="Mensaje"></textarea><button class="btn" onclick="reclamarPDF()">Reclamar PDF</button></div></div>
-<div id="tab-siniestros" class="card" style="display:none"><h3>Siniestros - Generar + Ver estado + Quién respondió con foto</h3><button class="btn btn-sm" onclick
+</div>
+<div class="card"><h3>Nuevo Reclamo - Va directo a Admin</h3>
+<select id="tipoReclamo"><option>Baja de vehículo</option><option>Rectificación cuota</option><option>Cambio titularidad</option><option>Siniestro</option><option>Otro</option></select>
+<textarea id="msgReclamo" placeholder="Detalle..."></textarea>
+<input type="file" id="fileReclamo" accept=".pdf,image/*">
+<button class="btn" onclick="enviarReclamo()">Enviar Reclamo</button>
+</div>
+<div class="card"><h3>Mis Reclamos - Ve quién del área te respondió con foto</h3><div id="misReclamos"></div></div>
+<div class="card"><h3>Mis Siniestros</h3><div id="misSiniestros"></div><button class="btn" onclick="nuevoSiniestro()">+ Nuevo Siniestro</button></div>
+<div class="card"><h3>Chat con Administración - 4 áreas</h3><div id="chatHist" style="max-height:200px;overflow:auto;border:1px solid #222;padding:8px;margin-bottom:8px"></div><input id="chatInput" placeholder="Escribí..."><button class="btn" onclick="enviarChat()">Enviar Chat</button></div>
+<div class="card"><h3>Trazabilidad Mi Cuenta</h3><div id="miAuditoria" style="font-size:11px;max-height:200px;overflow:auto"></div></div>
+</div>
+<script>
+const SUPABASE_URL="https://jpjftcrlysdpcfrvgm.supabase.co";
+const SUPABASE_ANON="sb_publishable_QGV1TdHfv7fFj7sNhBbgTQ_zaopaTdR";
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON);
+let clienteActual=null, patenteActual=null;
+async function loginCliente(){
+ const dni=document.getElementById('dniInput').value.trim();
+ const token=document.getElementById('tokenInput').value.trim();
+ const {data,error}=await supabaseClient.from('clientes_acceso').select('*').eq('dni',dni).eq('token',token).single();
+ if(error||!data){alert('DNI o Token incorrecto');return;}
+ clienteActual=data;
+ document.getElementById('clienteInfo').innerText='DNI '+dni;
+ document.getElementById('loginCliente').style.display='none';
+ document.getElementById('clienteApp').style.display='block';
+ await supabaseClient.from('auditoria_trazabilidad').insert({dni:dni,accion:'LOGIN_CLIENTE',detalle:{token:token},actor:dni});
+ cargarVehiculos();cargarReclamosCli();cargarSiniestrosCli();cargarChatsCli();cargarAuditoriaCli();
+}
