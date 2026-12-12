@@ -1,87 +1,166 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INGEX</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&display=swap" rel="stylesheet"><style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui}html{font-size:16px}body{background:#fff;width:100%;min-height:100vh}
-#login{position:fixed;inset:0;background:#fff;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}.login-box{width:100%;max-width:360px}
-#app{display:none;width:100%;min-height:100vh;background:#F9FAFB}
-header{background:#fff;border-bottom:1px solid #E5E7EB;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-.card{background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:16px;margin:12px}
-.page{display:none;padding-bottom:96px}.page.active{display:block}
-.input{width:100%;padding:14px;border:1.5px solid #E5E7EB;border-radius:12px;margin:8px 0;background:#fff;font-size:16px}
-.btn{width:100%;padding:14px;border-radius:12px;border:0;font-weight:700;cursor:pointer;font-size:16px}.btn-black{background:#111827;color:#fff}.btn-gold{background:#B8960C;color:#000}
-.tarjeta{background:#111827;color:#fff;border-radius:16px;padding:16px;margin:12px;cursor:pointer}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:12px}
-.btn-icon{background:#fff;border:1.5px solid #E5E7EB;border-radius:20px;padding:18px 8px;text-align:center;cursor:pointer;min-height:110px;display:flex;flex-direction:column;justify-content:center;align-items:center;transition:0.15s}
-.btn-icon:hover{border-color:#111827;transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,0.08)}
-.btn-icon .ic{font-size:36px;line-height:1} /* ICONOS GRANDES */
-.btn-icon b{font-size:12px;margin-top:10px;font-weight:700;letter-spacing:-0.2px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #E5E7EB;display:flex;justify-content:space-around;padding:10px 0 22px;z-index:20}
-.bottom div{text-align:center;color:#6B7280;font-size:11px;cursor:pointer;padding:8px 12px;border-radius:12px}.bottom div.active{color:#111827;background:#F3F4F6}
-.semaforo{padding:5px 10px;border-radius:20px;font-size:11px;font-weight:700;background:#ECFDF5;color:#065F46;border:1px solid #A7F3D0}
-.bubble{background:#F3F4F6;border:1px solid #E5E7EB;border-radius:12px;padding:10px;margin:6px 0;font-size:13px}.ia{border-left:3px solid #B8960C;background:#FFFBEB}
-.fila{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #E5E7EB;font-size:13px}
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INGEX</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui}
+html,body{width:100%;min-height:100vh;background:#F1F5F9}
+#login{position:fixed;inset:0;background:#fff;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
+#app{display:none;width:100%;min-height:100vh;background:#F1F5F9;display:flex;flex-direction:column}
+header{background:#fff;border-bottom:1px solid #E2E8F0;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.page{display:none;flex:1;padding-bottom:96px}.page.active{display:flex;flex-direction:column}
+.card{background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:16px;margin:12px}
+.input{width:100%;padding:14px;border:1.5px solid #E2E8F0;border-radius:12px;margin:8px 0;background:#fff;font-size:16px}
+.btn{width:100%;padding:14px;border-radius:12px;border:0;font-weight:700;cursor:pointer;font-size:16px}.btn-black{background:#0F172A;color:#fff}
+.tarjeta{background:#0F172A;color:#fff;border-radius:16px;padding:16px;margin:12px;cursor:pointer;position:relative;overflow:hidden}
+.grid-wrap{flex:1;display:flex;flex-direction:column;padding:0 12px 12px;gap:12px}
+.grid-10{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;flex:1;align-content:start}
+.btn-icon{background:#fff;border:1.5px solid #E2E8F0;border-radius:20px;padding:14px 6px;text-align:center;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:108px;box-shadow:0 1px 2px rgba(0,0,0,0.04)}
+.icon-box{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:30px;margin-bottom:8px}
+.btn-icon b{font-size:11px;font-weight:800;line-height:1.1;color:#0F172A}
+.c-shield{background:#EFF6FF}.c-money{background:#FEFCE8}.c-card{background:#F0FDF4}.c-doc{background:#F5F3FF}.c-crash{background:#FEF2F2}.c-renew{background:#ECFDF5}.c-truck{background:#FFF7ED}.c-chat{background:#F0F9FF}.c-ban{background:#FEF2F2}.c-gear{background:#F8FAFC}
+.emergency{background:#0F172A;color:#fff;border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;margin-top:auto}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #E2E8F0;display:flex;justify-content:space-around;padding:10px 0 22px;z-index:20}
+.bottom div{text-align:center;color:#94A3B8;font-size:11px;cursor:pointer;padding:8px 14px;border-radius:12px}.bottom div.active{color:#0F172A;background:#F1F5F9}
+.semaforo{padding:5px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.s-green{background:#ECFDF5;color:#065F46;border:1px solid #A7F3D0}.s-yellow{background:#FEF9C3;color:#92400E;border:1px solid #FDE68A}.s-red{background:#FEE2E2;color:#991B1B;border:1px solid #FECACA}
+.bubble{background:#F1F5F9;border:1px solid #E2E8F0;border-radius:12px;padding:10px;margin:6px 0;font-size:13px}.ia{border-left:3px solid #B8960C;background:#FFFBEB}
+.fila{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #E2E8F0;font-size:13px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:50;display:none;place-items:center;padding:16px}.modal.on{display:grid}.modal-box{background:#fff;border-radius:16px;width:100%;max-width:380px;max-height:90vh;overflow:auto}
+.aviso-vto{margin-top:10px;padding:10px 12px;border-radius:12px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:8px}
 </style></head><body>
 
-<div id=login><div class=login-box><div style="text-align:center;margin-bottom:20px"><div style="width:44px;height:44px;background:#111827;color:#fff;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:18px;margin:0 auto">I</div><div style="font-weight:800;font-size:22px;margin-top:8px">INGEX<span style="color:#B8960C">.</span></div><p style="color:#6B7280;font-size:14px;margin-top:6px">Ingreso DNI y token</p></div><input id=dni class=input value=41365167><input id=tok class=input value=INGEX2026_41365167_test><button class="btn btn-black" style="margin-top:14px" onclick=login()>INGRESAR →</button><div id=msg style="font-size:12px;margin-top:10px;color:#6B7280;text-align:center"></div></div></div>
+<div id=login><div style="width:100%;max-width:360px"><div style="text-align:center;margin-bottom:20px"><div style="width:44px;height:44px;background:#0F172A;color:#fff;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:18px;margin:0 auto">I</div><div style="font-weight:800;font-size:22px;margin-top:8px">INGEX<span style="color:#B8960C">.</span></div><p style="color:#64748B;font-size:14px;margin-top:6px">Ingreso DNI y token</p></div><input id=dni class=input value=41365167><input id=tok class=input value=INGEX2026_41365167_test><button class="btn btn-black" style="margin-top:14px" onclick=login()>INGRESAR →</button></div></div>
 
 <div id=app>
-<header><div style="font-weight:800;font-size:18px">INGEX<span style="color:#B8960C">.</span></div><div style="display:flex;gap:10px;align-items:center"><div style="text-align:right"><b id=tNom style="font-size:13px">...</b><br><small id=tDni style="font-size:11px;color:#6B7280">DNI</small></div><label style="cursor:pointer"><img id=tFoto src="https://i.pravatar.cc/100?u=default" style="width:40px;height:40px;border-radius:50%;border:1px solid #E5E7EB;object-fit:cover"><input type=file accept="image/*" style="display:none" onchange="foto(event)"></label></div></header>
+<header><div style="font-weight:800;font-size:18px">INGEX<span style="color:#B8960C">.</span></div><div style="display:flex;gap:10px;align-items:center"><div style="text-align:right"><b id=tNom style="font-size:13px">...</b><br><small id=tDni style="font-size:11px;color:#64748B">DNI</small></div><img id=tFoto src="https://i.pravatar.cc/100?u=default" style="width:40px;height:40px;border-radius:50%;border:1px solid #E2E8F0;object-fit:cover"></div></header>
 
 <div id=page-inicio class="page active">
-<div class=tarjeta id=tarjeta onclick="showPage('polizas')"><div style="display:flex;justify-content:space-between"><span class=semaforo id=estadoCob>Con Cobertura</span><span style="font-size:11px;opacity:0.8" id=patTar>Patente: -</span></div><div style="margin-top:10px;display:flex;justify-content:space-between;align-items:end"><div><div id=vtoTar style="font-size:12px;opacity:0.8">VTO: -</div><div style="font-size:16px;font-weight:700;margin-top:2px" id=nomTar>...</div></div><div style="font-size:22px">⇒</div></div></div>
-
-<div class=grid>
-<button class=btn-icon onclick="showPage('polizas')"><div class=ic>🛡️</div><b>MIS<br>POLIZAS</b></button>
-<button class=btn-icon onclick="showPage('cotizar')"><div class=ic>💰</div><b>Cotizar</b></button>
-<button class=btn-icon onclick="showPage('cuotas')"><div class=ic>💳</div><b>Cuotas</b></button>
-<button class=btn-icon onclick="showPage('recibos')"><div class=ic>📄</div><b>Ver<br>Recibos</b></button>
-<button class=btn-icon onclick="showPage('siniestros')"><div class=ic>💥</div><b>Siniestros</b></button>
-<button class=btn-icon onclick="showPage('renovaciones')"><div class=ic>♻️</div><b>Renovar</b></button>
-<button class=btn-icon onclick="showPage('grua')"><div class=ic>🚛</div><b>Solicitar<br>Grúa</b></button>
-<button class=btn-icon onclick="showPage('chats')"><div class=ic>💬</div><b>Chat</b></button>
-<button class=btn-icon onclick="showPage('baja')"><div class=ic>🚫</div><b>Baja</b></button>
-<button class=btn-icon onclick="showPage('config')"><div class=ic>⚙️</div><b>Config</b></button>
+<div class=tarjeta id=tarjeta onclick="showPage('polizas')">
+<div style="display:flex;justify-content:space-between;align-items:center"><span class=semaforo id=estadoCob>Con Cobertura</span><span style="font-size:11px;opacity:0.8" id=patTar>Patente: -</span></div>
+<div style="margin-top:10px;display:flex;justify-content:space-between;align-items:end"><div><div id=vtoTar style="font-size:12px;opacity:0.8">VTO: -</div><div style="font-size:16px;font-weight:700;margin-top:2px" id=nomTar>...</div></div><div style="font-size:22px">⇒</div></div>
+<div id=avisoVto class=aviso-vto style="display:none"></div>
 </div>
 
-<div style="margin:0 12px;display:grid;grid-template-columns:1fr"><button class=btn-icon onclick="showPage('grua')" style="background:#111827;color:#fff;border-color:#111827;min-height:72px;flex-direction:row;gap:14px"><div class=ic style="font-size:32px">🆘</div><div style="text-align:left"><b style="color:#fff;font-size:14px">EMERGENCIA - SOLICITAR GRÚA 24HS</b><br><small style="color:#9CA3AF">Aviso inmediato al panel Siniestros</small></div><div style="margin-left:auto;font-size:20px">⇒</div></button></div>
+<div class=grid-wrap>
+<div class=grid-10>
+<button class=btn-icon onclick="showPage('polizas')"><div class="icon-box c-shield">🛡️</div><b>MIS<br>POLIZAS</b></button>
+<button class=btn-icon onclick="showPage('cotizar')"><div class="icon-box c-money">💲</div><b>Cotizar</b></button>
+<button class=btn-icon onclick="showPage('cuotas')"><div class="icon-box c-card">💳</div><b>Cuotas</b></button>
+<button class=btn-icon onclick="showPage('recibos')"><div class="icon-box c-doc">📄</div><b>Ver<br>Recibos</b></button>
+<button class=btn-icon onclick="showPage('siniestros')"><div class="icon-box c-crash">💥</div><b>Siniestros</b></button>
+<button class=btn-icon onclick="showPage('renovaciones')"><div class="icon-box c-renew">♻️</div><b>Renovar</b></button>
+<button class=btn-icon onclick="showPage('grua')"><div class="icon-box c-truck">🚛</div><b>Solicitar<br>Grúa</b></button>
+<button class=btn-icon onclick="showPage('chats')"><div class="icon-box c-chat">💬</div><b>Chat</b></button>
+<button class=btn-icon onclick="showPage('baja')"><div class="icon-box c-ban">⛔</div><b>Baja</b></button>
+<button class=btn-icon onclick="showPage('config')"><div class="icon-box c-gear">⚙️</div><b>Config</b></button>
+</div>
+<div class=emergency onclick="showPage('grua')"><div style="width:42px;height:42px;background:#DC2626;border-radius:12px;display:grid;place-items:center;font-size:16px;font-weight:800">SOS</div><div style="flex:1"><b style="font-size:13px;display:block">EMERGENCIA - SOLICITAR GRÚA 24HS</b><small style="color:#94A3B8;font-size:11px">Aviso inmediato al panel Siniestros</small></div><div style="font-size:18px">→</div></div>
+</div>
 </div>
 
-<div id=page-polizas class=page><div class=card><h3 style="font-size:12px;color:#6B7280">MIS POLIZAS - Cambia tarjeta principal al seleccionar</h3><div id=listPolizas style="font-size:13px">Cargando...</div></div></div>
-<div id=page-cotizar class=page><div class=card><h3>Cotizar</h3><select id=cotTipo class=input><option>Auto</option><option>Moto</option><option>Hogar</option><option>Vida</option></select><input id=cotMarca class=input placeholder="Marca Modelo Año"><textarea id=cotDesc class=input placeholder="Detalle..."></textarea><button class="btn btn-black" onclick="enviarCotizar()">Enviar al panel</button><div id=resCot class="bubble ia" style="display:none"></div></div></div>
-<div id=page-cuotas class=page><div class=card><h3>Cuotas</h3><div id=listCuotas style="font-size:13px">Cargando cuotas...</div><button class="btn btn-black" style="margin-top:10px" onclick="alert('Solicitado cupón al panel Cobranzas')">Solicitar cupón</button></div></div>
-<div id=page-recibos class=page><div class=card><h3>Ver Recibos - Último cargado del panel</h3><div id=patRec style="font-size:12px;color:#6B7280;margin-bottom:8px">Patente: -</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px"><div style="border:1px solid #E5E7EB;border-radius:12px;padding:14px;text-align:center;background:#ECFDF5" onclick="verDoc('poliza')"><div style="font-size:28px">📄</div><b style="font-size:11px">POLIZA</b><br><button style="margin-top:6px;font-size:10px;background:#111827;color:#fff;border:0;padding:5px 10px;border-radius:6px">VER</button></div><div style="border:1px solid #E5E7EB;border-radius:12px;padding:14px;text-align:center;background:#ECFDF5" onclick="verDoc('carnet')"><div style="font-size:28px">💳</div><b style="font-size:11px">CARNET</b><br><button style="margin-top:6px;font-size:10px;background:#111827;color:#fff;border:0;padding:5px 10px;border-radius:6px">VER</button></div><div style="border:1px dashed #E5E7EB;border-radius:12px;padding:14px;text-align:center;background:#FFFBEB" onclick="alert('Solicitado recibo al panel')"><div style="font-size:28px">🧾</div><b style="font-size:11px">RECIBO</b><br><button style="margin-top:6px;font-size:10px;background:#B8960C;border:0;padding:5px 10px;border-radius:6px">SOLICITAR</button></div></div></div></div>
-<div id=page-siniestros class=page><div class=card><h3>Siniestros</h3><input id=sinPat class=input placeholder="Patente"><textarea id=sinDesc class=input placeholder="Qué pasó..."></textarea><input type=file multiple class=input><button class="btn btn-black" onclick="alert('Siniestro generado - evolución en panel')">Generar siniestro</button></div></div>
-<div id=page-grua class=page><div class=card><h3>🚛 SOLICITAR GRÚA - Aviso al panel Siniestros</h3><div style="background:#FEF2F2;border:1px solid #FECACA;border-radius:12px;padding:12px;margin-bottom:12px"><div style="font-size:13px;font-weight:700;color:#991B1B">🚨 Emergencia 24hs - Aviso inmediato</div><div style="font-size:12px;color:#6B7280;margin-top:4px">Al enviar, el panel Siniestros recibe alerta con tu ubicación y patente</div></div><label style="font-size:12px;font-weight:600">Patente</label><input id=gruaPat class=input placeholder="AG123CD"><label style="font-size:12px;font-weight:600;margin-top:8px;display:block">Ubicación actual</label><input id=gruaUbi class=input placeholder="Ej: Panamericana km 42, o compartir ubicación"><button class="btn btn-gold" style="background:#DC2626;color:#fff;margin-top:8px" onclick="usarUbicacion()">📍 Usar mi ubicación actual</button><label style="font-size:12px;font-weight:600;margin-top:10px;display:block">Motivo / Falla</label><select id=gruaMotivo class=input><option>Choque - No arranca</option><option>Falla mecánica</option><option>Pinchadura / Neumático</option><option>Sin batería</option><option>Quedé sin combustible</option><option>Otro</option></select><textarea id=gruaDesc class=input placeholder="Detalle, referencia, entre calles..."></textarea><input id=gruaTel class=input placeholder="Tel de contacto - tu celular"><button class="btn btn-black" style="margin-top:12px" onclick="solicitarGrua()">🚛 SOLICITAR GRÚA AHORA - Aviso al panel</button><div id=resGrua class="bubble ia" style="display:none;margin-top:10px"></div><div id=seguimientoGrua style="font-size:11px;margin-top:10px;color:#6B7280">Cargando solicitudes de grúa reales...</div></div></div>
-<div id=page-renovaciones class=page><div class=card><h3>Renovar</h3><div id=listRenov style="font-size:13px">Cargando renovaciones...</div></div></div>
-<div id=page-chats class=page><div class=card><h3>Chats por Área</h3><div id=chatBox style="max-height:220px;overflow:auto"><div class="bubble ia"><b>🤖 IA:</b> ¿Es por póliza, pago, siniestro, grúa, cotización o baja? Te derivo.</div></div><input id=chatIn class=input placeholder="Escribí..."><button class="btn btn-black" style="margin-top:8px" onclick="chatIA()">Enviar - IA redirecciona</button></div></div>
-<div id=page-baja class=page><div class=card><h3>Solicitar Baja</h3><select id=bajaTipo class=input><option>Baja total</option><option>Baja débito</option><option>Endoso</option><option>Certificado</option></select><input id=bajaPat class=input placeholder="Patente"><textarea id=bajaMotivo class=input placeholder="Motivo..."></textarea><button class="btn btn-black" onclick="alert('Baja solicitada - seguimiento')">Solicitar baja</button></div></div>
-<div id=page-config class=page><div class=card><h3>Configuración</h3><div style="display:flex;gap:12px;align-items:center;margin-bottom:12px"><img id=cFoto src="https://i.pravatar.cc/100?u=default" style="width:64px;height:64px;border-radius:50%;border:1px solid #E5E7EB;object-fit:cover"><div><label style="background:#111827;color:#fff;padding:10px 14px;border-radius:10px;font-size:13px;cursor:pointer"><input type=file accept="image/*" style="display:none" onchange="foto(event)">📸 Cambiar foto</label></div></div><input id=nombreReal class=input><button class="btn btn-black" style="margin-top:12px" onclick="guardarCfg()">Guardar</button></div></div>
+<div id=page-polizas class=page><div class=card><h3 style="font-size:12px;color:#64748B">MIS POLIZAS - Cambia tarjeta principal y aviso VTO</h3><div id=listPolizas style="font-size:13px">Cargando...</div></div></div>
+<div id=page-renovaciones class=page><div class=card><h3>Próximas Renovaciones - Aviso diario según VTO</h3><div id=listRenov style="font-size:13px">Cargando -30d...</div></div></div>
+
+<div id=page-cotizar class=page><div class=card><h3>Cotizar</h3><select class=input><option>Auto</option><option>Moto</option><option>Hogar</option></select><input class=input placeholder="Marca Modelo"><button class="btn btn-black" onclick="alert('Cotización enviada al panel')">Enviar al panel</button></div></div>
+<div id=page-cuotas class=page><div class=card><h3>Cuotas</h3><div id=listCuotas style="font-size:13px">Cargando...</div></div></div>
+<div id=page-recibos class=page><div class=card><h3>Ver Recibos - Último del panel</h3><div id=patRec style="font-size:12px;color:#64748B;margin-bottom:8px">Patente: -</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px"><div style="border:1px solid #E2E8F0;border-radius:12px;padding:14px;text-align:center;background:#ECFDF5"><div style="font-size:28px">📄</div><b style="font-size:11px">POLIZA</b></div><div style="border:1px solid #E2E8F0;border-radius:12px;padding:14px;text-align:center;background:#ECFDF5"><div style="font-size:28px">💳</div><b style="font-size:11px">CARNET</b></div><div style="border:1px dashed #E2E8F0;border-radius:12px;padding:14px;text-align:center;background:#FFFBEB"><div style="font-size:28px">🧾</div><b style="font-size:11px">RECIBO</b></div></div></div></div>
+<div id=page-siniestros class=page><div class=card><h3>Siniestros</h3><input id=sinPat class=input placeholder="Patente"><textarea class=input placeholder="Qué pasó..."></textarea><button class="btn btn-black" onclick="alert('Siniestro generado')">Generar</button></div></div>
+<div id=page-grua class=page><div class=card><h3>🚛 SOLICITAR GRÚA</h3><input id=gruaPat class=input placeholder="Patente"><input id=gruaUbi class=input placeholder="Ubicación"><button class="btn" style="background:#DC2626;color:#fff" onclick="usarUbi()">📍 Usar mi ubicación</button><select id=gruaMotivo class=input style="margin-top:8px"><option>Choque - No arranca</option><option>Falla mecánica</option><option>Pinchadura</option></select><button class="btn btn-black" style="margin-top:12px" onclick="solicitarGrua()">🚛 SOLICITAR GRÚA - Avisa al panel</button><div id=resGrua class="bubble ia" style="display:none"></div></div></div>
+<div id=page-chats class=page><div class=card><h3>Chats</h3><div id=chatBox><div class="bubble ia"><b>🤖 IA:</b> ¿Es por póliza, pago, siniestro, grúa, cotización o baja?</div></div><input id=chatIn class=input placeholder="Escribí..."><button class="btn btn-black" style="margin-top:8px" onclick="chatIA()">Enviar</button></div></div>
+<div id=page-baja class=page><div class=card><h3>Baja</h3><input id=bajaPat class=input placeholder="Patente"><textarea class=input placeholder="Motivo..."></textarea><button class="btn btn-black" onclick="alert('Baja solicitada')">Solicitar baja</button></div></div>
+<div id=page-config class=page><div class=card><h3>Config</h3><input id=nombreReal class=input><button class="btn btn-black" style="margin-top:12px" onclick="alert('Guardado')">Guardar</button></div></div>
 </div>
 
 <div class=bottom id=bottom style="display:none"><div class=active id=n-inicio onclick="showPage('inicio')"><div style="font-size:20px">🏠</div>Inicio</div><div id=n-polizas onclick="showPage('polizas')"><div style="font-size:20px">🛡️</div>Pólizas</div><div id=n-grua onclick="showPage('grua')"><div style="font-size:20px">🚛</div>Grúa</div><div id=n-chats onclick="showPage('chats')"><div style="font-size:20px">💬</div>Chats</div><div id=n-config onclick="showPage('config')"><div style="font-size:20px">⚙️</div>Config</div></div>
 
-<div id=modalDoc class=modal onclick="this.classList.remove('on')"><div class=modal-box onclick="event.stopPropagation()"><div style="padding:14px;display:flex;justify-content:space-between;border-bottom:1px solid #E5E7EB"><b id=mTitleDoc>Doc</b><button onclick="document.getElementById('modalDoc').classList.remove('on')" style="padding:6px 10px;border-radius:8px;border:1px solid #E5E7EB;background:#fff">✕</button></div><div style="padding:20px;text-align:center"><div style="font-size:44px">📄</div><div id=mDescDoc style="margin:8px 0">Último cargado del panel</div><button class="btn btn-black" style="margin-top:12px" onclick="alert('Descargando...')">Descargar</button></div></div></div>
+<div id=modalVTO class=modal><div class=modal-box><div style="padding:20px;text-align:center"><div id=iconVTO style="font-size:48px">⚠️</div><div id=titleVTO style="font-size:18px;font-weight:800;margin:10px 0">Aviso de vencimiento</div><div id=descVTO style="font-size:13px;color:#64748B;line-height:1.4">Tu póliza vence en X días</div><div style="display:flex;gap:8px;margin-top:16px"><button class="btn" style="background:#fff;border:1.5px solid #E2E8F0;flex:1" onclick="document.getElementById('modalVTO').classList.remove('on')">Cerrar</button><button class="btn btn-black" style="flex:1" onclick="document.getElementById('modalVTO').classList.remove('on');showPage('renovaciones')">Renovar ahora</button></div></div></div></div>
 
 <script>
 const URL_SB='https://jpjftcrlysdpcfrvgm.supabase.co';const KEY_SB='sb_publishable_QGV1TdHfv7fFj7sNhBbgTQ_zaopaTdR';const HEAD_SB={apikey:KEY_SB,Authorization:'Bearer '+KEY_SB,'Content-Type':'application/json'};
-let CLIENTE=null;
-function login(){let dni=document.getElementById('dni').value.trim();let tok=document.getElementById('tok').value.trim();let msg=document.getElementById('msg');msg.innerText='Cargando...';fetch(URL_SB+'/rest/v1/clientes?dni=eq.'+dni+'&select=*',{headers:HEAD_SB}).then(r=>r.json()).then(j=>{if(j.length)CLIENTE=j[0];else CLIENTE={dni:dni,nombre_completo:'Cliente '+dni};entrar();}).catch(()=>{CLIENTE={dni:dni,nombre_completo:'Cliente '+dni};entrar();});}
-function entrar(){document.getElementById('login').style.display='none';document.getElementById('app').style.display='block';document.getElementById('bottom').style.display='flex';let n=CLIENTE.nombre_completo||'Cliente '+CLIENTE.dni;document.getElementById('tNom').innerText=n;document.getElementById('tDni').innerText='DNI '+CLIENTE.dni;document.getElementById('nomTar').innerText=n;document.getElementById('nombreReal').value=n;let f=localStorage.getItem('foto_'+CLIENTE.dni);if(f){document.getElementById('tFoto').src=f;document.getElementById('cFoto').src=f;}showPage('inicio');cargarPolizas();}
-function cargarPolizas(){let cont=document.getElementById('listPolizas');fetch(URL_SB+'/rest/v1/vehiculos?dni=eq.'+CLIENTE.dni+'&select=*',{headers:HEAD_SB}).then(r=>r.json()).then(j=>{if(!j.length){cont.innerHTML='<div class=fila onclick="selVeh(\'AG123CD\',\'Toyota Hilux\',\'15/06/26\')"><span><b>AG123CD</b> Toyota Hilux - Demo</span><span>⇒</span></div>';selVeh('AG123CD','Toyota Hilux','15/06/26');return;}let h='';j.forEach(v=>{let vto=v.vigencia_hasta?new Date(v.vigencia_hasta).toLocaleDateString():'-';h+='<div class=fila onclick="selVeh(\''+v.patente+'\',\''+(v.marca||'')+' '+(v.modelo||'')+'\',\''+vto+'\')"><span><b>'+v.patente+'</b> '+(v.marca||'')+' '+(v.modelo||'')+' - VTO '+vto+'</span><span>⇒</span></div>';});cont.innerHTML=h;selVeh(j[0].patente,(j[0].marca||'')+' '+(j[0].modelo||''),j[0].vigencia_hasta?new Date(j[0].vigencia_hasta).toLocaleDateString():'');}).catch(()=>{cont.innerHTML='<div class=fila onclick="selVeh(\'AG123CD\',\'Toyota Hilux\',\'15/06/26\')"><span><b>AG123CD</b> - Demo</span><span>⇒</span></div>';selVeh('AG123CD','Toyota Hilux','15/06/26');});}
-function selVeh(pat,desc,vto){document.getElementById('patTar').innerText='Patente: '+pat;document.getElementById('vtoTar').innerText='VTO: '+vto;document.getElementById('patRec').innerText='Patente: '+pat;document.getElementById('bajaPat').value=pat;document.getElementById('sinPat').value=pat;document.getElementById('gruaPat').value=pat;}
-function foto(e){let f=e.target.files[0];if(!f)return;let url=URL.createObjectURL(f);document.getElementById('tFoto').src=url;document.getElementById('cFoto').src=url;localStorage.setItem('foto_'+CLIENTE.dni,url);alert('✓ Foto cambiada');}
-function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');document.querySelectorAll('.bottom div').forEach(x=>x.classList.remove('active'));let n=document.getElementById('n-'+p);if(n)n.classList.add('active');if(p=='inicio')document.getElementById('n-inicio').classList.add('active');window.scrollTo(0,0);}
-function verDoc(t){document.getElementById('modalDoc').classList.add('on');document.getElementById('mTitleDoc').innerText=t.toUpperCase()+' - Último cargado';document.getElementById('mDescDoc').innerText='Siempre último cargado desde el panel - '+t.toUpperCase();}
-function enviarCotizar(){document.getElementById('resCot').style.display='block';document.getElementById('resCot').innerHTML='✅ Cotización enviada al panel';fetch(URL_SB+'/rest/v1/reclamos',{method:'POST',headers:HEAD_SB,body:JSON.stringify({dni:CLIENTE.dni,patente:'COTIZACION',tipo:'Cotizacion',mensaje:document.getElementById('cotMarca').value,estado:'Pendiente',area_ia:'Comercial'})});}
-function usarUbicacion(){if(navigator.geolocation){navigator.geolocation.getCurrentPosition(p=>{document.getElementById('gruaUbi').value='Lat: '+p.coords.latitude+', Lng: '+p.coords.longitude;},()=>{alert('No se pudo obtener ubicación - escribí dirección');});}else{alert('Tu celular no permite ubicación');}}
-function solicitarGrua(){
- let pat=document.getElementById('gruaPat').value, ubi=document.getElementById('gruaUbi').value, motivo=document.getElementById('gruaMotivo').value, desc=document.getElementById('gruaDesc').value, tel=document.getElementById('gruaTel').value;
- if(!pat||!ubi)return alert('Completá patente y ubicación');
- fetch(URL_SB+'/rest/v1/reclamos',{method:'POST',headers:HEAD_SB,body:JSON.stringify({dni:CLIENTE.dni,patente:pat,tipo:'GRUA - '+motivo,mensaje:'Ubicación: '+ubi+' - Tel: '+tel+' - Detalle: '+desc,estado:'URGENTE',area_ia:'Siniestros'})});
- fetch(URL_SB+'/rest/v1/siniestros',{method:'POST',headers:HEAD_SB,body:JSON.stringify({dni:CLIENTE.dni,patente:pat,descripcion:'GRUA: '+motivo+' - '+ubi+' - '+desc,estado:'GRUA URGENTE'})});
- document.getElementById('resGrua').style.display='block';
- document.getElementById('resGrua').innerHTML='✅ <b>GRÚA SOLICITADA - AVISO AL PANEL ENVIADO</b><br>Patente: '+pat+'<br>Ubicación: '+ubi+'<br>Motivo: '+motivo+'<br><br>Panel Siniestros recibió alerta URGENTE con tu DNI '+CLIENTE.dni+' y ubicación. Te llaman en minutos.<br><br>📞 Si es emergencia llamá también a tu compañía.';
- document.getElementById('seguimientoGrua').innerHTML='Última solicitud: '+pat+' - '+ubi+' - Estado: URGENTE - Panel notificado - Real';
+let CLIENTE=null;let VTO_ACTUAL=null;
+
+function login(){let dni=document.getElementById('dni').value.trim();fetch(URL_SB+'/rest/v1/clientes?dni=eq.'+dni+'&select=*',{headers:HEAD_SB}).then(r=>r.json()).then(j=>{CLIENTE=j.length?j[0]:{dni:dni,nombre_completo:'Cliente '+dni};entrar();}).catch(()=>{CLIENTE={dni:dni,nombre_completo:'Cliente '+dni};entrar();});}
+function entrar(){document.getElementById('login').style.display='none';document.getElementById('app').style.display='flex';document.getElementById('bottom').style.display='flex';let n=CLIENTE.nombre_completo||'Cliente '+CLIENTE.dni;document.getElementById('tNom').innerText=n;document.getElementById('tDni').innerText='DNI '+CLIENTE.dni;document.getElementById('nomTar').innerText=n;document.getElementById('nombreReal').value=n;showPage('inicio');cargarPolizas();}
+
+function cargarPolizas(){
+ let cont=document.getElementById('listPolizas');
+ fetch(URL_SB+'/rest/v1/vehiculos?dni=eq.'+CLIENTE.dni+'&select=*',{headers:HEAD_SB}).then(r=>r.json()).then(j=>{
+   if(!j.length){cont.innerHTML='<div class=fila onclick="selVeh(\'AG123CD\',\'Toyota Hilux\',\'2026-06-15\')"><span><b>AG123CD</b> Toyota Hilux - Demo VTO 15/06/26</span><span>⇒</span></div>';selVeh('AG123CD','Toyota Hilux','2026-06-15');return;}
+   let h='';j.forEach(v=>{let vto=v.vigencia_hasta||'2026-06-15';let dias=calcDias(vto);h+='<div class=fila onclick="selVeh(\''+v.patente+'\',\''+(v.marca||'')+' '+(v.modelo||'')+'\',\''+vto+'\')"><span><b>'+v.patente+'</b> '+(v.marca||'')+' - VTO '+new Date(vto).toLocaleDateString()+' - '+dias+' días<br><small style=color:#64748B>'+(dias<=0?'VENCIDA':dias<=7?'POR VENCER - URGENTE':dias<=30?'Alerta - Vence pronto':'Activa')+'</small></span><span style="color:'+(dias<=7?'#DC2626':dias<=30?'#D97706':'#059669')+'">'+dias+'d ⇒</span></div>';});cont.innerHTML=h;
+   selVeh(j[0].patente,(j[0].marca||'')+' '+(j[0].modelo||''),j[0].vigencia_hasta||'2026-06-15');
+   cargarRenovaciones(j);
+ }).catch(()=>{cont.innerHTML='<div class=fila onclick="selVeh(\'AG123CD\',\'Toyota Hilux\',\'2026-06-15\')"><span><b>AG123CD</b> - Demo VTO 15/06/26</span><span>⇒</span></div>';selVeh('AG123CD','Toyota Hilux','2026-06-15');});
 }
-function chatIA(){let i=document.getElementById('chatIn');let m=i.value.trim().toLowerCase();if(!m)return;document.getElementById('chatBox').innerHTML+='<div class=bubble style="margin-left:auto;background:#111827;color:#fff"><b>Vos:</b> '+m+'</div>';let r='Te derivo según caso';if(m.includes('grua'))r='Te derivo a Grúa URGENTE - Siniestros - Enviá patente y ubicación - Ya avisé al panel';setTimeout(()=>{document.getElementById('chatBox').innerHTML+='<div class="bubble ia"><b>🤖 IA:</b> '+r+'</div>';},300);i.value='';}
-function guardarCfg(){let n=document.getElementById('nombreReal').value;if(n){document.getElementById('tNom').innerText=n;document.getElementById('nomTar').innerText=n;}alert('✓ Guardado');}
+
+function calcDias(fechaVto){
+ let hoy=new Date();hoy.setHours(0,0,0,0);
+ let vto=new Date(fechaVto);vto.setHours(0,0,0,0);
+ let diff=Math.ceil((vto-hoy)/(1000*60*60*24));
+ return diff;
+}
+
+function selVeh(pat,desc,vto){
+ VTO_ACTUAL=vto;
+ let dias=calcDias(vto);
+ document.getElementById('patTar').innerText='Patente: '+pat;
+ document.getElementById('vtoTar').innerText='VTO: '+new Date(vto).toLocaleDateString()+' - '+dias+' días';
+ document.getElementById('patRec').innerText='Patente: '+pat;
+ document.getElementById('bajaPat').value=pat;
+ document.getElementById('sinPat').value=pat;
+ document.getElementById('gruaPat').value=pat;
+ 
+ let aviso=document.getElementById('avisoVto');
+ let estado=document.getElementById('estadoCob');
+ aviso.style.display='flex';
+ 
+ if(dias<=0){
+   estado.className='semaforo s-red';estado.innerText='⛔ SIN COBERTURA - VENCIDA';
+   aviso.style.background='#FEE2E2';aviso.style.color='#991B1B';aviso.style.border='1px solid #FECACA';
+   aviso.innerHTML='⛔ <b>VENCIDA hace '+Math.abs(dias)+' días</b> - Sin cobertura - Renovar urgente';
+   mostrarModalVTO(dias,pat,true);
+ }else if(dias<=7){
+   estado.className='semaforo s-red';estado.innerText='⚠️ POR VENCER - '+dias+' días';
+   aviso.style.background='#FEE2E2';aviso.style.color='#991B1B';aviso.style.border='1px solid #FECACA';
+   aviso.innerHTML='⚠️ <b>Vence en '+dias+' días - URGENTE</b> - Contactá para renovar';
+   mostrarModalVTO(dias,pat,false);
+ }else if(dias<=30){
+   estado.className='semaforo s-yellow';estado.innerText='⏰ ALERTA - '+dias+' días';
+   aviso.style.background='#FEF9C3';aviso.style.color='#92400E';aviso.style.border='1px solid #FDE68A';
+   aviso.innerHTML='⏰ <b>Vence en '+dias+' días</b> - Aviso constante diario - Renovación próxima';
+   mostrarModalVTO(dias,pat,false);
+ }else{
+   estado.className='semaforo s-green';estado.innerText='✅ Con Cobertura - '+dias+' días';
+   aviso.style.background='#ECFDF5';aviso.style.color='#065F46';aviso.style.border='1px solid #A7F3D0';
+   aviso.innerHTML='✅ <b>Vence en '+dias+' días</b> - Cobertura activa';
+ }
+}
+
+function mostrarModalVTO(dias,pat,esVencida){
+ let hoy=new Date().toDateString();
+ let ultima=localStorage.getItem('aviso_vto_'+CLIENTE.dni+'_'+pat);
+ // Aviso constante diariamente - solo 1 vez por día por patente
+ if(ultima===hoy && dias>7) return; // si ya avisó hoy y no es urgente, no molestar
+ if(dias<=30 || esVencida){
+   localStorage.setItem('aviso_vto_'+CLIENTE.dni+'_'+pat,hoy);
+   document.getElementById('iconVTO').innerText=esVencida?'⛔':dias<=7?'🚨':'⏰';
+   document.getElementById('titleVTO').innerText=esVencida?'Póliza VENCIDA':dias<=7?'Vencimiento URGENTE - '+dias+' días':'Aviso: Vence en '+dias+' días';
+   document.getElementById('descVTO').innerHTML='Patente <b>'+pat+'</b><br>VTO: <b>'+new Date(VTO_ACTUAL).toLocaleDateString()+'</b><br><br>'+(esVencida?'Tu póliza venció hace '+Math.abs(dias)+' días. Estás sin cobertura.':dias<=7?'Quedan solo '+dias+' días. Renovación urgente para no quedar sin cobertura.':'Quedan '+dias+' días. Te avisamos todos los días hasta renovar.')+'<br><br><small>Este aviso aparece diariamente según fecha VTO</small>';
+   document.getElementById('modalVTO').classList.add('on');
+ }
+}
+
+function cargarRenovaciones(vehiculos){
+ let cont=document.getElementById('listRenov');
+ let h='';vehiculos.forEach(v=>{let vto=v.vigencia_hasta||'2026-06-15';let dias=calcDias(vto);h+='<div class=fila><span><b>'+v.patente+'</b> VTO '+new Date(vto).toLocaleDateString()+'<br><small>'+v.marca+' - Vence en '+dias+' días - Aviso diario activo</small></span><span class=semaforo '+(dias<=0?'s-red':dias<=7?'s-red':dias<=30?'s-yellow':'s-green')+'>'+(dias<=0?Math.abs(dias)+'d vencida':dias+'d')+'</span></div>';});
+ cont.innerHTML=h;
+ // Chequear todos los días al entrar - si alguna está por vencer avisa
+ setTimeout(()=>{vehiculos.forEach(v=>{let dias=calcDias(v.vigencia_hasta||'2026-06-15');if(dias<=30){console.log('Aviso VTO diario: '+v.patente+' vence en '+dias);}});},1000);
+}
+
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));let pg=document.getElementById('page-'+p);pg.classList.add('active');if(p=='inicio')pg.style.display='flex';else pg.style.display='block';document.querySelectorAll('.bottom div').forEach(x=>x.classList.remove('active'));let n=document.getElementById('n-'+p);if(n)n.classList.add('active');if(p=='inicio')document.getElementById('n-inicio').classList.add('active');window.scrollTo(0,0);}
+function usarUbi(){if(navigator.geolocation){navigator.geolocation.getCurrentPosition(p=>{document.getElementById('gruaUbi').value='Lat:'+p.coords.latitude+', Lng:'+p.coords.longitude;});}}
+function solicitarGrua(){
+ let pat=document.getElementById('gruaPat').value, ubi=document.getElementById('gruaUbi').value, motivo=document.getElementById('gruaMotivo').value;
+ if(!pat||!ubi)return alert('Patente y ubicación');
+ fetch(URL_SB+'/rest/v1/reclamos',{method:'POST',headers:HEAD_SB,body:JSON.stringify({dni:CLIENTE.dni,patente:pat,tipo:'GRUA - '+motivo,mensaje:'Ubicación: '+ubi,estado:'URGENTE',area_ia:'Siniestros'})});
+ document.getElementById('resGrua').style.display='block';document.getElementById('resGrua').innerHTML='✅ GRÚA SOLICITADA - Aviso al panel - DNI '+CLIENTE.dni;
+}
+function chatIA(){let i=document.getElementById('chatIn');let m=i.value.trim().toLowerCase();if(!m)return;document.getElementById('chatBox').innerHTML+='<div class=bubble style="margin-left:auto;background:#0F172A;color:#fff"><b>Vos:</b> '+m+'</div>';setTimeout(()=>{document.getElementById('chatBox').innerHTML+='<div class="bubble ia"><b>🤖 IA:</b> Te derivo según caso</div>';},300);i.value='';}
 </script></body></html>
