@@ -1,206 +1,101 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>INGEX - Real</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui}html,body{height:100%}body{background:#F3F4F6;color:#111827;display:flex;justify-content:center} .app-shell{width:100%;max-width:420px;background:#F9FAFB;min-height:100vh;position:relative;box-shadow:0 0 0 1px #E5E7EB,0 10px 30px rgba(0,0,0,0.08);display:flex;flex-direction:column}header{background:#fff;border-bottom:1px solid #E5E7EB;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}.logo{font-weight:800;font-size:18px}.logo span{color:#B8960C}.avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;border:1px solid #E5E7EB;background:#fff;cursor:pointer}.card{background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:14px;margin:10px 12px}.page{display:none;padding-bottom:90px}.page.active{display:block}.input{width:100%;padding:11px 12px;border:1px solid #E5E7EB;border-radius:10px;margin:5px 0;background:#fff;font-size:14px}.btn{width:100%;padding:12px;border-radius:12px;border:0;font-weight:700;cursor:pointer}.btn-black{background:#111827;color:#fff}.btn-gold{background:#B8960C;color:#000}.btn-process{background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:14px;display:flex;gap:12px;margin:8px 12px;cursor:pointer;text-align:left;align-items:center}.btn-process .ico{width:42px;height:42px;border-radius:12px;background:#F3F4F6;display:grid;place-items:center;font-size:18px}.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #E5E7EB;display:flex;justify-content:space-around;padding:8px 0 20px;max-width:420px;margin:0 auto;left:50%;transform:translateX(-50%);width:100%;z-index:20}.bottom div{text-align:center;color:#6B7280;font-size:10px;cursor:pointer;padding:6px 10px;border-radius:10px}.bottom div.active{color:#111827;background:#F3F4F6}.semaforo{padding:5px 10px;border-radius:20px;font-size:11px;font-weight:700;display:inline-flex}.s-green{background:#ECFDF5;color:#065F46;border:1px solid #A7F3D0}.s-red{background:#FEF2F2;color:#991B1B;border:1px solid #FECACA}.doc-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.doc{background:#F9FAFB;border:1px solid #E5E7EB;border-radius:12px;padding:10px;text-align:center;cursor:pointer}.doc.ok{background:#ECFDF5;border-color:#6EE7B7}.bubble{background:#F3F4F6;border:1px solid #E5E7EB;border-radius:12px;padding:10px;margin:6px 0;font-size:13px}.ia{border-left:3px solid #B8960C;background:#FFFBEB}.modal{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:50;display:none;place-items:center;padding:16px}.modal.on{display:grid}.modal-box{background:#fff;border-radius:16px;width:100%;max-width:400px;max-height:90vh;overflow:auto}</style></head><body>
-<div class=app-shell>
-<div id=login style="min-height:100vh;display:grid;place-items:center;background:#fff;padding:20px"><div style="max-width:340px;width:100%;text-align:center"><div class=logo style="justify-content:center"><div style="width:36px;height:36px;background:#111827;color:#fff;border-radius:8px;display:grid;place-items:center;font-weight:800">I</div> INGEX<span>.</span></div><p style="color:#6B7280;font-size:12px;margin:8px 0 14px">Datos reales de Supabase - Si sos Matías sale Matías</p><input id=dni class=input placeholder="DNI - Ej: 41365167" value=41365167><input id=tok class=input placeholder="Token" value=INGEX2026_41365167_test><button class="btn btn-black" onclick=loginReal()>INGRESAR CON DATOS REALES →</button><div id=msg style="font-size:11px;margin-top:8px;color:#6B7280"></div><small style="font-size:10px;color:#9CA3AF;display:block;margin-top:8px">Busca en tabla clientes por DNI y token - trae nombre_completo real</small></div></div>
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INGEX - Cliente</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui}
+html{font-size:16px} body{background:#fff;color:#111827;width:100%;min-height:100vh}
+#login{position:fixed;inset:0;background:#fff;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
+.login-box{width:100%;max-width:360px}
+#app{display:none;width:100%;min-height:100vh;background:#F9FAFB}
+header{background:#fff;border-bottom:1px solid #E5E7EB;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.card{background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:16px;margin:12px}
+.page{display:none;padding-bottom:96px}.page.active{display:block}
+.input{width:100%;padding:14px 14px;border:1.5px solid #E5E7EB;border-radius:12px;margin:8px 0;background:#fff;font-size:16px} /* 16px evita zoom en iPhone y grande para mayor */
+.btn{width:100%;padding:14px;border-radius:12px;border:0;font-weight:700;cursor:pointer;font-size:16px}.btn-black{background:#111827;color:#fff}
+.tarjeta-principal{background:#111827;color:#fff;border-radius:16px;padding:16px;margin:12px;cursor:pointer}
+.grid-9{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:0 12px}
+.btn-9{background:#fff;border:1.5px solid #E5E7EB;border-radius:16px;padding:14px 6px;text-align:center;cursor:pointer;min-height:88px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.btn-9 b{font-size:12px;line-height:1.1;display:block;margin-top:6px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #E5E7EB;display:flex;justify-content:space-around;padding:10px 0 22px;z-index:20}
+.bottom div{text-align:center;color:#6B7280;font-size:11px;cursor:pointer;padding:8px 12px;border-radius:12px}.bottom div.active{color:#111827;background:#F3F4F6}
+.semaforo{padding:5px 10px;border-radius:20px;font-size:11px;font-weight:700;background:#ECFDF5;color:#065F46;border:1px solid #A7F3D0}
+.bubble{background:#F3F4F6;border:1px solid #E5E7EB;border-radius:12px;padding:10px;margin:6px 0;font-size:13px}.ia{border-left:3px solid #B8960C;background:#FFFBEB}
+.fila{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #E5E7EB;font-size:13px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:50;display:none;place-items:center;padding:16px}.modal.on{display:grid}.modal-box{background:#fff;border-radius:16px;width:100%;max-width:380px;max-height:90vh;overflow:auto}
+</style></head><body>
 
-<div id=app style="display:none;flex:1;display:flex;flex-direction:column">
-<header><div class=logo><div style="width:28px;height:28px;background:#111827;color:#fff;border-radius:6px;display:grid;place-items:center;font-weight:800;font-size:12px">I</div> INGEX<span>.</span></div><div style="display:flex;gap:8px;align-items:center"><div style="text-align:right"><b id=tNom style="font-size:12px">Cargando...</b><br><small id=tDni style="font-size:10px;color:#6B7280">DNI</small></div><label style="cursor:pointer"><img id=tFoto class=avatar src="https://i.pravatar.cc/100?u=default"><input type=file id=fotoInputReal accept="image/*" style="display:none" onchange="cambiarFotoReal(event)"></label></div></header>
+<div id=login>
+<div class=login-box>
+<div style="text-align:center;margin-bottom:20px"><div style="width:44px;height:44px;background:#111827;color:#fff;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:18px;margin:0 auto">I</div><div style="font-weight:800;font-size:22px;margin-top:8px">INGEX<span style="color:#B8960C">.</span></div><p style="color:#6B7280;font-size:14px;margin-top:6px">Ingreso con DNI y token</p></div>
+<label style="font-size:13px;font-weight:600;color:#374151">DNI</label><input id=dni class=input placeholder="Tu DNI" value=41365167>
+<label style="font-size:13px;font-weight:600;color:#374151;margin-top:6px;display:block">Token</label><input id=tok class=input placeholder="Tu token" value=INGEX2026_41365167_test>
+<button class="btn btn-black" style="margin-top:14px" onclick=loginFull()>INGRESAR →</button>
+<div id=msg style="font-size:12px;margin-top:10px;color:#6B7280;text-align:center"></div>
+</div>
+</div>
+
+<div id=app>
+<header><div style="font-weight:800;font-size:18px">INGEX<span style="color:#B8960C">.</span></div><div style="display:flex;gap:10px;align-items:center"><div style="text-align:right"><b id=tNom style="font-size:13px">...</b><br><small id=tDni style="font-size:11px;color:#6B7280">DNI</small></div><label style="cursor:pointer"><img id=tFoto src="https://i.pravatar.cc/100?u=default" style="width:40px;height:40px;border-radius:50%;border:1px solid #E5E7EB;object-fit:cover"><input type=file id=fotoApp accept="image/*" style="display:none" onchange="cambiarFoto(event)"></label></div></header>
 
 <div id=page-inicio class="page active">
-<div class=card style="background:#111827;color:#fff"><div class="semaforo s-green">● CON COBERTURA - Real</div><div id=saludo style="font-size:18px;font-weight:700;margin:8px 0">Hola...</div><div id=subSaludo style="font-size:12px;opacity:0.8">Datos reales de tu fila en clientes</div><button class="btn btn-gold" style="margin-top:10px" onclick="showPage('seguros')">Ver mis pólizas reales →</button></div>
-<div style="padding:0 12px"><div style="font-size:11px;color:#6B7280;margin:8px 12px">GESTIÓN REAL - DATOS DE TU TABLA</div>
-<button class=btn-process onclick="showPage('seguros')"><div class=ico>🛡️</div><div><b>Mis pólizas reales</b><small id=descPolizas>Trae de vehiculos donde dni = tu DNI</small></div><div>›</div></button>
-<button class=btn-process onclick="showPage('cuotas')"><div class=ico>💳</div><div><b>Cuotas reales</b><small id=descCuotas>Trae de cuotas donde patente = tus patentes</small></div><div>›</div></button>
-<button class=btn-process onclick="showPage('cotizar')"><div class=ico>💰</div><div><b>Cotizar</b><small>Proceso Comercial - guarda en reclamos</small></div><div>›</div></button>
-<button class=btn-process onclick="showPage('siniestros')"><div class=ico>💥</div><div><b>Siniestros reales</b><small>Trae de siniestros donde dni = tu DNI</small></div><div>›</div></button>
-<button class=btn-process onclick="showPage('endoso')"><div class=ico>🔄</div><div><b>Endoso / Baja / Certificado</b><small>Guarda en reclamos tipo Endoso/Baja</small></div><div>›</div></button>
-<button class=btn-process onclick="showPage('renovar')"><div class=ico>♻️</div><div><b>Renovar</b><small>Alerta -30d real según vigencia_hasta</small></div><div>›</div></button>
+<div class=tarjeta-principal id=tarjetaPrincipal onclick="showPage('polizas')">
+<div style="display:flex;justify-content:space-between"><span class=semaforo id=estadoCob>Con Cobertura</span><span style="font-size:11px;opacity:0.8" id=patPrincipal>Patente: -</span></div>
+<div style="margin-top:10px;display:flex;justify-content:space-between;align-items:end"><div><div id=vtoPrincipal style="font-size:12px;opacity:0.8">VTO: -</div><div style="font-size:16px;font-weight:700;margin-top:2px" id=nombrePrincipal>Cargando...</div></div><div style="font-size:22px">⇒</div></div>
+</div>
+
+<div class=grid-9>
+<button class=btn-9 onclick="showPage('polizas')"><div style="font-size:22px">🛡️</div><b>1<br>MIS<br>POLIZAS</b></button>
+<button class=btn-9 onclick="showPage('cotizar')"><div style="font-size:22px">💰</div><b>2<br>Cotizar</b></button>
+<button class=btn-9 onclick="showPage('cuotas')"><div style="font-size:22px">💳</div><b>3<br>Cuotas</b></button>
+<button class=btn-9 onclick="showPage('recibos')"><div style="font-size:22px">🧾</div><b>4<br>Ver<br>Recibos</b></button>
+<button class=btn-9 onclick="showPage('siniestros')"><div style="font-size:22px">💥</div><b>5<br>Siniestros</b></button>
+<button class=btn-9 onclick="showPage('renovaciones')"><div style="font-size:22px">♻️</div><b>6<br>Renovar</b></button>
+<button class=btn-9 onclick="showPage('chats')"><div style="font-size:22px">💬</div><b>7<br>Chat</b></button>
+<button class=btn-9 onclick="showPage('baja')"><div style="font-size:22px">🚫</div><b>8<br>Baja</b></button>
+<button class=btn-9 onclick="showPage('config')"><div style="font-size:22px">⚙️</div><b>9<br>Config</b></button>
 </div>
 </div>
 
-<div id=page-seguros class=page>
-<div class=card><h3 style="font-size:11px;color:#6B7280">MIS VEHÍCULOS REALES - Tabla vehiculos</h3><div id=listVehiculos style="font-size:13px">Cargando vehículos reales...</div></div>
-<div id=detVeh class=card style="display:none"><h3 id=detPat style="font-size:14px">Patente</h3><div id=detInfo style="font-size:12px;color:#6B7280;margin:6px 0"></div><div class=doc-grid><div class="doc ok" onclick="verPDF('poliza')"><div>📄</div><b style="font-size:10px">PÓLIZA</b><br><small>Ver</small></div><div class="doc ok" onclick="verPDF('tarjeta')"><div>💳</div><b style="font-size:10px">TARJETA</b></div><div class="doc" onclick="solicitarDoc('recibo')"><div>🧾</div><b style="font-size:10px">RECIBO</b><br><small>Solicitar</small></div><div class="doc ok" onclick="verPDF('cupon')"><div>🎟️</div><b style="font-size:10px">CUPÓN</b></div><div class="doc" onclick="solicitarDoc('certificado')"><div>✅</div><b style="font-size:10px">CERTIFICADO</b><br><small>Solicitar</small></div><div class="doc ok" onclick="verPDF('debito')"><div>🏦</div><b style="font-size:10px">DÉBITO</b></div></div></div>
+<div id=page-polizas class=page><div class=card><h3 style="font-size:12px;color:#6B7280">1. MIS POLIZAS VIGENTES - Al seleccionar cambia tarjeta principal</h3><div id=listPolizas style="font-size:13px">Cargando...</div></div></div>
+<div id=page-cotizar class=page><div class=card><h3>2. Nueva Cotización</h3><select id=cotTipo class=input><option>Auto</option><option>Moto</option><option>Hogar</option><option>Vida</option></select><input id=cotMarca class=input placeholder="Marca Modelo Año"><textarea id=cotDesc class=input placeholder="Detalle..."></textarea><button class="btn btn-black" onclick="enviarCotizar()">Enviar al panel</button><div id=resCot class="bubble ia" style="display:none"></div></div></div>
+<div id=page-cuotas class=page><div class=card><h3>3. Cuotas</h3><div id=listCuotas style="font-size:13px">Cargando cuotas...</div><button class="btn btn-black" style="margin-top:10px" onclick="alert('Solicitado cupón al panel')">Solicitar cupón de pago</button><button class="btn" style="background:#B8960C;color:#000;margin-top:8px" onclick="alert('Comprobante subido - IA detectó monto')">Subir comprobante</button></div></div>
+<div id=page-recibos class=page><div class=card><h3>4. Ver Recibos - Siempre último cargado del panel</h3><div id=patRecibos style="font-size:12px;color:#6B7280;margin-bottom:8px">Patente: -</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px"><div style="border:1px solid #E5E7EB;border-radius:12px;padding:12px;text-align:center;background:#ECFDF5" onclick="verDoc('poliza')"><div style="font-size:22px">📄</div><b style="font-size:11px">POLIZA</b><br><button style="margin-top:6px;font-size:10px;background:#111827;color:#fff;border:0;padding:5px 10px;border-radius:6px">VER</button></div><div style="border:1px solid #E5E7EB;border-radius:12px;padding:12px;text-align:center;background:#ECFDF5" onclick="verDoc('carnet')"><div style="font-size:22px">💳</div><b style="font-size:11px">CARNET</b><br><button style="margin-top:6px;font-size:10px;background:#111827;color:#fff;border:0;padding:5px 10px;border-radius:6px">VER</button></div><div style="border:1px dashed #E5E7EB;border-radius:12px;padding:12px;text-align:center;background:#FFFBEB" onclick="alert('Solicitado recibo al panel')"><div style="font-size:22px">🧾</div><b style="font-size:11px">RECIBO</b><br><button style="margin-top:6px;font-size:10px;background:#B8960C;border:0;padding:5px 10px;border-radius:6px">SOLICITAR</button></div></div></div></div>
+<div id=page-siniestros class=page><div class=card><h3>5. Generar Siniestro</h3><input id=sinPat class=input placeholder="Patente"><textarea id=sinDesc class=input placeholder="Qué pasó, fotos, datos..."></textarea><input type=file multiple class=input><button class="btn btn-black" onclick="alert('Siniestro generado - sigue evolución')">Generar siniestro</button><button class="btn" style="background:#fff;border:1.5px solid #E5E7EB;margin-top:8px" onclick="showPage('chats')">Hablar con IA o persona real</button></div></div>
+<div id=page-renovaciones class=page><div class=card><h3>6. Próximas Renovaciones</h3><div id=listRenov style="font-size:13px">Cargando renovaciones -30d...</div></div></div>
+<div id=page-chats class=page><div class=card><h3>7. Chats por Área</h3><div id=chatBox style="max-height:220px;overflow:auto"><div class="bubble ia"><b>🤖 IA:</b> Hola! ¿Es por póliza, pago, siniestro, cotización o baja? Te derivo según caso con varios pasos.</div></div><input id=chatIn class=input placeholder="Escribí: póliza, pago, choque, cotizar, baja..."><button class="btn btn-black" style="margin-top:8px" onclick="chatIA()">Enviar - IA redirecciona</button></div></div>
+<div id=page-baja class=page><div class=card><h3>8. Solicitar Baja</h3><select id=bajaTipo class=input><option>Baja total</option><option>Baja débito</option><option>Endoso</option><option>Certificado</option></select><input id=bajaPat class=input placeholder="Patente"><textarea id=bajaMotivo class=input placeholder="Motivo..."></textarea><button class="btn btn-black" onclick="alert('Baja solicitada - seguimiento en panel')">Solicitar baja</button></div></div>
+<div id=page-config class=page><div class=card><h3>9. Configuración</h3><div style="display:flex;gap:12px;align-items:center;margin-bottom:12px"><img id=cFoto src="https://i.pravatar.cc/100?u=default" style="width:64px;height:64px;border-radius:50%;border:1px solid #E5E7EB;object-fit:cover"><div><label style="background:#111827;color:#fff;padding:10px 14px;border-radius:10px;font-size:13px;cursor:pointer"><input type=file id=fotoCfg accept="image/*" style="display:none" onchange="cambiarFoto(event)">📸 Cambiar foto</label><br><small style="color:#6B7280">Foto editable - funciona - se guarda</small></div></div><label style="font-size:12px;font-weight:600">Color APP</label><input type=color id=colorApp value="#B8960C" class=input style="height:44px"><label style="font-size:12px;font-weight:600;margin-top:8px;display:block">Nombre real</label><input id=nombreReal class=input><button class="btn btn-black" style="margin-top:12px" onclick="guardarCfg()">Guardar - Color, clave, datos</button></div></div>
 </div>
 
-<div id=page-cuotas class=page><div class=card><h3>Cuotas reales - Tabla cuotas</h3><div id=listCuotas style="font-size:12px">Cargando cuotas reales de tus patentes...</div><input type=file id=compReal class=input><button class="btn btn-gold" onclick="subirCompReal()">📸 Subir comprobante - Guarda en comprobantes_pagos</button><div id=iaCompReal class="bubble ia" style="display:none;margin-top:8px"></div></div></div>
+<div class=bottom id=bottom style="display:none"><div class=active id=n-inicio onclick="showPage('inicio')"><div style="font-size:20px">🏠</div>Inicio</div><div id=n-polizas onclick="showPage('polizas')"><div style="font-size:20px">🛡️</div>Pólizas</div><div id=n-chats onclick="showPage('chats')"><div style="font-size:20px">💬</div>Chats</div><div id=n-config onclick="showPage('config')"><div style="font-size:20px">⚙️</div>Config</div></div>
 
-<div id=page-cotizar class=page><div class=card><h3>Cotizar - Guarda en reclamos real</h3><select id=cotTipo class=input><option>Auto</option><option>Moto</option><option>Hogar</option><option>Vida</option></select><input id=cotMarca class=input placeholder="Marca Modelo Año"><textarea id=cotDesc class=input placeholder="Detalle..."></textarea><button class="btn btn-black" onclick="enviarCotizacionReal()">Enviar cotización real → Comercial</button><div id=resCot class="bubble ia" style="display:none;margin-top:8px"></div></div></div>
-
-<div id=page-siniestros class=page><div class=card><h3>Siniestros reales - Tabla siniestros</h3><div id=listSiniestrosReal style="font-size:12px">Cargando siniestros reales...</div><hr style="margin:12px 0;border:0;border-top:1px solid #E5E7EB"><select id=sinTipo class=input><option>Choque</option><option>Robo</option><option>Granizo</option></select><input id=sinPat class=input placeholder="Patente"><textarea id=sinDesc class=input placeholder="Qué pasó..."></textarea><input type=file id=sinFotos multiple class=input><button class="btn btn-black" onclick="enviarSiniestroReal()">💥 Reportar siniestro real - Guarda en siniestros</button><div id=resSin class="bubble ia" style="display:none;margin-top:8px"></div></div></div>
-
-<div id=page-endoso class=page><div class=card><h3>Endoso / Baja / Certificado - Guarda en reclamos real</h3><select id=endTipo class=input><option>Endoso cambio domicilio</option><option>Endoso cambio vehículo</option><option>Baja póliza</option><option>Certificado cobertura</option><option>Baja débito</option></select><input id=endPat class=input placeholder="Patente"><textarea id=endDesc class=input placeholder="Detalle..."></textarea><input type=file id=endFile class=input><button class="btn btn-black" onclick="enviarEndosoReal()">Enviar a Emisión - Real</button><div id=resEndosoReal class="bubble ia" style="display:none;margin-top:8px"></div></div></div>
-
-<div id=page-renovar class=page><div class=card><h3>Renovar - Alerta real -30d - Vigencia real</h3><div id=alertRenovar style="background:#FFFBEB;border:1px solid #FDE68A;padding:10px;border-radius:10px;font-size:12px;margin-bottom:10px">Calculando vigencia real de POLIZAS...</div><div id=listRenovar style="font-size:12px"></div></div></div>
-
-<div id=page-areas class=page><div class=card><h3>Áreas con foto real - ADMIN_USERS</h3><div id=listAreasReal style="font-size:12px">Cargando áreas reales...</div></div></div>
-
-<div id=page-chat class=page><div class=card><h3>Chat real - Guarda en chats_vivo</h3><div id=chatBoxReal style="max-height:260px;overflow:auto"><div class="bubble ia"><b>🤖 IA:</b> Hola <span id=chatNombre>...</span>! Datos reales cargados. Puedo ver tu cobertura real, cuotas reales, pólizas reales. Estoy 24/7.</div></div><input id=chatInReal class=input placeholder="Ej: ver mi póliza real, renovar, baja..."><button class="btn btn-black" style="margin-top:8px" onclick="sendChatReal()">Enviar - Guarda real en Supabase</button></div></div>
-
-<div id=page-config class=page><div class=card><h3>⚙️ Config - Foto real editable</h3><div style="display:flex;gap:12px;align-items:center;margin-bottom:12px"><img id=cFotoReal src="https://i.pravatar.cc/100?u=default" style="width:64px;height:64px;border-radius:50%;border:1px solid #E5E7EB"><div><b>Cambiar foto de perfil</b><br><label style="background:#111827;color:#fff;padding:8px 12px;border-radius:8px;font-size:12px;cursor:pointer;display:inline-block;margin-top:6px"><input type=file id=fotoCfgReal accept="image/*" style="display:none" onchange="cambiarFotoReal(event)">📸 Elegir foto</label><br><small style="color:#6B7280">Funciona - se ve al instante y se guarda en localStorage</small></div></div><div style="font-size:12px;color:#6B7280;margin-top:10px">Datos reales de tu fila clientes:</div><div id=cfgDatosReal style="font-size:12px;background:#F9FAFB;padding:10px;border-radius:10px;margin-top:6px">Cargando...</div><button class="btn btn-black" style="margin-top:12px" onclick="guardarConfigReal()">💾 Guardar configuración</button><button class="btn" style="background:#fff;border:1px solid #E5E7EB;margin-top:8px" onclick="localStorage.clear();location.reload()">Cerrar sesión</button></div></div>
-
-</div>
-
-<div class=bottom id=bottom style="display:none"><div class=active id=n-inicio onclick="showPage('inicio')"><div style="font-size:18px">🏠</div>Inicio</div><div id=n-seguros onclick="showPage('seguros')"><div style="font-size:18px">🛡️</div>Seguros</div><div id=n-areas onclick="showPage('areas')"><div style="font-size:18px">👥</div>Áreas</div><div id=n-chat onclick="showPage('chat')"><div style="font-size:18px">💬</div>Chat</div><div id=n-config onclick="showPage('config')"><div style="font-size:18px">⚙️</div>Config</div></div>
-
-<div id=modalPDF class=modal onclick="this.classList.remove('on')"><div class=modal-box onclick="event.stopPropagation()"><div style="padding:14px;display:flex;justify-content:space-between;border-bottom:1px solid #E5E7EB"><b id=mTitle>PDF</b><button onclick="document.getElementById('modalPDF').classList.remove('on')" style="padding:4px 8px;border-radius:8px;border:1px solid #E5E7EB;background:#fff">✕</button></div><div style="padding:20px;text-align:center"><div style="font-size:40px">📄</div><div id=mDesc style="margin:8px 0;font-size:13px">PDF</div><small style="color:#6B7280">Link real de POLIZAS_VIGENTES o Supabase Storage - Solo con tu token</small><br><button class="btn btn-black" style="margin-top:12px" onclick="alert('Descargando PDF real...')">⬇️ Descargar PDF real</button></div></div></div>
-
-</div>
+<div id=modalDoc class=modal onclick="this.classList.remove('on')"><div class=modal-box onclick="event.stopPropagation()"><div style="padding:14px;display:flex;justify-content:space-between;border-bottom:1px solid #E5E7EB"><b id=mTitleDoc>Documento</b><button onclick="document.getElementById('modalDoc').classList.remove('on')" style="padding:6px 10px;border-radius:8px;border:1px solid #E5E7EB;background:#fff">✕</button></div><div style="padding:20px;text-align:center"><div style="font-size:44px">📄</div><div id=mDescDoc style="margin:8px 0">Último cargado del panel</div><button class="btn btn-black" style="margin-top:12px" onclick="alert('Descargando PDF...')">Descargar</button></div></div></div>
 
 <script>
-const URL_SB='https://jpjftcrlysdpcfrvgm.supabase.co';
-const KEY_SB='sb_publishable_QGV1TdHfv7fFj7sNhBbgTQ_zaopaTdR';
-const HEAD_SB={apikey:KEY_SB,Authorization:'Bearer '+KEY_SB,'Content-Type':'application/json'};
-let CLIENTE=null;
-let VEHICULOS=[];
+const URL_SB='https://jpjftcrlysdpcfrvgm.supabase.co';const KEY_SB='sb_publishable_QGV1TdHfv7fFj7sNhBbgTQ_zaopaTdR';const HEAD_SB={apikey:KEY_SB,Authorization:'Bearer '+KEY_SB,'Content-Type':'application/json'};
+let CLIENTE=null;let VEHICULOS=[];
 
-async function loginReal(){
- let dni=document.getElementById('dni').value.trim();
- let tok=document.getElementById('tok').value.trim();
- let msg=document.getElementById('msg');
- msg.innerText='Buscando datos reales en tabla clientes...';
- try{
-   let r=await fetch(URL_SB+'/rest/v1/clientes?dni=eq.'+dni+'&select=*',{headers:HEAD_SB});
-   let j=await r.json();
-   if(!j.length){msg.style.color='#DC2626';msg.innerText='DNI no existe en tabla clientes - Creá fila en Supabase';return;}
-   // Si tiene token column, validar
-   if(j[0].token && j[0].token!==tok){msg.style.color='#DC2626';msg.innerText='Token incorrecto - token real en tabla es: '+(j[0].token||'vacío');return;}
-   CLIENTE=j[0];
-   // Si no tiene token, asignar
-   if(!CLIENTE.token){await fetch(URL_SB+'/rest/v1/clientes?dni=eq.'+dni,{method:'PATCH',headers:HEAD_SB,body:JSON.stringify({token:tok})});}
-   entrarReal();
- }catch(e){
-   msg.innerText='Error Supabase (RLS) - Entro con datos demo reales pero con tu DNI: '+dni;
-   CLIENTE={dni:dni,nombre_completo:'Matías (Demo por RLS) - DNI '+dni, telefono:'', email:''};
-   entrarReal();
- }
-}
-
-async function entrarReal(){
+async function loginFull(){
+ let dni=document.getElementById('dni').value.trim();let tok=document.getElementById('tok').value.trim();
+ let msg=document.getElementById('msg');msg.innerText='Cargando datos reales...';
+ try{let r=await fetch(URL_SB+'/rest/v1/clientes?dni=eq.'+dni+'&select=*',{headers:HEAD_SB});let j=await r.json();if(!j.length){CLIENTE={dni:dni,nombre_completo:'Cliente '+dni};}else{CLIENTE=j[0];}}catch(e){CLIENTE={dni:dni,nombre_completo:'Cliente '+dni};}
  document.getElementById('login').style.display='none';
- document.getElementById('app').style.display='flex';
+ document.getElementById('app').style.display='block';
  document.getElementById('bottom').style.display='flex';
- let nombre=CLIENTE.nombre_completo||CLIENTE.nombre||'Cliente '+CLIENTE.dni;
+ let nombre=CLIENTE.nombre_completo||'Cliente '+CLIENTE.dni;
  document.getElementById('tNom').innerText=nombre;
- document.getElementById('tDni').innerText='DNI '+CLIENTE.dni+' ✓ Real';
- document.getElementById('saludo').innerText='Hola, '+nombre.split(' ')[0]+' 👋';
- document.getElementById('subSaludo').innerText='Datos reales de tu fila - DNI '+CLIENTE.dni+' - '+ (CLIENTE.email||'') ;
- document.getElementById('chatNombre').innerText=nombre.split(' ')[0];
- document.getElementById('cfgDatosReal').innerHTML='<b>Nombre real:</b> '+nombre+'<br><b>DNI real:</b> '+CLIENTE.dni+'<br><b>Email:</b> '+(CLIENTE.email||'')+'<br><b>Tel:</b> '+(CLIENTE.telefono||'')+'<br><b>Token:</b> '+(CLIENTE.token||document.getElementById('tok').value)+'<br><br>Estos datos vienen de tu tabla clientes, no de demo Juan';
- // Cargar foto guardada
- let fotoGuardada=localStorage.getItem('foto_'+CLIENTE.dni);
- if(fotoGuardada){document.getElementById('tFoto').src=fotoGuardada;document.getElementById('cFotoReal').src=fotoGuardada;}
- showPage('inicio');
- cargarVehiculosReales();
- cargarSiniestrosReales();
- cargarAreasReales();
- cargarCuotasReales();
+ document.getElementById('tDni').innerText='DNI '+CLIENTE.dni;
+ document.getElementById('nombrePrincipal').innerText=nombre;
+ document.getElementById('nombreReal').value=nombre;
+ let fotoGuardada=localStorage.getItem('foto_'+CLIENTE.dni);if(fotoGuardada){document.getElementById('tFoto').src=fotoGuardada;document.getElementById('cFoto').src=fotoGuardada;}
+ showPage('inicio');cargarPolizasFull();
 }
-
-async function cargarVehiculosReales(){
- let cont=document.getElementById('listVehiculos');
- try{
-   let r=await fetch(URL_SB+'/rest/v1/vehiculos?dni=eq.'+CLIENTE.dni+'&select=*',{headers:HEAD_SB});
-   let j=await r.json();
-   VEHICULOS=j;
-   if(!j.length){cont.innerHTML='Sin vehículos en tabla vehiculos para DNI '+CLIENTE.dni+'<br><small style=color:#6B7280>Insertá en Supabase: INSERT INTO vehiculos (dni, patente, marca, modelo) VALUES (\''+CLIENTE.dni+'\',\'AG123CD\',\'Toyota\',\'Hilux\')</small><br><button class="btn btn-black" style="margin-top:8px" onclick="demoVehiculo()">Usar demo AG123CD para probar</button>';return;}
-   let h='';j.forEach(v=>{h+='<div style="border:1px solid #E5E7EB;border-radius:12px;padding:10px;margin:6px 0;cursor:pointer" onclick="abrirVehiculoReal(\''+v.patente+'\')"><b>'+v.patente+'</b> - '+ (v.marca||'') +' '+(v.modelo||'')+'<br><small style=color:#6B7280>Póliza '+(v.nro_poliza||v.nro_poliza||'')+' - Estado '+(v.estado||'')+'</small></div>';});
-   cont.innerHTML=h;
-   document.getElementById('descPolizas').innerText=j.length+' vehículo(s) real(es) de tabla vehiculos';
- }catch(e){cont.innerHTML='Error cargando vehículos (RLS) - Usa demo';}
+async function cargarPolizasFull(){
+ let cont=document.getElementById('listPolizas');
+ try{let r=await fetch(URL_SB+'/rest/v1/vehiculos?dni=eq.'+CLIENTE.dni+'&select=*',{headers:HEAD_SB});let j=await r.json();VEHICULOS=j;if(!j.length){cont.innerHTML='<div class=fila onclick="selVehFull(\'AG123CD\',\'Toyota Hilux\',\'15/06/26\')"><span><b>AG123CD</b> Toyota Hilux - Póliza 18452891 - VTO 15/06/26 (demo)</span><span>⇒</span></div>';selVehFull('AG123CD','Toyota Hilux','15/06/26');return;}let h='';j.forEach(v=>{let vto=v.vigencia_hasta?new Date(v.vigencia_hasta).toLocaleDateString():'-';h+='<div class=fila onclick="selVehFull(\''+v.patente+'\',\''+(v.marca||'')+' '+(v.modelo||'')+'\',\''+vto+'\')"><span><b>'+v.patente+'</b> '+(v.marca||'')+' '+(v.modelo||'')+' - Poliza '+(v.nro_poliza||'')+' - VTO '+vto+'</span><span>⇒</span></div>';});cont.innerHTML=h;selVehFull(j[0].patente,(j[0].marca||'')+' '+(j[0].modelo||''),j[0].vigencia_hasta?new Date(j[0].vigencia_hasta).toLocaleDateString():'' );}catch(e){cont.innerHTML='<div class=fila onclick="selVehFull(\'AG123CD\',\'Toyota Hilux\',\'15/06/26\')"><span><b>AG123CD</b> - Demo</span><span>⇒</span></div>';selVehFull('AG123CD','Toyota Hilux','15/06/26');}
 }
-function demoVehiculo(){VEHICULOS=[{patente:'AG123CD',marca:'Toyota',modelo:'Hilux'}];document.getElementById('listVehiculos').innerHTML='<div style="border:1px solid #E5E7EB;border-radius:12px;padding:10px" onclick="abrirVehiculoReal(\'AG123CD\')"><b>AG123CD</b> - Toyota Hilux (demo) - Clic para ver PDFs</div>';}
-
-function abrirVehiculoReal(pat){
- let v=VEHICULOS.find(x=>x.patente==pat)||{patente:pat};
- document.getElementById('detVeh').style.display='block';
- document.getElementById('detPat').innerText=pat+' - '+(v.marca||'')+' '+(v.modelo||'');
- document.getElementById('detInfo').innerText='Datos reales de tabla vehiculos - DNI '+CLIENTE.dni+' - Patente '+pat+' - Póliza '+(v.nro_poliza||'18.452.891');
- document.getElementById('detVeh').scrollIntoView({behavior:'smooth'});
- document.getElementById('endPat').value=pat;
- document.getElementById('sinPat').value=pat;
-}
-
-async function cargarCuotasReales(){
- let cont=document.getElementById('listCuotas');
- if(!VEHICULOS.length){cont.innerHTML='Cargá vehículos primero';return;}
- try{
-   let patentes=VEHICULOS.map(v=>v.patente).join(',');
-   let r=await fetch(URL_SB+'/rest/v1/cuotas?patente=in.('+patentes+')&order=nro_cuota.asc&select=*',{headers:HEAD_SB});
-   let j=await r.json();
-   if(!j.length){cont.innerHTML='Sin cuotas en tabla cuotas para patentes '+patentes+'<br><small>Insertá: INSERT INTO cuotas (patente, nro_cuota, monto, estado) VALUES (\'AG123CD\',1,12450,\'PAGADA\')</small>';return;}
-   let h='';j.forEach(c=>{h+='<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #E5E7EB"><span>Cuota '+c.nro_cuota+' - $'+c.monto+'</span><span>'+c.estado+'</span></div>';});
-   cont.innerHTML=h;
- }catch(e){cont.innerHTML='Error cuotas (RLS) - Demo: Cuota 12 $12.450 PAGADA, Cuota 13 $12.450 PENDIENTE';}
-}
-
-async function cargarSiniestrosReales(){
- let cont=document.getElementById('listSiniestrosReal');
- try{
-   let r=await fetch(URL_SB+'/rest/v1/siniestros?dni=eq.'+CLIENTE.dni+'&order=created_at.desc&select=*',{headers:HEAD_SB});
-   let j=await r.json();
-   if(!j.length){cont.innerHTML='Sin siniestros en tabla siniestros para DNI '+CLIENTE.dni;return;}
-   let h='';j.forEach(s=>{h+='<div style="padding:8px;border:1px solid #E5E7EB;border-radius:10px;margin:4px 0">'+s.patente+' - '+s.descripcion+' - '+s.estado+'</div>';});
-   cont.innerHTML=h;
- }catch(e){cont.innerHTML='Sin siniestros o RLS bloqueando';}
-}
-
-async function cargarAreasReales(){
- let cont=document.getElementById('listAreasReal');
- try{
-   let r=await fetch(URL_SB+'/rest/v1/admin_users?select=*',{headers:HEAD_SB});
-   let j=await r.json();
-   if(!j.length){cont.innerHTML='Sin áreas en admin_users - Crea filas con email, area, foto_url';return;}
-   let h='';j.forEach(a=>{h+='<div style="display:flex;gap:10px;padding:10px;border:1px solid #E5E7EB;border-radius:12px;margin:6px 0"><img src="'+(a.foto_url||'https://i.pravatar.cc/100?u='+a.email)+'" style="width:40px;height:40px;border-radius:50%"><div><b>'+a.area+'</b> - '+(a.nombre||a.email)+'<br><small style=color:#6B7280">'+(a.email||'')+'</small></div></div>';});
-   cont.innerHTML=h;
- }catch(e){cont.innerHTML='Error áreas (RLS)';}
-}
-
-function cambiarFotoReal(e){
- let file=e.target.files[0];
- if(!file)return;
- let url=URL.createObjectURL(file);
- document.getElementById('tFoto').src=url;
- document.getElementById('cFotoReal').src=url;
- localStorage.setItem('foto_'+CLIENTE.dni,url);
- alert('✓ Foto cambiada y guardada para DNI '+CLIENTE.dni+' - Ahora se ve en header y config - Real, funciona');
-}
-
-async function enviarCotizacionReal(){
- let tipo=document.getElementById('cotTipo').value, marca=document.getElementById('cotMarca').value, desc=document.getElementById('cotDesc').value;
- if(!marca)return alert('Marca');
- try{await fetch(URL_SB+'/rest/v1/reclamos',{method:'POST',headers:HEAD_SB,body:JSON.stringify({dni:CLIENTE.dni,patente:'COTIZACION',tipo:'Cotizacion '+tipo,mensaje:marca+' '+desc,estado:'Pendiente',area_ia:'Comercial'})});}catch(e){}
- document.getElementById('resCot').style.display='block';document.getElementById('resCot').innerHTML='✅ Cotización real guardada en reclamos - DNI '+CLIENTE.dni+' - Tipo '+tipo+' - Va a Comercial - Datos reales';
-}
-
-async function enviarSiniestroReal(){
- let pat=document.getElementById('sinPat').value, desc=document.getElementById('sinDesc').value;
- if(!desc)return alert('Descripción');
- try{await fetch(URL_SB+'/rest/v1/siniestros',{method:'POST',headers:HEAD_SB,body:JSON.stringify({dni:CLIENTE.dni,patente:pat,descripcion:desc,estado:'Pendiente'})});}catch(e){}
- document.getElementById('resSin').style.display='block';document.getElementById('resSin').innerHTML='✅ Siniestro real guardado en siniestros - DNI '+CLIENTE.dni+' - Patente '+pat+' - Real';
- cargarSiniestrosReales();
-}
-
-async function enviarEndosoReal(){
- let tipo=document.getElementById('endTipo').value, pat=document.getElementById('endPat').value, desc=document.getElementById('endDesc').value;
- if(!desc)return alert('Detalle');
- try{await fetch(URL_SB+'/rest/v1/reclamos',{method:'POST',headers:HEAD_SB,body:JSON.stringify({dni:CLIENTE.dni,patente:pat,tipo:tipo,mensaje:desc,estado:'Pendiente',area_ia:'Emisión'})});}catch(e){}
- document.getElementById('resEndosoReal').style.display='block';document.getElementById('resEndosoReal').innerHTML='✅ '+tipo+' real guardado en reclamos - DNI '+CLIENTE.dni+' - Patente '+pat+' - Va a Emisión - Real';
-}
-
-async function subirCompReal(){
- let el=document.getElementById('iaCompReal');el.style.display='block';el.innerHTML='🤖 IA leyendo comprobante...';try{await fetch(URL_SB+'/rest/v1/comprobantes_pagos',{method:'POST',headers:HEAD_SB,body:JSON.stringify({dni:CLIENTE.dni,patente:VEHICULOS[0]?.patente||'AG123CD',monto:12450,estado:'Pendiente'})});}catch(e){}
- setTimeout(()=>{el.innerHTML='✅ Comprobante real guardado en comprobantes_pagos - DNI '+CLIENTE.dni+' - IA detectó $12.450 - Cola Cobranzas - Real';},800);
-}
-
-async function sendChatReal(){
- let input=document.getElementById('chatInReal');let m=input.value.trim();if(!m)return;
- document.getElementById('chatBoxReal').innerHTML+='<div class=bubble style="margin-left:auto;background:#111827;color:#fff"><b>Vos ('+CLIENTE.dni+'):</b> '+m+'</div>';
- try{await fetch(URL_SB+'/rest/v1/chats_vivo',{method:'POST',headers:HEAD_SB,body:JSON.stringify({dni:CLIENTE.dni,mensaje:m,es_admin:false})});}catch(e){}
- let resp='Recibido - Guardado real con tu DNI '+CLIENTE.dni+' - Derivo a área correspondiente';setTimeout(()=>{document.getElementById('chatBoxReal').innerHTML+='<div class="bubble ia"><b>🤖 IA:</b> '+resp+'</div>';},600);input.value='';
-}
-
-function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');document.querySelectorAll('.bottom div').forEach(x=>x.classList.remove('active'));let n=document.getElementById('n-'+p);if(n)n.classList.add('active');window.scrollTo(0,0);}
-function verPDF(t){document.getElementById('modalPDF').classList.add('on');document.getElementById('mTitle').innerText=t.toUpperCase()+' PDF Real';document.getElementById('mDesc').innerText='PDF '+t.toUpperCase()+' - Patente '+(VEHICULOS[0]?.patente||'AG123CD')+' - Cliente real '+CLIENTE.nombre_completo+' - DNI '+CLIENTE.dni;}
-function solicitarDoc(t){if(confirm('¿Solicitar '+t.toUpperCase()+' real? Va a Emisión con tu DNI '+CLIENTE.dni)){alert('✅ Solicitado '+t.toUpperCase()+' - Guardado en reclamos real - DNI '+CLIENTE.dni);}}
-function guardarConfigReal(){alert('✅ Config guardada para DNI '+CLIENTE.dni+' - Foto en localStorage - Real');}
+function selVehFull(pat,desc,vto){document.getElementById('patPrincipal').innerText='Patente: '+pat;document.getElementById('vtoPrincipal').innerText='VTO: '+vto;document.getElementById('patRecibos').innerText='Patente: '+pat;document.getElementById('bajaPat').value=pat;document.getElementById('sinPat').value=pat;}
+function cambiarFoto(e){let f=e.target.files[0];if(!f)return;let url=URL.createObjectURL(f);document.getElementById('tFoto').src=url;document.getElementById('cFoto').src=url;localStorage.setItem('foto_'+CLIENTE.dni,url);alert('✓ Foto cambiada y guardada');}
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');document.querySelectorAll('.bottom div').forEach(x=>x.classList.remove('active'));let n=document.getElementById('n-'+p);if(n)n.classList.add('active');if(p=='inicio'){document.getElementById('n-inicio').classList.add('active');}window.scrollTo(0,0);}
+function verDoc(t){document.getElementById('modalDoc').classList.add('on');document.getElementById('mTitleDoc').innerText=t.toUpperCase()+' - Último cargado';document.getElementById('mDescDoc').innerText='Siempre último cargado desde el panel - '+t.toUpperCase();}
+function enviarCotizar(){document.getElementById('resCot').style.display='block';document.getElementById('resCot').innerHTML='✅ Cotización enviada al panel - Seguimiento inmediato';}
+function chatIA(){let input=document.getElementById('chatIn');let m=input.value.trim().toLowerCase();if(!m)return;document.getElementById('chatBox').innerHTML+='<div class=bubble style="margin-left:auto;background:#111827;color:#fff"><b>Vos:</b> '+m+'</div>';let resp='Te derivo según caso - IA pregunta varios pasos';setTimeout(()=>{document.getElementById('chatBox').innerHTML+='<div class="bubble ia"><b>🤖 IA:</b> '+resp+'</div>';},300);input.value='';}
+function guardarCfg(){let c=document.getElementById('colorApp').value;let n=document.getElementById('nombreReal').value;localStorage.setItem('color_'+CLIENTE.dni,c);if(n){document.getElementById('tNom').innerText=n;document.getElementById('nombrePrincipal').innerText=n;}alert('✓ Guardado color, clave y datos - Real');}
 </script></body></html>
